@@ -331,6 +331,13 @@ function migrate(){
   addQ("z_defer","תרגול רגיעה","האם תרגלת היום דחיית מחשבות ללילה?",{});
   sp.mig3=1;ch=true;
  }
+ if(!sp.mig4){
+  addQ("z_belly","תרגול רגיעה","מה הייתה רמת הכיווצים בבטן היום (1-5)?",{kind:"scale",nostat:true,min:1,max:5,nm:"לחץ בבטן",lab:BELLYD.slice()});
+  sp.mig4=1;ch=true;
+ }
+ var za=db.questions.filter(function(q){return q.id==="z_anx"})[0];if(za&&!za.nm){za.nm="חרדה כללית";ch=true}
+ var gk=db.questions.filter(function(q){return q.id===db.study.gq})[0]||db.questions.filter(function(q){return /דף יומי|כשני דפים|בדף היום/.test(q.text)})[0];
+ if(gk&&!gk.nostat){gk.nostat=true;ch=true}
  if(!sp.start){sp.start=sunday(today());ch=true}
  if(!sp.protStart){sp.protStart=addDays(today(),7);ch=true}
  if(!sp.protGoal){sp.protGoal=160;ch=true}
@@ -871,6 +878,7 @@ function rWizard(p){
  var isToday=W.date===today(),gid=gqId(),hid=hqId(),showStudy=isToday;
  var body;
  if(pg==="#t")body=tasksTodayHtml();else if(pg==="#p")body=tasksPlanHtml();
+ else if(pg===CALM&&!ANX_OK)body="<h2>"+esc(pg)+"</h2>"+lockBox();
  else body="<h2>"+esc(pg)+"</h2>"+catQs(pg,hid,gid,showStudy)+(pg==="למידה"&&showStudy&&!hid?'<div class="whybox" style="margin-top:1rem"><strong>התקדמות בהלכה ובעיון</strong><div id="study"></div></div>':"")+(pg==="למידה"&&showStudy&&!gid?'<div class="whybox" style="margin-top:1rem"><strong>דף יומי</strong><div id="gem"></div></div>':"")+(pg==="למידה"?hqBox():"")+(pg==="ספורט"?protBox():"")+(pg==="ביטחון"?moneyBox():"")+
   '<div style="margin-top:1rem"><label for="wnote" class="muted">הערות על הקטגוריה (לא חובה)</label><textarea id="wnote" placeholder="מה היה היום?">'+esc(W.notes[pg]||"")+"</textarea></div>";
  p.innerHTML=remBanner()+'<div class="card"><div class="row between"><label for="wdate" class="muted">תאריך מילוי</label><input type="date" id="wdate" value="'+W.date+'" max="'+today()+'" style="width:auto"></div>'+
@@ -935,11 +943,11 @@ function stepGem(dir){
 }
 function drawGem(){
  var el=$("gem");if(!el)return;
- var gq0=gqId();if(gq0&&W.ans[gq0]!==true){el.innerHTML="";return}
+ var gq0=gqId(),l0=db.study.log[today()]||{};if(gq0&&W.ans[gq0]!==true&&!l0.g){el.innerHTML="";return}
  var G=gemStats(),D=daysLeft(),l=db.study.log[today()]||{},h='<div class="srow"><div class="smain"><strong>דף יומי: '+esc(G.m[0])+'</strong><br>';
  if(G.rem>0)h+='דף '+heb(G.done+2)+' · עברת '+G.done+' דפים, נשארו '+G.rem+' מתוך '+G.P;
  else h+='סיימת את המסכת! <button class="btn sm" data-sh="1">בחירת מסכת חדשה</button>';
- h+='<div class="muted">'+D+' ימי לימוד עד סוף הלוח'+(G.rem>0&&D>0?' (בממוצע '+(G.rem/D).toFixed(1)+' דפים ליום)':'')+(l.g?' · היום סומנו '+l.g:'')+' · <a href="#" data-sh="1">מסכת אחרת</a></div></div>'+
+ h+='<div class="muted">'+D+' ימי לימוד עד סוף הלוח'+(G.rem>0&&D>0?' (בממוצע '+(G.rem/D).toFixed(1)+' דפים ליום)':'')+(l.g?' · היום סומנו '+l.g:'')+' · <a href="#" data-sh="1">מסכת אחרת</a></div>'+gemPctHtml()+'</div>'+
   '<div class="sbtn"><button class="ok" data-sg="1" aria-label="סימנתי דף"'+(G.rem<=0?' disabled':'')+'>'+ICON.check+'</button><button class="un" data-ug="1" aria-label="ביטול"'+(G.done<=0?' disabled':'')+'>↶</button></div></div>';
  el.innerHTML=h;
  el.querySelectorAll("[data-sg]").forEach(function(b){b.onclick=function(){stepGem(1)}});
@@ -1240,7 +1248,7 @@ function stepStudy(k,dir){
 }
 function drawStudy(){
  var el=$("study");if(!el)return;
- var hq0=hqId();if(hq0&&W.ans[hq0]!==true){el.innerHTML="";return}
+ var hq0=hqId(),l0=db.study.log[today()]||{};if(hq0&&W.ans[hq0]!==true&&!(l0.h||l0.i)){el.innerHTML="";return}
  var s=db.study,H=SCHED.length,N=IYUN.length,D=daysLeft(),l=s.log[today()]||{h:0,i:0},h='';
  h+='<div class="srow"><div class="smain"><strong>הלכה (משנה ברורה)</strong><br>';
  if(s.h<H){var r=SCHED[s.h];h+='סדר '+(s.h+1)+' מתוך '+H+' · '+esc(r[1])+' · '+esc(r[2])+' · '+esc(r[3])}else h+='סיימת את כל הלוח, כל הכבוד!';
@@ -1281,8 +1289,10 @@ function saveLog(){
  var goalMsg=nw.length?'<div class="pill" style="margin-bottom:1.25rem">יעד שבועי הושג: '+nw.map(function(id){return esc(qtext(id))}).join(", ")+'</div>':"";
  $("overlay").innerHTML='<div class="overlay"><div class="tick">'+ICON.check+'</div><h1>נשמר בהצלחה</h1>'+
   '<p class="muted" style="margin:.5rem 0 1.25rem">התשובות של '+esc(heDate(W.date))+' נשמרו.</p>'+goalMsg+
-  '<button class="btn" id="ovOk">חזרה לאפליקציה</button></div>';
- $("ovOk").onclick=function(){$("overlay").innerHTML="";W.date=today();loadDraft();render();window.scrollTo(0,0)};
+  (syncCfg().token?'<h2 style="margin-bottom:.6rem">האם לסנכרן היום?</h2><div class="row" style="justify-content:center"><button class="btn green" id="syYes">כן</button><button class="btn ghost" id="syNo">לא</button></div>':'<button class="btn" id="ovOk">חזרה לאפליקציה</button>')+'</div>';
+ function backApp(){$("overlay").innerHTML="";W.date=today();loadDraft();render();window.scrollTo(0,0)}
+ if($("ovOk"))$("ovOk").onclick=backApp;
+ if($("syYes")){$("syYes").onclick=function(){autoSync(backApp)};$("syNo").onclick=backApp}
 }
 
 /* ---------- journal ---------- */
@@ -1623,44 +1633,6 @@ function askAnx(cb){
 }
 function lvColor(i){return "hsl("+Math.round(140-i*14)+",62%,42%)"}
 function anxDesc(i){return (db.anx&&db.anx.desc&&db.anx.desc[i])||ANXD[i]}
-function scDesc(id){var v=W.sc[id];if(id==="z_anx")return v==null?"בחר רמה (0-10)":v+" · "+anxDesc(v);return v==null?"בחר ערך (0-10)":"ערך: "+v}
-function measureBox(ms){
- if(!ANX_OK)return '<div class="whybox lockbox"><div>🔒 המדידה מוגנת בסיסמה</div><button class="btn" id="anxOpen">פתיחה</button></div>';
- return ms.map(function(q){
-  var isA=q.id==="z_anx",v=W.sc[q.id],chips="";
-  for(var i=0;i<=10;i++)chips+='<button class="lv'+(v===i?" on":"")+'" data-sc="'+q.id+'" data-v="'+i+'" style="--c:'+lvColor(i)+'">'+i+"</button>";
-  return '<div class="q"><div class="row between"><p style="margin:0">'+esc(q.text)+"</p>"+(isA?'<button class="btn ghost sm" id="anxLeg">מקרא הרמות</button>':"")+'</div><div class="lvs" style="margin-top:.6rem">'+chips+'</div><div class="whybox scd" id="scd-'+q.id+'">'+esc(scDesc(q.id))+"</div></div>";
- }).join("");
-}
-function openLegend(){
- var h='<div class="muted" style="margin:.5rem 0">כך מוגדרת כל רמה. את התיאורים אפשר לערוך בסטטיסטיקת הרגיעה.</div>';
- for(var i=0;i<=10;i++)h+='<div class="lgrow"><span class="lgn" style="background:'+lvColor(i)+'">'+i+"</span><span>"+esc(anxDesc(i))+"</span></div>";
- sheet("מקרא רמות החרדה",h);
-}
-function bindMeasure(){
- var o=$("anxOpen");if(o)o.onclick=function(){askAnx(function(){render(true)})};
- var lg=$("anxLeg");if(lg)lg.onclick=openLegend;
- document.querySelectorAll("[data-sc]").forEach(function(b){b.onclick=function(){
-  var id=b.dataset.sc,v=+b.dataset.v;
-  if(W.sc[id]===v)delete W.sc[id];else W.sc[id]=v;
-  b.parentNode.querySelectorAll(".lv").forEach(function(x){x.classList.toggle("on",W.sc[id]===+x.dataset.v)});
-  var d=$("scd-"+id);if(d)d.textContent=scDesc(id);
-  saveDraft();
- }});
-}
-function catQs(pg,hid,gid,ss){
- var qs=visQs(pg);
- function yn(a){return a.map(function(q){return qHtml(q,hid,gid,ss)}).join("")}
- if(pg!==CALM)return yn(qs);
- var ms=qs.filter(function(q){return q.kind==="scale"}),
-  tl=qs.filter(function(q){return q.kind!=="scale"&&!q.nostat}),
-  ot=qs.filter(function(q){return q.kind!=="scale"&&q.nostat}),h="";
- if(ms.length)h+='<h3 class="sub">מדידה</h3>'+measureBox(ms);
- if(tl.length)h+='<h3 class="sub">כלים</h3>'+yn(tl);
- if(ot.length)h+='<h3 class="sub">תיעוד נוסף</h3>'+yn(ot);
- return h;
-}
-
 /* --- calm statistics --- */
 var CS={m:"",mode:"same",r:"30"};
 function calmMeasures(){return db.questions.filter(function(q){return q.cat===CALM&&q.kind==="scale"&&!q.archived})}
@@ -1690,68 +1662,6 @@ function toolRow(x){
  return '<div class="hqi"><b>'+esc(x.q.text)+"</b>"+b+"</div>";
 }
 function openCalm(){askAnx(function(){sheet("סטטיסטיקת רגיעה",'<div id="cmbody"></div>');drawCalm()})}
-function drawCalm(){
- var B=$("cmbody");if(!B)return;
- var ms=calmMeasures();
- if(!ms.length){B.innerHTML='<p class="muted">אין שאלת מדידה פעילה. אפשר להוסיף בניהול שאלות.</p>';return}
- if(!ms.some(function(q){return q.id===CS.m}))CS.m=ms[0].id;
- var mid=CS.m,t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
- var ds=Object.keys(db.logs).sort().filter(function(d){return d>=from&&d<=t&&scAt(d,mid)!==null});
- var vals=ds.map(function(d){return scAt(d,mid)}),n=vals.length;
- function card(h,b){return '<div class="card"><h2>'+h+"</h2>"+b+"</div>"}
- var h='';
- if(ms.length>1)h+='<div class="seg" style="margin:.4rem 0">'+ms.map(function(q){return '<button data-cm="'+q.id+'" class="'+(q.id===mid?"on":"")+'">'+esc(q.text)+"</button>"}).join("")+"</div>";
- h+='<div class="seg" style="margin:.4rem 0">'+[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]].map(function(r){return '<button data-cr="'+r[0]+'" class="'+(CS.r===r[0]?"on":"")+'">'+r[1]+"</button>"}).join("")+"</div>";
- if(mid==="z_anx")h+='<div class="row" style="margin:.4rem 0"><button class="btn ghost sm" id="cmEdit">עריכת תיאורי הרמות</button></div>';
- if(!n){B.innerHTML=h+card("סיכום",'<p class="muted">עדיין אין דירוגים בתקופה הזו. הדירוג נשמר בשאלון הרגיעה היומי.</p>');bindCm(B);return}
- var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),calm=vals.filter(function(v){return v<=2}).length,hard=vals.filter(function(v){return v>=7}).length;
- h+=card("סיכום",'<div class="tiles"><div class="tile"><b>'+n+'</b>ימים מדורגים</div><div class="tile"><b>'+f1(mean(vals))+'</b>ממוצע</div><div class="tile"><b>'+mn+'</b>הכי נמוך</div><div class="tile"><b>'+mx+'</b>הכי גבוה</div><div class="tile"><b>'+Math.round(calm/n*100)+'%</b>ימים רגועים (0-2)</div><div class="tile"><b>'+Math.round(hard/n*100)+'%</b>ימים קשים (7+)</div></div>');
- var span=all?Math.min(180,Math.max(14,dayDiff(ds[0],t)+1)):+CS.r,lv=[],ll=[];
- for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,mid));ll.push(sdate(d))}
- h+=card("מגמה יומית",lineSvg(lv,ll,{max:10,color:"var(--amber-500)",label:"רמה יומית"})+'<div class="muted">0 = יום רגוע, 10 = הכי קשה. נמוך יותר טוב יותר.</div>');
- var wk=[],wl=[];
- for(var w=11;w>=0;w--){var ws=addDays(sunday(t),-w*7),s=0,c=0;for(var k=0;k<7;k++){var v=scAt(addDays(ws,k),mid);if(v!==null){s+=v;c++}}wk.push(c?Math.round(s/c*10)/10:0);wl.push(sdate(ws))}
- h+=card("ממוצע שבועי (12 שבועות)",barsSvg([wk],wl,{max:10,colors:["var(--amber-500)"],label:"ממוצע שבועי"}));
- var cn=[0,0,0,0,0,0,0,0,0,0,0];vals.forEach(function(v){cn[v]++});
- h+=card("התפלגות הרמות",barsSvg([cn],["0","1","2","3","4","5","6","7","8","9","10"],{colors:["var(--indigo-500)"],label:"התפלגות"})+'<div class="muted">כמה ימים היו בכל רמה</div>');
- var tools=calmTools(),res=tools.map(function(q){var s=toolStats(q.id,mid,CS.mode,from);s.q=q;s.ok=s.ny>=3&&s.nn>=3;s.d=s.ok?s.an-s.ay:null;return s});
- var okl=res.filter(function(x){return x.ok}).sort(function(a,b){return b.d-a.d}),wait=res.filter(function(x){return !x.ok});
- h+='<h3 class="sub">כלים</h3><div class="seg" style="margin:.4rem 0">'+[["same","באותו יום"],["next","למחרת"]].map(function(r){return '<button data-cmode="'+r[0]+'" class="'+(CS.mode===r[0]?"on":"")+'">'+r[1]+"</button>"}).join("")+'</div><div class="muted" style="margin-bottom:.6rem">'+(CS.mode==="next"?"משווה את רמת הלחץ של היום שאחרי השימוש בכלי.":"משווה את רמת הלחץ באותו יום שבו השתמשת בכלי.")+" זה קשר סטטיסטי ולא הוכחה. ביום קשה אולי מתרגלים פחות, ולכן כדאי להסתכל גם על ״למחרת״.</div>";
- if(okl.length&&okl[0].d>=0.5)h+='<div class="card"><b>הכלי שנקשר להכי הרבה הקלה:</b> '+esc(okl[0].q.text)+" (ממוצע "+f1(okl[0].ay)+" כשבוצע, לעומת "+f1(okl[0].an)+" כשלא)</div>";
- if(!tools.length)h+='<p class="muted">אין כלים פעילים. אפשר להוסיף בניהול שאלות (קטגוריית תרגול רגיעה, סוג: כלי).</p>';
- else h+='<div class="card">'+okl.concat(wait).map(toolRow).join("")+"</div>";
- if(tools.length){
-  var grp=[[],[],[],[]];
-  Object.keys(db.logs).forEach(function(d){
-   if(d<from||d>t)return;var a=db.logs[d].answers||{},c=0,any=false;
-   tools.forEach(function(q){if(a[q.id]===true){c++;any=true}else if(a[q.id]===false)any=true});
-   if(!any)return;
-   var v=scAt(CS.mode==="next"?addDays(d,1):d,mid);if(v===null)return;
-   grp[Math.min(c,3)].push(v);
-  });
-  h+=card("לפי מספר הכלים ביום",'<div class="tiles">'+["0","1","2","3+"].map(function(l,i){return '<div class="tile"><b>'+f1(mean(grp[i]))+"</b>"+l+" כלים<br>"+grp[i].length+" ימים</div>"}).join("")+'</div><div class="muted">ממוצע הרמה כשבוצעו כך וכך כלים באותו יום</div>');
- }
- B.innerHTML=h;bindCm(B);
-}
-function bindCm(B){
- B.querySelectorAll("[data-cm]").forEach(function(b){b.onclick=function(){CS.m=b.dataset.cm;drawCalm()}});
- B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawCalm()}});
- B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawCalm()}});
- var e=$("cmEdit");if(e)e.onclick=function(){SB=openCalm;openAnxEdit()};
-}
-function openAnxEdit(){
- var h='<div class="muted" style="margin:.5rem 0">אפשר לדייק את התיאור של כל רמה. התיאורים מופיעים במקרא הרמות בשאלון.</div>';
- for(var i=0;i<=10;i++)h+='<div class="lgrow" style="align-items:flex-start"><span class="lgn" style="background:'+lvColor(i)+'">'+i+'</span><textarea data-ad="'+i+'" style="min-height:70px" aria-label="רמה '+i+'">'+esc(anxDesc(i))+"</textarea></div>";
- h+='<div class="row" style="margin-top:.8rem"><button class="btn" id="adSave">שמירה</button><button class="btn ghost" id="adReset">איפוס לברירת מחדל</button></div>';
- sheet("עריכת תיאורי הרמות",h);
- $("adSave").onclick=function(){
-  db.anx=db.anx||{};db.anx.desc={};
-  $("overlay").querySelectorAll("[data-ad]").forEach(function(t){var i=+t.dataset.ad,v=t.value.trim();if(v&&v!==ANXD[i])db.anx.desc[i]=v});
-  if(persist()){toast("התיאורים נשמרו");SB=null;openCalm()}
- };
- $("adReset").onclick=function(){if(!window.confirm("לאפס את כל התיאורים לברירת המחדל?"))return;db.anx.desc={};if(persist()){toast("התיאורים אופסו");SB=null;openCalm()}};
-}
-
 /* --- divrei torah --- */
 function dtTotal(){return PARSH.reduce(function(s,g){return s+g[1].length},0)}
 function dtDone(){var n=0;PARSH.forEach(function(g){g[1].forEach(function(x){if(db.dt&&db.dt[x])n++})});return n}
@@ -1837,51 +1747,6 @@ function rSettings(p){
 /* --- question management --- */
 var QMO={};
 function openQM(){sheet("ניהול שאלות",'<div id="qmbody"></div>');drawQM()}
-function drawQM(){
- var B=$("qmbody");if(!B)return;
- var h='<div class="card"><h2>הוספת שאלה</h2><div style="display:grid;gap:.6rem"><select id="ncat" aria-label="קטגוריה">'+db.cats.map(function(c){return "<option>"+esc(c)+"</option>"}).join("")+'</select>'+
-  '<select id="ntype" class="hidden" aria-label="סוג"><option value="tool">כלי (כן או לא)</option><option value="scale">שאלת מדידה (דירוג 0-10)</option></select>'+
-  '<input type="text" id="ntxt" placeholder="נוסח השאלה, למשל: האם ...?"><div class="muted hidden" id="nhint">בקטגוריית הרגיעה, כלי נכנס לרשימת הכלים, ושאלת מדידה נכנסת לחלק המדידה. שניהם יופיעו בסטטיסטיקת הרגיעה.</div><button class="btn" id="nadd">הוספת שאלה</button></div></div>';
- h+='<div class="card"><h2>השאלות שלי</h2><p class="muted" style="margin-bottom:.4rem">שאלה בארכיון לא מופיעה בשאלון, אבל התשובות הקודמות שלה נשמרות בסטטיסטיקה.</p>'+
-  db.cats.map(function(c){
-   var qs=db.questions.filter(function(q){return q.cat===c});
-   return '<details class="qmcat" data-c="'+esc(c)+'"'+(QMO[c]?" open":"")+'><summary><strong>'+esc(c)+'</strong><span class="muted">'+qs.length+' ▾</span></summary>'+(qs.length?qs.map(function(q){
-    var meta=[];if(q.days)meta.push("ימים: "+q.days.map(function(i){return "אבגדהוש".charAt(i)+"׳"}).join(","));
-    if(q.goal)meta.push("יעד שבועי: "+q.goal);if(q.kind==="scale")meta.push("שאלת מדידה");else if(c===CALM&&!q.nostat)meta.push("כלי");if(q.archived)meta.push("בארכיון");
-    return '<div class="qmi'+(q.archived?" arch":"")+'"><div class="t">'+esc(q.text)+"</div>"+(meta.length?'<div class="muted">'+meta.join(" · ")+"</div>":"")+
-     '<div class="acts"><button class="btn ghost sm" data-e="'+q.id+'">עריכה</button><button class="btn ghost sm" data-dy="'+q.id+'">ימים</button><button class="btn ghost sm" data-g="'+q.id+'">יעד</button><button class="btn ghost sm" data-ar="'+q.id+'">'+(q.archived?"שחזור":"ארכוב")+"</button></div></div>";
-   }).join(""):'<div class="muted" style="padding:.5rem 0">אין שאלות</div>')+"</details>";
-  }).join("")+"</div>";
- B.innerHTML=h;
- function tgl(){var c=$("ncat").value===CALM;$("ntype").classList.toggle("hidden",!c);$("nhint").classList.toggle("hidden",!c)}
- $("ncat").onchange=tgl;tgl();
- B.querySelectorAll("details.qmcat").forEach(function(d){d.addEventListener("toggle",function(){QMO[d.dataset.c]=d.open})});
- $("nadd").onclick=function(){
-  var t=$("ntxt").value.trim();if(!t){toast("כתוב את נוסח השאלה");return}
-  var cat=$("ncat").value,q={id:uid(),cat:cat,text:t,archived:false};
-  if(cat===CALM&&$("ntype").value==="scale"){q.kind="scale";q.nostat=true}
-  db.questions.push(q);QMO[cat]=true;
-  if(persist()){toast("השאלה נוספה");drawQM()}
- };
- function qb(id){return db.questions.filter(function(x){return x.id===id})[0]}
- B.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){
-  var q=qb(b.dataset.e),t=window.prompt("עריכת השאלה",q.text);
-  if(t&&t.trim()){q.text=t.trim();if(persist())drawQM()}}});
- B.querySelectorAll("[data-ar]").forEach(function(b){b.onclick=function(){var q=qb(b.dataset.ar);q.archived=!q.archived;if(persist())drawQM()}});
- B.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){
-  var q=qb(b.dataset.g);
-  var v=window.prompt("יעד שבועי: כמה ימי לימוד בשבוע (1-5, ראשון עד חמישי)? השאר ריק כדי להסיר.",q.goal||"");
-  if(v===null)return;v=v.trim();
-  if(v===""){delete q.goal}else{var n=parseInt(v,10);if(!(n>=1&&n<=5)){toast("הזן מספר בין 1 ל-5");return}q.goal=n}
-  if(persist())drawQM()}});
- B.querySelectorAll("[data-dy]").forEach(function(b){b.onclick=function(){
-  var q=qb(b.dataset.dy);
-  var v=window.prompt("באילו ימים השאלה תופיע? כתוב אותיות מופרדות בפסיק (למשל: ב,ד,ש). השאר ריק להצגה בכל יום.",q.days?q.days.map(function(i){return "אבגדהוש".charAt(i)}).join(","):"");
-  if(v===null)return;v=v.trim();
-  if(!v)delete q.days;else{var ds=[];v.split(/[,\s]+/).forEach(function(c){var i="אבגדהוש".indexOf(c.charAt(0));if(i>=0&&ds.indexOf(i)<0)ds.push(i)});if(!ds.length){toast("לא זוהו ימים");return}q.days=ds.sort()}
-  if(persist())drawQM()}});
-}
-
 /* --- reminder / topics / backup sheets --- */
 function openRem(){
  var rc=remCfg();
@@ -1916,6 +1781,277 @@ function openBackup(){
    catch(e){toast("הגיבוי פגום")}
   }});
  });
+}
+
+/* ---------- v7: targeted calm tools, auto sync, daf yomi stats ---------- */
+var BELLYD=["לא היו כיווצים בבטן בכלל","היו מעט מאוד כיווצים, כמעט לא הורגשו","היו כיווצים, אבל השתלטתי עליהם טוב","היו כיווצים, אבל לא השתלטתי עליהם טוב","היו המון כיווצים"];
+function qById(id){return db.questions.filter(function(x){return x.id===id})[0]}
+function qMin(q){return q.min!=null?q.min:0}
+function qMax(q){return q.max!=null?q.max:10}
+function qNm(q){return q.nm||q.text}
+function qLab(q,v){if(q.id==="z_anx")return anxDesc(v);return (q.lab&&q.lab[v-qMin(q)])||""}
+function defLab(q,v){if(q.id==="z_anx")return ANXD[v];if(q.id==="z_belly")return BELLYD[v-1]||"";return ""}
+function lvCol(q,v){var a=qMin(q),b=qMax(q);return lvColor(b>a?(v-a)/(b-a)*10:0)}
+function lockBox(){return '<div class="whybox lockbox"><div>🔒 עמוד הרגיעה מוגן בסיסמה</div><button class="btn" id="anxOpen">פתיחה</button></div>'}
+function scDesc(q){var v=W.sc[q.id];if(v==null)return "בחר ערך ("+qMin(q)+"-"+qMax(q)+")";var l=qLab(q,v);return v+(l?" · "+l:"")}
+function measureBox(ms){
+ return ms.map(function(q){
+  var v=W.sc[q.id],a=qMin(q),b=qMax(q),chips="",hasL=q.id==="z_anx"||!!(q.lab&&q.lab.some(function(x){return x}));
+  for(var i=a;i<=b;i++)chips+='<button class="lv'+(v===i?" on":"")+'" data-sc="'+q.id+'" data-v="'+i+'" style="--c:'+lvCol(q,i)+'">'+i+"</button>";
+  return '<div class="q"><div class="row between"><p style="margin:0">'+esc(q.text)+"</p>"+(hasL?'<button class="btn ghost sm" data-leg="'+q.id+'">מקרא הרמות</button>':"")+'</div><div class="lvs" style="margin-top:.6rem;grid-template-columns:repeat('+Math.min(b-a+1,6)+',1fr)">'+chips+'</div><div class="whybox scd" id="scd-'+q.id+'">'+esc(scDesc(q))+"</div></div>";
+ }).join("");
+}
+function openLegend(qid){
+ var q=qById(qid)||qById("z_anx"),h='<div class="muted" style="margin:.5rem 0">כך מוגדרת כל רמה. את התיאורים אפשר לערוך בסטטיסטיקת הרגיעה.</div>';
+ for(var i=qMin(q);i<=qMax(q);i++)h+='<div class="lgrow"><span class="lgn" style="background:'+lvCol(q,i)+'">'+i+"</span><span>"+esc(qLab(q,i)||"ללא תיאור")+"</span></div>";
+ sheet("מקרא: "+qNm(q),h);
+}
+function bindMeasure(){
+ var o=$("anxOpen");if(o)o.onclick=function(){askAnx(function(){render(true)})};
+ document.querySelectorAll("[data-leg]").forEach(function(b){b.onclick=function(){openLegend(b.dataset.leg)}});
+ document.querySelectorAll("[data-sc]").forEach(function(b){b.onclick=function(){
+  var id=b.dataset.sc,v=+b.dataset.v,q=qById(id);
+  if(W.sc[id]===v)delete W.sc[id];else W.sc[id]=v;
+  b.parentNode.querySelectorAll(".lv").forEach(function(x){x.classList.toggle("on",W.sc[id]===+x.dataset.v)});
+  var d=$("scd-"+id);if(d&&q)d.textContent=scDesc(q);
+  saveDraft();
+ }});
+}
+function toolsFor(mid){
+ return calmTools().filter(function(q){
+  if(mid==="z_anx")return !q.tg||q.tg==="gen"||q.tg==="z_anx"||!db.questions.some(function(m){return m.id===q.tg&&m.kind==="scale"&&!m.archived});
+  return q.tg===mid;
+ });
+}
+function catQs(pg,hid,gid,ss){
+ var qs=visQs(pg);
+ function yn(a){return a.map(function(q){return qHtml(q,hid,gid,ss)}).join("")}
+ if(pg!==CALM)return yn(qs);
+ var ms=qs.filter(function(q){return q.kind==="scale"}),
+  tools=qs.filter(function(q){return q.kind!=="scale"&&!q.nostat}),
+  ot=qs.filter(function(q){return q.kind!=="scale"&&q.nostat}),h="",ids={};
+ ms.forEach(function(m){ids[m.id]=1});
+ var gen=tools.filter(function(q){return !(q.tg&&q.tg!=="gen"&&q.tg!=="z_anx"&&ids[q.tg])});
+ if(ms.length)h+='<h3 class="sub">מדידה</h3>'+measureBox(ms);
+ if(gen.length)h+='<h3 class="sub">כלים לחרדה כללית</h3>'+yn(gen);
+ ms.forEach(function(m){
+  if(m.id==="z_anx")return;
+  var t=tools.filter(function(q){return q.tg===m.id});
+  if(t.length)h+='<h3 class="sub">כלים ל'+esc(qNm(m))+'</h3>'+yn(t);
+ });
+ if(ot.length)h+='<h3 class="sub">תיעוד נוסף</h3>'+yn(ot);
+ return h;
+}
+function toolsAnalysis(mid,from){
+ var res=toolsFor(mid).map(function(q){var s=toolStats(q.id,mid,CS.mode,from);s.q=q;s.ok=s.ny>=3&&s.nn>=3;s.d=s.ok?s.an-s.ay:null;return s});
+ return {all:res,okl:res.filter(function(x){return x.ok}).sort(function(a,b){return b.d-a.d}),wait:res.filter(function(x){return !x.ok})};
+}
+function segHtml(attr,cur,arr){return '<div class="seg" style="margin:.4rem 0">'+arr.map(function(r){return '<button '+attr+'="'+r[0]+'" class="'+(cur===r[0]?"on":"")+'">'+r[1]+"</button>"}).join("")+"</div>"}
+function drawCalm(){
+ var B=$("cmbody");if(!B)return;
+ var ms=calmMeasures();
+ if(!ms.length){B.innerHTML='<p class="muted">אין מדד פעיל. אפשר להוסיף בניהול שאלות.</p>';return}
+ if(!ms.some(function(q){return q.id===CS.m}))CS.m=ms[0].id;
+ var mq=qById(CS.m),mid=mq.id,a0=qMin(mq),b0=qMax(mq),t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
+ var ds=Object.keys(db.logs).sort().filter(function(d){return d>=from&&d<=t&&scAt(d,mid)!==null});
+ var vals=ds.map(function(d){return scAt(d,mid)}),n=vals.length;
+ function card(h,b){return '<div class="card"><h2>'+h+"</h2>"+b+"</div>"}
+ var h='';
+ if(ms.length>1)h+='<div class="seg" style="margin:.4rem 0">'+ms.map(function(q){return '<button data-cm="'+q.id+'" class="'+(q.id===mid?"on":"")+'">'+esc(qNm(q))+"</button>"}).join("")+"</div>";
+ h+=segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]]);
+ h+='<div class="row" style="margin:.4rem 0"><button class="btn ghost sm" id="cmEdit">עריכת תיאורי הרמות</button><button class="btn sm" id="cmTg">כלים ייעודיים</button></div>';
+ if(!n){B.innerHTML=h+card("סיכום",'<p class="muted">עדיין אין דירוגים בתקופה הזו. הדירוג נשמר בשאלון הרגיעה היומי.</p>');bindCm(B);return}
+ var rg=b0-a0,gT=a0+Math.round(rg*.2),hT=a0+Math.round(rg*.7);
+ var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),good=vals.filter(function(v){return v<=gT}).length,hard=vals.filter(function(v){return v>=hT}).length;
+ h+=card("סיכום: "+esc(qNm(mq)),'<div class="tiles"><div class="tile"><b>'+n+'</b>ימים מדורגים</div><div class="tile"><b>'+f1(mean(vals))+'</b>ממוצע</div><div class="tile"><b>'+mn+'</b>הכי נמוך</div><div class="tile"><b>'+mx+'</b>הכי גבוה</div><div class="tile"><b>'+Math.round(good/n*100)+'%</b>ימים טובים (עד '+gT+')</div><div class="tile"><b>'+Math.round(hard/n*100)+'%</b>ימים קשים ('+hT+'+)</div></div>');
+ var span=all?Math.min(180,Math.max(14,dayDiff(ds[0],t)+1)):+CS.r,lv=[],ll=[];
+ for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,mid));ll.push(sdate(d))}
+ h+=card("מגמה יומית",lineSvg(lv,ll,{max:b0,color:"var(--amber-500)",label:"רמה יומית"})+'<div class="muted">'+a0+" = הכי טוב, "+b0+" = הכי קשה. נמוך יותר טוב יותר.</div>");
+ var wk=[],wl=[];
+ for(var w=11;w>=0;w--){var ws=addDays(sunday(t),-w*7),s=0,c=0;for(var k=0;k<7;k++){var v=scAt(addDays(ws,k),mid);if(v!==null){s+=v;c++}}wk.push(c?Math.round(s/c*10)/10:0);wl.push(sdate(ws))}
+ h+=card("ממוצע שבועי (12 שבועות)",barsSvg([wk],wl,{max:b0,colors:["var(--amber-500)"],label:"ממוצע שבועי"}));
+ var cn=[],cl2=[];for(var x=a0;x<=b0;x++){cn.push(0);cl2.push(String(x))}
+ vals.forEach(function(v){if(v>=a0&&v<=b0)cn[v-a0]++});
+ h+=card("התפלגות הרמות",barsSvg([cn],cl2,{colors:["var(--indigo-500)"],label:"התפלגות"})+'<div class="muted">כמה ימים היו בכל רמה</div>');
+ if(mid==="z_anx"){
+  var an=toolsAnalysis(mid,from),tools=toolsFor(mid);
+  h+='<h3 class="sub">כלים לחרדה כללית</h3>'+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]])+'<div class="muted" style="margin-bottom:.6rem">'+(CS.mode==="next"?"משווה את רמת הלחץ של היום שאחרי השימוש בכלי.":"משווה את רמת הלחץ באותו יום שבו השתמשת בכלי.")+" זה קשר סטטיסטי ולא הוכחה. ביום קשה אולי מתרגלים פחות, ולכן כדאי להסתכל גם על ״למחרת״. כלים שמיועדים למדד מסוים נמצאים בכפתור כלים ייעודיים.</div>";
+  if(an.okl.length&&an.okl[0].d>=0.5)h+='<div class="card"><b>הכלי שנקשר להכי הרבה הקלה:</b> '+esc(an.okl[0].q.text)+" (ממוצע "+f1(an.okl[0].ay)+" כשבוצע, לעומת "+f1(an.okl[0].an)+" כשלא)</div>";
+  if(!tools.length)h+='<p class="muted">אין כלים לחרדה כללית. אפשר להוסיף בניהול שאלות.</p>';
+  else{
+   h+='<div class="card">'+an.okl.concat(an.wait).map(toolRow).join("")+"</div>";
+   var grp=[[],[],[],[]];
+   Object.keys(db.logs).forEach(function(dd){
+    if(dd<from||dd>t)return;var a=db.logs[dd].answers||{},c=0,any=false;
+    tools.forEach(function(q){if(a[q.id]===true){c++;any=true}else if(a[q.id]===false)any=true});
+    if(!any)return;
+    var v=scAt(CS.mode==="next"?addDays(dd,1):dd,mid);if(v===null)return;
+    grp[Math.min(c,3)].push(v);
+   });
+   h+=card("לפי מספר הכלים ביום",'<div class="tiles">'+["0","1","2","3+"].map(function(l,i){return '<div class="tile"><b>'+f1(mean(grp[i]))+"</b>"+l+" כלים<br>"+grp[i].length+" ימים</div>"}).join("")+'</div><div class="muted">ממוצע הרמה כשבוצעו כך וכך כלים באותו יום</div>');
+  }
+ }else h+='<h3 class="sub">כלים</h3><div class="card"><p class="muted" style="margin-bottom:.6rem">הכלים של המדד הזה מוצגים בעמוד כלים ייעודיים.</p><button class="btn block" id="cmTg2">כלים ייעודיים</button></div>';
+ B.innerHTML=h;bindCm(B);
+}
+function bindCm(B){
+ B.querySelectorAll("[data-cm]").forEach(function(b){b.onclick=function(){CS.m=b.dataset.cm;drawCalm()}});
+ B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawCalm()}});
+ B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawCalm()}});
+ var e=$("cmEdit");if(e)e.onclick=function(){SB=openCalm;openAnxEdit(CS.m)};
+ ["cmTg","cmTg2"].forEach(function(id){var g=$(id);if(g)g.onclick=function(){SB=openCalm;openTargeted()}});
+}
+function openTargeted(){askAnx(function(){sheet("כלים ייעודיים",'<div id="tgbody"></div>');drawTg()})}
+function drawTg(){
+ var B=$("tgbody");if(!B)return;
+ var ms=calmMeasures().filter(function(m){return m.id!=="z_anx"}),t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
+ var h='<div class="muted" style="margin:.4rem 0">כל מדד ייעודי עם הכלים שהוגדרו עבורו, ובדיקה אם הכלים נקשרים לרמה נמוכה יותר של אותו מדד.</div>'+segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]])+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]]);
+ if(!ms.length)h+='<div class="card"><p class="muted">עדיין אין מדדים ייעודיים. אפשר להוסיף בניהול שאלות (קטגוריית תרגול רגיעה, סוג: מדד), ואחר כך להגדיר כלים שמיועדים אליו.</p></div>';
+ ms.forEach(function(m){
+  var vals=Object.keys(db.logs).filter(function(d){return d>=from&&d<=t&&scAt(d,m.id)!==null}).sort().map(function(d){return scAt(d,m.id)});
+  var an=toolsAnalysis(m.id,from),tl=an.all.length;
+  var lv=[],ll=[],span=all?60:Math.min(+CS.r,60);
+  for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,m.id));ll.push(sdate(d))}
+  h+='<div class="card"><h2>'+esc(qNm(m))+'</h2><div class="muted">'+(vals.length?vals.length+" ימים מדורגים · ממוצע "+f1(mean(vals))+" מתוך "+qMax(m):"עדיין אין דירוגים בתקופה הזו")+"</div>"+
+   (vals.length>1?lineSvg(lv,ll,{max:qMax(m),color:"var(--amber-500)",label:qNm(m)}):"")+
+   (an.okl.length&&an.okl[0].d>=0.5?'<div class="ins"><b>הכלי שנקשר להכי הרבה הקלה:</b> '+esc(an.okl[0].q.text)+"</div>":"")+
+   (tl?an.okl.concat(an.wait).map(toolRow).join(""):'<p class="muted" style="margin-top:.5rem">אין עדיין כלים ייעודיים למדד הזה. אפשר להוסיף בניהול שאלות (סוג: כלי, מיועד ל: '+esc(qNm(m))+").</p>")+"</div>";
+ });
+ B.innerHTML=h;
+ B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawTg()}});
+ B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawTg()}});
+}
+function openAnxEdit(qid){
+ var q=qById(qid)||qById("z_anx"),a=qMin(q),b=qMax(q);
+ var h='<div class="muted" style="margin:.5rem 0">אפשר לדייק את התיאור של כל רמה. התיאורים מופיעים במקרא הרמות בשאלון.</div>';
+ for(var i=a;i<=b;i++)h+='<div class="lgrow" style="align-items:flex-start"><span class="lgn" style="background:'+lvCol(q,i)+'">'+i+'</span><textarea data-ad="'+i+'" style="min-height:70px" aria-label="רמה '+i+'">'+esc(qLab(q,i))+"</textarea></div>";
+ h+='<div class="row" style="margin-top:.8rem"><button class="btn" id="adSave">שמירה</button><button class="btn ghost" id="adReset">איפוס לברירת מחדל</button></div>';
+ sheet("עריכת תיאורי הרמות: "+qNm(q),h);
+ function collect(reset){
+  var arr=[];
+  $("overlay").querySelectorAll("[data-ad]").forEach(function(t){var i=+t.dataset.ad;arr[i-a]=reset?defLab(q,i):t.value.trim()});
+  if(q.id==="z_anx"){db.anx=db.anx||{};db.anx.desc={};arr.forEach(function(v,k){var i=k+a;if(v&&v!==ANXD[i])db.anx.desc[i]=v})}
+  else q.lab=arr;
+ }
+ $("adSave").onclick=function(){collect(false);if(persist()){toast("התיאורים נשמרו");SB=null;openCalm()}};
+ $("adReset").onclick=function(){if(!window.confirm("לאפס את כל התיאורים לברירת המחדל?"))return;collect(true);if(persist()){toast("התיאורים אופסו");SB=null;openCalm()}};
+}
+function openTgPick(id){
+ var q=qById(id),ms=calmMeasures().filter(function(m){return m.id!=="z_anx"});
+ dlg('<h2>למה הכלי מיועד?</h2><p class="muted" style="margin:.5rem 0">'+esc(q.text)+'</p><select id="tgs"><option value="gen">חרדה כללית</option>'+ms.map(function(m){return '<option value="'+m.id+'"'+(q.tg===m.id?" selected":"")+">"+esc(qNm(m))+"</option>"}).join("")+'</select><button class="btn block" id="tgOk">שמירה</button><button class="btn ghost block" id="tgNo">ביטול</button>');
+ $("tgOk").onclick=function(){var v=$("tgs").value;if(v==="gen")delete q.tg;else q.tg=v;if(persist()){toast("נשמר");openQM()}};
+ $("tgNo").onclick=openQM;
+}
+function drawQM(){
+ var B=$("qmbody");if(!B)return;
+ var lk=!ANX_OK,cats=db.cats.filter(function(c){return c!==CALM||!lk});
+ var ms=calmMeasures().filter(function(m){return m.id!=="z_anx"});
+ var h='<div class="card"><h2>הוספת שאלה</h2><div style="display:grid;gap:.6rem"><select id="ncat" aria-label="קטגוריה">'+cats.map(function(c){return "<option>"+esc(c)+"</option>"}).join("")+'</select>'+
+  '<select id="ntype" class="hidden" aria-label="סוג"><option value="tool">כלי (כן או לא)</option><option value="scale">מדד (שאלת מדידה)</option></select>'+
+  '<select id="ntg" class="hidden" aria-label="מיועד ל"><option value="gen">כלי לחרדה כללית</option>'+ms.map(function(m){return '<option value="'+m.id+'">כלי ל'+esc(qNm(m))+"</option>"}).join("")+'</select>'+
+  '<input type="text" id="nnm" class="hidden" placeholder="שם קצר למדד (למשל: לחץ בבטן)"><select id="nsc" class="hidden" aria-label="סולם"><option value="15">סולם 1-5</option><option value="010">סולם 0-10</option></select>'+
+  '<input type="text" id="ntxt" placeholder="נוסח השאלה, למשל: האם ...?"><div class="muted hidden" id="nhint"></div><button class="btn" id="nadd">הוספת שאלה</button></div>'+
+  (lk?'<div class="whybox lockbox" style="margin-top:.8rem"><div>🔒 שאלות הרגיעה (כלים ומדדים) מוגנות בסיסמה</div><button class="btn" id="qmUnlock">פתיחה</button></div>':"")+"</div>";
+ h+='<div class="card"><h2>השאלות שלי</h2><p class="muted" style="margin-bottom:.4rem">שאלה בארכיון לא מופיעה בשאלון, אבל התשובות הקודמות שלה נשמרות בסטטיסטיקה.</p>'+
+  db.cats.map(function(c){
+   if(c===CALM&&lk)return '<div class="qmcat"><div class="row between" style="padding:.6rem 0"><strong>'+esc(c)+'</strong><span class="muted">🔒 מוגן בסיסמה</span></div></div>';
+   var qs=db.questions.filter(function(q){return q.cat===c});
+   return '<details class="qmcat" data-c="'+esc(c)+'"'+(QMO[c]?" open":"")+'><summary><strong>'+esc(c)+'</strong><span class="muted">'+qs.length+' ▾</span></summary>'+(qs.length?qs.map(function(q){
+    var meta=[],tool=c===CALM&&q.kind!=="scale"&&!q.nostat;
+    if(q.days)meta.push("ימים: "+q.days.map(function(i){return "אבגדהוש".charAt(i)+"׳"}).join(","));
+    if(q.goal)meta.push("יעד שבועי: "+q.goal);
+    if(q.kind==="scale")meta.push("מדד "+qMin(q)+"-"+qMax(q));
+    else if(tool){var tm=q.tg&&q.tg!=="gen"?qById(q.tg):null;meta.push("כלי ל"+(tm&&q.tg!=="z_anx"?qNm(tm):"חרדה כללית"))}
+    if(q.archived)meta.push("בארכיון");
+    return '<div class="qmi'+(q.archived?" arch":"")+'"><div class="t">'+esc(q.text)+"</div>"+(meta.length?'<div class="muted">'+meta.join(" · ")+"</div>":"")+
+     '<div class="acts"><button class="btn ghost sm" data-e="'+q.id+'">עריכה</button><button class="btn ghost sm" data-dy="'+q.id+'">ימים</button><button class="btn ghost sm" data-g="'+q.id+'">יעד</button>'+(tool?'<button class="btn ghost sm" data-tg="'+q.id+'">מיועד ל</button>':"")+'<button class="btn ghost sm" data-ar="'+q.id+'">'+(q.archived?"שחזור":"ארכוב")+"</button></div></div>";
+   }).join(""):'<div class="muted" style="padding:.5rem 0">אין שאלות</div>')+"</details>";
+  }).join("")+"</div>";
+ B.innerHTML=h;
+ function tgl(){
+  var c=$("ncat").value===CALM,ty=$("ntype").value;
+  $("ntype").classList.toggle("hidden",!c);$("ntg").classList.toggle("hidden",!(c&&ty==="tool"));
+  $("nnm").classList.toggle("hidden",!(c&&ty==="scale"));$("nsc").classList.toggle("hidden",!(c&&ty==="scale"));
+  $("nhint").classList.toggle("hidden",!c);
+  $("nhint").textContent=ty==="scale"?"מדד נכנס לחלק המדידה בשאלון ולסטטיסטיקת הרגיעה. את תיאורי הרמות אפשר להוסיף בסטטיסטיקת הרגיעה.":"בחר למה הכלי מיועד: לחרדה כללית או למדד ייעודי. הכלי יופיע בשאלון תחת הקבוצה שלו, ובסטטיסטיקה מול המדד שלו.";
+ }
+ $("ncat").onchange=tgl;$("ntype").onchange=tgl;tgl();
+ var ul=$("qmUnlock");if(ul)ul.onclick=function(){askAnx(function(){openQM()})};
+ B.querySelectorAll("details.qmcat").forEach(function(d){d.addEventListener("toggle",function(){QMO[d.dataset.c]=d.open})});
+ $("nadd").onclick=function(){
+  var t=$("ntxt").value.trim();if(!t){toast("כתוב את נוסח השאלה");return}
+  var cat=$("ncat").value,q={id:uid(),cat:cat,text:t,archived:false};
+  if(cat===CALM){
+   if($("ntype").value==="scale"){q.kind="scale";q.nostat=true;q.nm=$("nnm").value.trim()||t;if($("nsc").value==="15"){q.min=1;q.max=5}else{q.min=0;q.max=10}}
+   else{var tg=$("ntg").value;if(tg&&tg!=="gen")q.tg=tg}
+  }
+  db.questions.push(q);QMO[cat]=true;
+  if(persist()){toast("השאלה נוספה");drawQM()}
+ };
+ B.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){
+  var q=qById(b.dataset.e),t=window.prompt("עריכת השאלה",q.text);
+  if(t&&t.trim()){q.text=t.trim();if(persist())drawQM()}}});
+ B.querySelectorAll("[data-ar]").forEach(function(b){b.onclick=function(){var q=qById(b.dataset.ar);q.archived=!q.archived;if(persist())drawQM()}});
+ B.querySelectorAll("[data-tg]").forEach(function(b){b.onclick=function(){openTgPick(b.dataset.tg)}});
+ B.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){
+  var q=qById(b.dataset.g);
+  var v=window.prompt("יעד שבועי: כמה ימי לימוד בשבוע (1-5, ראשון עד חמישי)? השאר ריק כדי להסיר.",q.goal||"");
+  if(v===null)return;v=v.trim();
+  if(v===""){delete q.goal}else{var n=parseInt(v,10);if(!(n>=1&&n<=5)){toast("הזן מספר בין 1 ל-5");return}q.goal=n}
+  if(persist())drawQM()}});
+ B.querySelectorAll("[data-dy]").forEach(function(b){b.onclick=function(){
+  var q=qById(b.dataset.dy);
+  var v=window.prompt("באילו ימים השאלה תופיע? כתוב אותיות מופרדות בפסיק (למשל: ב,ד,ש). השאר ריק להצגה בכל יום.",q.days?q.days.map(function(i){return "אבגדהוש".charAt(i)}).join(","):"");
+  if(v===null)return;v=v.trim();
+  if(!v)delete q.days;else{var ds=[];v.split(/[,\s]+/).forEach(function(c){var i="אבגדהוש".indexOf(c.charAt(0));if(i>=0&&ds.indexOf(i)<0)ds.push(i)});if(!ds.length){toast("לא זוהו ימים");return}q.days=ds.sort()}
+  if(persist())drawQM()}});
+}
+
+/* --- automatic sync (merge, newest wins) --- */
+function loadCloud(cfg){
+ return findGist(cfg).then(function(g){
+  if(!g)return {g:null};
+  return gistText(g).then(function(txt){
+   return decryptPayload(txt).catch(function(e){
+    if(e&&e.name==="OperationError"){
+     var alt=window.prompt("הנתונים בענן הוצפנו בסיסמה אחרת. הכנס את הסיסמה שאיתה הם הוצפנו:");
+     if(!alt)throw e;SESSION_PW=alt;return decryptPayload(txt).then(function(x){savePw(alt);return x});
+    }
+    throw e;
+   }).then(function(cdb){return {g:g,cdb:cdb}});
+  });
+ });
+}
+function autoSync(done){
+ var cfg=syncCfg();
+ if(!cfg.token){toast("קודם צריך להגדיר חיבור לענן בהגדרות");done();return}
+ if(!(window.crypto&&crypto.subtle)){toast("הדפדפן לא תומך בהצפנה");done();return}
+ needPw(function(){
+  busy("מסנכרן עם הענן...");
+  loadCloud(cfg).then(function(r){
+   if(r.g){var m=mergeDb(db,r.cdb);if(!valid(m))throw new Error("merge");applyLocal(m)}
+   return encryptDb(db).then(function(txt){
+    var f={};f[GFILE]={content:txt};
+    return r.g?gh(cfg,"/gists/"+r.g.id,{method:"PATCH",body:JSON.stringify({files:f})}):gh(cfg,"/gists",{method:"POST",body:JSON.stringify({description:GDESC,public:false,files:f})});
+   });
+  }).then(function(){cfg.last=Date.now();setCfg(cfg);unbusy();toast("הסנכרון הושלם");done()}).catch(function(e){unbusy();toast(syncErr(e));done()});
+ });
+}
+
+/* --- daf yomi own statistics --- */
+function gemPct(){
+ var id=gqId();if(!id)return null;
+ var y=0,t=0,y30=0,t30=0,f30=addDays(today(),-29);
+ Object.keys(db.logs).forEach(function(d){
+  if(!counted(d))return;var a=db.logs[d].answers;if(!a)return;var v=a[id];if(v!==true&&v!==false)return;
+  t++;if(v)y++;if(d>=f30){t30++;if(v)y30++}
+ });
+ return {y:y,t:t,y30:y30,t30:t30};
+}
+function gemPctHtml(){
+ var s=gemPct();
+ if(!s||!s.t)return '<div class="muted" style="margin-top:.4rem">אחוז ימי הלימוד: עוד אין נתונים שמורים</div>';
+ var p=Math.round(s.y/s.t*100);
+ return '<div style="margin-top:.5rem"><div class="row between"><span>אחוז ימי הלימוד</span><span><b>'+p+"%</b> ("+s.y+" מתוך "+s.t+' ימים)</span></div><div class="bar sm '+cls(p)+'"><i style="width:'+p+'%"></i></div>'+(s.t30?'<div class="muted">30 ימים אחרונים: '+Math.round(s.y30/s.t30*100)+"%</div>":"")+"</div>";
 }
 
 boot();
