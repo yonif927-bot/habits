@@ -217,6 +217,25 @@ h3.sub{font-size:1rem;color:var(--indigo-600);margin:1.1rem 0 .2rem;padding-top:
 .dtr.on{background:var(--emerald-50);border-color:var(--emerald-500)}
 .dtc{flex:none;width:1.4rem;height:1.4rem;border-radius:.4rem;border:2px solid var(--slate-300);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
 .dtr.on .dtc{background:var(--emerald-500);border-color:var(--emerald-500)}
+
+.qhead{display:flex;gap:.5rem;align-items:flex-start}
+.qhead p{flex:1}
+.qbtns{display:flex;gap:.3rem;flex:none}
+.exb{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--slate-100);color:var(--muted);font-size:.95rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.exb.on{background:var(--amber-100);color:var(--amber-700);outline:2px solid var(--amber-500)}
+.pen{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--slate-100);color:var(--muted);font-size:1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.pen:hover{background:var(--indigo-50);color:var(--indigo-600)}
+.hqc{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--amber-500);border-radius:1rem;padding:.9rem 1rem;margin:.7rem 0;box-shadow:var(--shadow)}
+.hqc.done{border-inline-start-color:var(--emerald-500)}
+.hqc .qt{white-space:pre-wrap;font-weight:600;margin-top:.5rem;overflow-wrap:anywhere}
+.hqa{background:var(--emerald-50);border-radius:.75rem;padding:.7rem .9rem;margin-top:.6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.ntc{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--indigo-500);border-radius:1rem;padding:.9rem 1rem;margin:.7rem 0;box-shadow:var(--shadow)}
+.ntt{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.6rem;line-height:1.7}
+.infobox{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.7rem;line-height:1.75;background:var(--slate-100);border-radius:.75rem;padding:.8rem .9rem}
+.rmbd{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+.rb{padding:.4rem .7rem;border-radius:.7rem;background:var(--card);border:1.5px solid var(--line);font-size:.85rem;font-weight:600}
+.rb.on{background:var(--emerald-600);border-color:var(--emerald-600);color:#fff}
+.rb.td{outline:2px solid var(--amber-400);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -280,7 +299,7 @@ var SCHED=[["2026-11-12", "ח\"א קיט.", "סי׳ פט", "הלכות תפלה 
  IYUN=[["רו, א", "סוגיה כח: טעויות בברכה"], ["רו, ה", "סוגיה לז: הפסק בברכות הנהנין"], ["רו, ו", "סוגיה מא: הוצאת אחרים ידי חובתם"], ["רז", "סוגיה נ: ברכת \"בורא נפשות\""], ["רח", "פקיעת שם לחם / שיעור ברכה אחרונה"], ["רט, ג", "מהות חיוב הברכות / יין ושמן"], ["רי, א-ב", "בציעת הפת / מעין שלוש"], ["ריא, א-ו", "דיני קדימה בברכות"], ["ריב, א", "סוגיה מה: עיקר וטפל נפרדים"], ["ריג, א", "סוגיה מא: הוצאת אחרים"], ["רטו, א", "סוגיה נז: עניית אמן"], ["ריז, ג", "סוגיה מג: ברכות הריח"], ["ריח, א-ז", "ברכות הראייה והנסים"], ["ריט", "סוגיה פט: ברכת הגומל"], ["רכ-רכב", "תענית חלום והודאה (גשמים)"], ["רכג", "ברכת שהחיינו וכלים חדשים"], ["רכד", "ברכות מעשה אנוש ובתי ישראל"], ["רכה", "ברכות הראייה (יסוד, שהחיינו)"], ["רכו-רל", "ברכות פרטיות ותופעות טבע"], ["פט, א", "סוגיה עב: זמן תפילת שחרית"], ["פט, ב", "סוגיה פב: אכילה ועשיית צרכי האדם לפני התפילה (7)"], ["פט, ג", "סוגיה פא: אכילה ועשיית צרכי האדם לפני התפילה (6)"], ["פט, ד-ה", "סוגיה פ: אכילה ועשיית צרכי האדם לפני התפילה (5)"], ["פט, ו", "סוגיה פא: אכילה ועשיית צרכי האדם לפני התפילה (6)"], ["פט, ח", "סוגיה צה: שהייה בין תפילה לתפילה"], ["צ, א-ב", "סוגיה קכא: תיקון מקום התפילה (4)"], ["צ, ד", "סוגיה קיט: תיקון מקום התפילה (2)"], ["צ, ה", "סוגיה קכ: תיקון מקום התפילה (3)"], ["צ, ו", "סוגיה קכג: תיקון מקום התפילה (6)"], ["צ, ז", "סוגיה קכה: תיקון מקום התפילה (8)"], ["צ, ט · צ, טז · צ, יח", "סוגיה קכט: חיוב אמירת קדיש"], ["צ, יט", "סוגיה קכב: תיקון מקום התפילה (5)"], ["צ, כ", "סוגיה קכו: תיקון הגוף"], ["צ, כא-כג", "סוגיה קכב: תיקון מקום התפילה (5)"], ["צ, כד", "סוגיה קד: ישיבה בתוך ארבע אמות"], ["צ, כז", "סוגיה סג: דיני ערוה לקריאת שמע (4)"], ["צב, א-ב", "סוגיה נב: דיני ערוה לקריאת שמע (1)"], ["צב, ד", "סוגיה לג: נטילת ידיים לקריאת שמע"], ["צג, א · צג, ב · צג, ג", "סוגיה צט: הכנה לתפילה"], ["צג, ד", "סוגיה מא: חתן הרוצה להחמיר"], ["צד, א-ב", "סוגיה צב: נוכח המקדש"], ["צד, ד", "סוגיה צא: תפילה מעומד (1)"], ["צד, ט", "סוגיה צד: תפילת מוסף - בציבור או ביחיד?"], ["צה", "סוגיה קכז: הסדרת התפילה"], ["צז, א-ד", "סוגיה קב: השווית הקול"], ["צח, א", "סוגיה ק: כוונה בתפילה"], ["צח, ג", "סוגיה פט: תפילה קצרה"], ["צח, ד", "סוגיה קכז: הסדרת התפילה"], ["צט, א · צט, ג", "סוגיה קג: תפילת שיכור"], ["ק", "סוגיה קכח: תפילה בציבור"], ["קא, א", "סוגיה ק: כוונה בתפילה"], ["קא, ב", "סוגיה קב: השווית הקול"], ["קא, ד", "סוגיה כו: קריאת שמע ותפילה בלעז"], ["קב, א-ד", "סוגיה קד: ישיבה בתוך ארבע אמות"], ["קג", "סוגיה קב: השווית הקול"], ["קד, א", "סוגיה קו: הפסקה בתפילה"], ["קד, ב", "סוגיה קז: הבדלה בתפילה"], ["קד, ג", "סוגיה קו: הפסקה בתפילה"], ["קד, ד · קד, ה · קד, ו", "סוגיה קז: הבדלה בתפילה"], ["קה", "סוגיה צה: שהייה בין תפילה לתפילה"], ["קו, א", "סוגיה מו: הרהור כדיבור"], ["קח, ו · קח, יא", "סוגיה עב: זמן תפילת שחרית"], ["קח, יב", "סוגיה קז: הבדלה בתפילה"], ["קט, א", "סוגיה קל: קדיש"], ["קי, א", "סוגיה פד: נוסח תפילת עמידה"], ["קי, ג", "סוגיה פט: תפילה קצרה"], ["קי, ו-ז", "סוגיה צ: תפילת הדרך"], ["קי, ח", "סוגיה פג: תפילה בכניסה לבית המדרש"], ["קיא, א", "סוגיה ח: סוף זמן קריאת שמע של ערבית (1)"], ["קיב, א", "סוגיה קיב: \"לעולם יסדר אדם שבחו...\" (2)"], ["קיב, ב", "סוגיה טו: שינוי נוסח הברכה (2)"], ["קיג, א · קיג, ד-ה", "סוגיה קיז: נפילת אפיים"], ["קיג, ט", "סוגיה קט: ש\"ץ שטעה בתפילתו"], ["קיד, ג-ו", "סוגיה פו: \"עקר רגליו חוזר לראש\""], ["קיד, ו", "סוגיה צט: הכנה לתפילה"], ["קיד, ז", "סוגיה קז: הבדלה בתפילה"], ["קיז, ג-ד · קיז, ה", "סוגיה פו: \"עקר רגליו חוזר לראש\""], ["קיח", "סוגיה קטו: טעות בנוסח התפילה"], ["קיט, א", "סוגיה קיד: תוספות בתפילה"], ["קיט, ג", "סוגיה קיא: \"לעולם יסדר אדם שבחו...\" (1)"], ["קכב", "סוגיה פח: \"העושה תפילתו קבע...\""], ["קכב, א", "סוגיה צג: בתי ישראל בישובם"], ["קכג, א-ג", "סוגיה קיז: נפילת אפיים"], ["קכד, א · קכד, י", "סוגיה צח: השלמת תוספת בין ברכה לברכה"], ["קכו, א · קכו, ב", "סוגיה קט: ש\"ץ שטעה בתפילתו"], ["קכו, ג", "סוגיה קיא: \"לעולם יסדר אדם שבחו...\" (1)"], ["קל", "סוגיה פד: נוסח תפילת עמידה"], ["קלא, א-ב · קלא, ד · קלא, ו-ח", "סוגיה קיח: תיקון מקום התפילה (1)"], ["קלב, א", "סוגיה קח: הוספת שמות תואר"], ["קלב, ב", "סוגיה קיא: \"לעולם יסדר אדם שבחו...\" (1)"], ["קנ, א", "סוגיה מח: היקף חיוב קריאת שמע מהתורה"], ["קנב, א", "סוגיה לא: הפסקה בקריאת שמע להנחת תפילין"], ["קנג, א", "סוגיה כב: נוסח הברכה שלאחר קריאת שמע"], ["קנג, ב", "סוגיה יג: עמידה והטיה בקריאת שמע"], ["רב, א", "סוגיה ד: ברכה על דבר מזיק"], ["רב, א (המשך)", "המשך הלכות ברכת המזון"], ["רב, ב", "סוגיה יב: ברכה על פלפל"], ["רב, ג", "סוגיה יא: ברכה על פרי בוסר"], ["רב, ד", "סוגיה ה+ו: עיקר וטפל בתערובת"], ["רב, ה", "סוגיה ט: הגדרת פרי עץ"], ["רב, ו", "סוגיה י: גרעינים וקליפות"], ["רב, ז", "סוגיה כ: שתיתא"], ["רב, י", "סוגיה כד: שיעור ברכה אחרונה"], ["רב, יח", "סוגיה יג: ברכה על חמשת מיני דגן"], ["רג, ב-ג", "סוגיה כז: הגדרת עץ לעניין ברכה"], ["רד, ח-יא", "סוגיה כא/כט/נא: ברכה על איסור/שהכל"], ["רה, א", "סוגיה כד: שיעור ברכה אחרונה"]];
 var SHAS=[["ברכות", 64, "זרעים"], ["שבת", 157, "מועד"], ["עירובין", 105, "מועד"], ["פסחים", 121, "מועד"], ["יומא", 88, "מועד"], ["סוכה", 56, "מועד"], ["ביצה", 40, "מועד"], ["ראש השנה", 35, "מועד"], ["תענית", 31, "מועד"], ["מגילה", 32, "מועד"], ["מועד קטן", 29, "מועד"], ["חגיגה", 27, "מועד"], ["יבמות", 122, "נשים"], ["כתובות", 112, "נשים"], ["נדרים", 91, "נשים"], ["נזיר", 66, "נשים"], ["סוטה", 49, "נשים"], ["גיטין", 90, "נשים"], ["קידושין", 82, "נשים"], ["בבא קמא", 119, "נזיקין"], ["בבא מציעא", 119, "נזיקין"], ["בבא בתרא", 176, "נזיקין"], ["סנהדרין", 113, "נזיקין"], ["מכות", 24, "נזיקין"], ["שבועות", 49, "נזיקין"], ["עבודה זרה", 76, "נזיקין"], ["הוריות", 14, "נזיקין"], ["זבחים", 120, "קדשים"], ["מנחות", 110, "קדשים"], ["חולין", 142, "קדשים"], ["בכורות", 61, "קדשים"], ["ערכין", 34, "קדשים"], ["תמורה", 34, "קדשים"], ["כריתות", 28, "קדשים"], ["מעילה", 22, "קדשים"], ["תמיד", 9, "קדשים"], ["נדה", 73, "טהרות"]];
 var db=null, tab="wizard", fresh=false;
-var W={date:null,auto:true,idx:0,ans:{},notes:{},why:{},xn:{},pu:{},sc:{},prot:null};
+var W={date:null,auto:true,idx:0,ans:{},notes:{},why:{},xn:{},pu:{},sc:{},ex:{},prot:null};
 var S={range:"all"}, St={sum:"week"}, J={onlyStar:false,q:"",cat:"",from:"",to:""};
 
 /* ---------- helpers ---------- */
@@ -295,7 +314,7 @@ function heDate(s){return parse(s).toLocaleDateString("he-IL",{weekday:"long",da
 function counted(d){var w=parse(d).getDay();return w!==5&&w!==6}
 function ensure(){if(!db.study)db.study={h:0,i:0,log:{}};if(!db.study.log)db.study.log={};if(!db.reasons)db.reasons={};
  if(!db.gem)db.gem={cur:"בבא מציעא",prog:{"בבא מציעא":50}};if(!db.gem.prog)db.gem.prog={};
- if(!db.hq)db.hq=[];if(!db.topics)db.topics=["שבת","כשרות","תפילה","ברכות"];if(!db.tasks)db.tasks=[];if(!db.money)db.money=[];if(!db.sport)db.sport={};if(!db.dt)db.dt={};if(!db.anx)db.anx={};if(!db.anx.desc)db.anx.desc={};migrate()}
+ if(!db.hq)db.hq=[];if(!db.topics)db.topics=["שבת","כשרות","תפילה","ברכות"];if(!db.tasks)db.tasks=[];if(!db.money)db.money=[];if(!db.sport)db.sport={};if(!db.dt)db.dt={};if(!db.rmb)db.rmb={p:{}};if(!db.rmb.p)db.rmb.p={};if(!db.del)db.del={};if(!db.anx)db.anx={};if(!db.anx.desc)db.anx.desc={};migrate()}
 function cl(x){return JSON.parse(JSON.stringify(x))}
 function canon(q){return q.cat+"|"+String(q.text).trim().replace(/\s+/g," ")}
 function sunday(d){return addDays(d,-parse(d).getDay())}
@@ -338,6 +357,12 @@ function migrate(){
  var za=db.questions.filter(function(q){return q.id==="z_anx"})[0];if(za&&!za.nm){za.nm="חרדה כללית";ch=true}
  var gk=db.questions.filter(function(q){return q.id===db.study.gq})[0]||db.questions.filter(function(q){return /דף יומי|כשני דפים|בדף היום/.test(q.text)})[0];
  if(gk&&!gk.nostat){gk.nostat=true;ch=true}
+ if(!sp.mig5){addQ("z_rmb","למידה","האם למדת רמב״ן היום?",{});sp.mig5=1;ch=true}
+ var zd=db.questions.filter(function(q){return q.id==="z_dream"})[0];if(zd&&!zd.archived){zd.archived=true;zd.u=Date.now();ch=true}
+ if(!sp.mny1){
+  [["mn_chol1",39,"צ׳ולנט"],["mn_groc1",18,"מכולת"]].forEach(function(e){if(!db.money.some(function(m){return m.id===e[0]}))db.money.push({id:e[0],pot:"daily",kind:"out",amt:e[1],note:e[2],date:"2026-12-07",ts:Date.now()})});
+  sp.mny1=1;ch=true;
+ }
  if(!sp.start){sp.start=sunday(today());ch=true}
  if(!sp.protStart){sp.protStart=addDays(today(),7);ch=true}
  if(!sp.protGoal){sp.protGoal=160;ch=true}
@@ -362,7 +387,7 @@ function dedupeDb(d){
  if(!rm)return 0;
  d.questions=out;
  function rk(o){if(!o)return;Object.keys(o).forEach(function(k){if(map[k]){if(o[map[k]]===undefined)o[map[k]]=o[k];delete o[k]}})}
- Object.keys(d.logs).forEach(function(dt){var l=d.logs[dt];rk(l.answers);rk(l.why);rk(l.xn);rk(l.sc)});
+ Object.keys(d.logs).forEach(function(dt){var l=d.logs[dt];rk(l.answers);rk(l.why);rk(l.xn);rk(l.sc);rk(l.ex)});
  if(d.reasons)Object.keys(d.reasons).forEach(function(k){if(map[k]){var a=d.reasons[map[k]]||(d.reasons[map[k]]=[]);d.reasons[k].forEach(function(x){if(!a.some(function(y){return y.id===x.id}))a.push(x)});delete d.reasons[k]}});
  if(d.study){if(map[d.study.hq])d.study.hq=map[d.study.hq];if(map[d.study.gq])d.study.gq=map[d.study.gq]}
  return rm;
@@ -388,22 +413,22 @@ function seed(){
  return {version:1,cats:SEED.cats.slice(),questions:qs,logs:{},lastExport:null};
 }
 function persist(keep){
- if(!keep)db.updatedAt=Date.now();
- try{localStorage.setItem(KEY,JSON.stringify(db));if(Object.keys(db.logs).length)idbPut(JSON.stringify(db));return true}
+ if(!keep){db.updatedAt=Date.now();stampSport()}
+ try{localStorage.setItem(KEY,JSON.stringify(db));try{localStorage.setItem(KEY+"_prog",JSON.stringify({study:db.study,gem:db.gem}))}catch(e5){}if(Object.keys(db.logs).length)idbPut(JSON.stringify(db));return true}
  catch(e){toast("לא ניתן לשמור: האחסון חסום או מלא");return false}
 }
 function loadDb(){
  try{
   localStorage.setItem(KEY+"_t","1");localStorage.removeItem(KEY+"_t");
   var raw=localStorage.getItem(KEY);
-  if(!raw){db=seed();fresh=true;persist();return true}
+  if(!raw){db=seed();fresh=true;restoreProg();persist();return true}
   var d=JSON.parse(raw);
-  if(!valid(d)){db=seed();persist()}else db=d;
+  if(!valid(d)){db=seed();restoreProg();persist()}else db=d;
   return true;
  }catch(e){
   try{ if(!localStorage) return false; }catch(e2){return false}
   /* JSON corrupted but storage works */
-  try{localStorage.setItem(KEY+"_t","1");localStorage.removeItem(KEY+"_t");db=seed();persist();return true}catch(e3){return false}
+  try{localStorage.setItem(KEY+"_t","1");localStorage.removeItem(KEY+"_t");db=seed();restoreProg();persist();return true}catch(e3){return false}
  }
 }
 function valid(d){
@@ -467,11 +492,6 @@ function syncErr(e){
  if(e&&e.name==="OperationError")return "לא ניתן לפענח את נתוני הענן. הם הוצפנו עם סיסמה אחרת.";
  return "הסנכרון נכשל"+(e&&e.status?" (קוד "+e.status+")":e&&e.name?" ("+e.name+")":"")+". בדוק שיש חיבור לאינטרנט ושהמפתח הודבק במלואו עם הרשאת gist.";
 }
-function mergeStudy(a,b){
- a=a||{};b=b||{};var r={h:Math.max(a.h||0,b.h||0),i:Math.max(a.i||0,b.i||0),log:{},hq:a.hq||b.hq,gq:a.gq||b.gq};
- [a.log||{},b.log||{}].forEach(function(L){Object.keys(L).forEach(function(d){var o=r.log[d]||(r.log[d]={h:0,i:0});o.h=Math.max(o.h,L[d].h||0);o.i=Math.max(o.i,L[d].i||0);o.g=Math.max(o.g||0,L[d].g||0)})});
- return r;
-}
 function mergeReasons(a,b){
  var r={};[a||{},b||{}].forEach(function(S){Object.keys(S).forEach(function(q){
   var arr=r[q]||(r[q]=[]);S[q].forEach(function(x){var e=arr.filter(function(y){return y.id===x.id})[0];if(e)e.n=Math.max(e.n,x.n);else arr.push({id:x.id,t:x.t,n:x.n})})})});
@@ -487,44 +507,6 @@ function mergeHq(a,b){
   if(!e||(x.at||0)>(e.at||0)||(!e.a&&x.a)||((x.at||0)===(e.at||0)&&(x.ts||0)>(e.ts||0)))m[x.id]=x});
  return Object.keys(m).map(function(k){return m[k]});
 }
-function mergeLog(y,x){
- var nw=(x.savedAt||0)>(y.savedAt||0)?x:y,od=nw===x?y:x,r=cl(od);
- ["answers","notes","why","xn","sc"].forEach(function(k){if(nw[k]){r[k]=r[k]||{};Object.keys(nw[k]).forEach(function(q){r[k][q]=nw[k][q]})}});
- var s1=od.noteSignificance||{},s2=nw.noteSignificance||{},sg={};
- Object.keys(s1).concat(Object.keys(s2)).forEach(function(c){sg[c]=Math.max(s1[c]||0,s2[c]||0)});
- r.noteSignificance=sg;
- if(nw.pu)r.pu=cl(nw.pu);if(nw.prot!=null)r.prot=nw.prot;
- r.savedAt=Math.max(x.savedAt||0,y.savedAt||0);
- return r;
-}
-function remapLog(l,map){
- var r=cl(l);["answers","why","xn","sc"].forEach(function(k){if(!r[k])return;var o={};Object.keys(r[k]).forEach(function(q){o[map[q]||q]=r[k][q]});r[k]=o});
- return r;
-}
-function mergeDb(a,b){
- var w=(a.updatedAt||0)>=(b.updatedAt||0)?a:b,o=w===a?b:a,r=cl(w);
- if(!r.sport)r.sport={};if(!r.sport.adj)r.sport.adj={};
- var byId={},byC={},map={};
- r.questions.forEach(function(q){byId[q.id]=q;byC[canon(q)]=q});
- o.questions.forEach(function(q){var h=byId[q.id]||byC[canon(q)];if(h){map[q.id]=h.id}else{var c=cl(q);r.questions.push(c);byId[c.id]=c;byC[canon(c)]=c;map[q.id]=c.id}});
- o.cats.forEach(function(c){if(r.cats.indexOf(c)<0)r.cats.push(c)});
- Object.keys(o.logs).forEach(function(d){var x=remapLog(o.logs[d],map),y=r.logs[d];r.logs[d]=y?mergeLog(y,x):x});
- var orr={};Object.keys(o.reasons||{}).forEach(function(q){orr[map[q]||q]=o.reasons[q]});
- r.reasons=mergeReasons(w.reasons,orr);
- r.gem=mergeGem(w.gem,o.gem);r.hq=mergeHq(a.hq,b.hq);
- r.topics=(w.topics||[]).concat((o.topics||[]).filter(function(t){return (w.topics||[]).indexOf(t)<0}));
- r.study=mergeStudy(w.study,o.study);
- var dtm={};[w.dt||{},o.dt||{}].forEach(function(x){Object.keys(x).forEach(function(k){if(x[k])dtm[k]=true})});r.dt=dtm;
- r.anx=cl(w.anx||{});if(!r.anx.desc)r.anx.desc={};var oad=(o.anx&&o.anx.desc)||{};Object.keys(oad).forEach(function(k){if(r.anx.desc[k]===undefined)r.anx.desc[k]=oad[k]});
- var tk={};(a.tasks||[]).concat(b.tasks||[]).forEach(function(t){var e=tk[t.id];if(!e||(e.done===null&&t.done!==null))tk[t.id]=t});
- r.tasks=Object.keys(tk).map(function(k){return tk[k]});
- var mk={};(a.money||[]).concat(b.money||[]).forEach(function(m){mk[m.id]=m});r.money=Object.keys(mk).map(function(k){return mk[k]});
- var os=o.sport||{};Object.keys(os).forEach(function(k){if(r.sport[k]===undefined)r.sport[k]=os[k]});
- Object.keys(os.adj||{}).forEach(function(k){if(r.sport.adj[k]===undefined)r.sport.adj[k]=os.adj[k]});
- dedupeDb(r);
- r.lastExport=a.lastExport||null;r.updatedAt=Date.now();
- return r;
-}
 function upload(cfg,g){
  busy("מעלה לענן...");
  return encryptDb(db).then(function(txt){
@@ -534,7 +516,7 @@ function upload(cfg,g){
 }
 function applyLocal(nd,keepTs){
  idbSnapKey("pre-sync",JSON.stringify(db));
- db=nd;
+ db=nd;spBase();
  if(persist(keepTs)){W.date=today();loadDraft()}
 }
 function dlg(html){$("overlay").innerHTML='<div class="overlay"><div class="panel" style="max-width:460px;text-align:right">'+html+'</div></div>'}
@@ -550,7 +532,7 @@ function chooseSync(cfg,r){
  dlg('<h2>איזה נתונים לשמור?</h2>'+side("המכשיר הזה",devN,db.updatedAt)+side("הענן",Object.keys(c.logs).length,r.meta.updatedAt)+
   '<button class="btn block" id="sDev">לשמור את נתוני המכשיר</button><div class="muted">הענן יוחלף בנתוני המכשיר.</div>'+
   '<button class="btn block" id="sCl">לשמור את נתוני הענן</button><div class="muted">נתוני המכשיר יוחלפו (נשמר גיבוי אוטומטי לפני כן).</div>'+
-  '<button class="btn green block" id="sMg">מיזוג של שניהם</button><div class="muted">איחוד לפי תאריך, הרשומה העדכנית יותר מנצחת. לא מוחק דבר, אבל גם לא מעביר מחיקות.</div>'+
+  '<button class="btn green block" id="sMg">מיזוג של שניהם</button><div class="muted">איחוד מלא: בכל יום, שאלה והגדרה נשמרת הגרסה העדכנית יותר, וההתקדמות נשמרת לפי הגבוה. כולל ארכיון שאלות, ספורט, רמב״ן וכסף.</div>'+
   '<button class="btn ghost block" id="sNo">ביטול, לא לשנות כלום</button>');
  $("sNo").onclick=unbusy;
  $("sDev").onclick=function(){upload(cfg,r.g)};
@@ -612,7 +594,7 @@ function needPw(cb){
  var v=window.prompt("הכנס את סיסמת האפליקציה כדי להמשיך");if(v===null)return;
  verifyPw(v).then(function(ok){if(ok){SESSION_PW=v;savePw(v);cb()}else toast("הסיסמה שגויה")});
 }
-function enterApp(){
+function enterApp(){_sp=null;ensure();spBase();
  unlocked=true;
  $("lock").classList.add("hidden");$("app").classList.remove("hidden");
  W.date=today();W.auto=true;loadDraft();renderTabs();render();touchLast();
@@ -818,18 +800,18 @@ function wday(){return parse(W.date).getDay()}
 function qVisible(q){return !q.archived&&(!q.days||q.days.indexOf(wday())>=0)&&!((q.id==="sp_fit"||q.id==="sp_str")&&!fitOn())}
 function visQs(c){return db.questions.filter(function(q){return q.cat===c&&qVisible(q)})}
 function dueTasks(){return db.tasks.filter(function(t){return t.due<=W.date&&(t.done===null||t.doneOn===W.date)})}
-function pagesList(){var p=db.cats.filter(function(c){return visQs(c).length>0});if(dueTasks().length)p.push("#t");p.push("#p");return p}
-function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({date:W.date,ts:Date.now(),ans:W.ans,notes:W.notes,why:W.why,xn:W.xn,pu:W.pu,sc:W.sc,prot:W.prot}))}catch(e){}}
+function pagesList(){var p=db.cats.filter(function(c){return visQs(c).length>0});if(!visQs("ביטחון").length)p.push("#m");if(dueTasks().length)p.push("#t");p.push("#p");return p}
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({date:W.date,ts:Date.now(),ans:W.ans,notes:W.notes,why:W.why,xn:W.xn,pu:W.pu,sc:W.sc,ex:W.ex,prot:W.prot}))}catch(e){}}
 function loadDraft(){
  var l=db.logs[W.date];
  W.ans=l&&l.answers?cl(l.answers):{};W.notes=l&&l.notes?cl(l.notes):{};W.why=l&&l.why?cl(l.why):{};
- W.xn=l&&l.xn?cl(l.xn):{};W.pu=l&&l.pu?cl(l.pu):{};W.prot=l&&l.prot!=null?l.prot:null;W.sc=l&&l.sc?cl(l.sc):{};W.idx=0;
- try{var d=JSON.parse(localStorage.getItem(DRAFT_KEY));if(d&&d.date===W.date&&d.ts>((l&&l.savedAt)||0)){W.ans=d.ans||{};W.notes=d.notes||{};W.why=d.why||{};W.xn=d.xn||{};W.pu=d.pu||{};W.sc=d.sc||{};W.prot=d.prot==null?null:d.prot}}catch(e){}
+ W.xn=l&&l.xn?cl(l.xn):{};W.pu=l&&l.pu?cl(l.pu):{};W.prot=l&&l.prot!=null?l.prot:null;W.sc=l&&l.sc?cl(l.sc):{};W.ex=l&&l.ex?cl(l.ex):{};W.idx=0;
+ try{var d=JSON.parse(localStorage.getItem(DRAFT_KEY));if(d&&d.date===W.date&&d.ts>((l&&l.savedAt)||0)){W.ans=d.ans||{};W.notes=d.notes||{};W.why=d.why||{};W.xn=d.xn||{};W.pu=d.pu||{};W.sc=d.sc||{};W.ex=d.ex||{};W.prot=d.prot==null?null:d.prot}}catch(e){}
 }
 function qHtml(q,hid,gid,showStudy){
  var a=W.ans[q.id];
- return '<div class="q"><p>'+esc(q.text)+"</p>"+sportHint(q)+'<div class="ans"><button class="yes'+(a===true?" on":"")+'" data-a="1" data-q="'+q.id+'">כן</button><button class="no'+(a===false?" on":"")+'" data-a="0" data-q="'+q.id+'">לא</button></div>'+
-  '<div id="why-'+q.id+'"></div>'+(q.kind==="pu"?'<div id="pu-'+q.id+'"></div>':"")+(q.xn?'<div id="xn-'+q.id+'"></div>':"")+((q.id===hid&&showStudy)?'<div id="study"></div>':"")+((q.id===gid&&showStudy)?'<div id="gem"></div>':"")+"</div>";
+ return '<div class="q"><div class="qhead"><p>'+esc(q.text)+"</p>"+exBtn(q)+"</div>"+sportHint(q)+'<div class="ans"><button class="yes'+(a===true?" on":"")+'" data-a="1" data-q="'+q.id+'">כן</button><button class="no'+(a===false?" on":"")+'" data-a="0" data-q="'+q.id+'">לא</button></div>'+
+  '<div id="why-'+q.id+'"></div>'+(q.kind==="pu"?'<div id="pu-'+q.id+'"></div>':"")+(q.xn?'<div id="xn-'+q.id+'"></div>':"")+((q.id===hid&&showStudy)?'<div id="study"></div>':"")+((q.id===gid&&showStudy)?'<div id="gem"></div>':"")+((q.id==="z_rmb"&&showStudy)?'<div id="rmb"></div>':"")+"</div>";
 }
 function drawXn(qid){
  var el=$("xn-"+qid);if(!el)return;
@@ -859,7 +841,7 @@ function drawTk(){
  var el=$("tk-list");if(!el)return;
  var up=db.tasks.filter(function(t){return t.due>W.date&&t.done===null}).sort(function(a,b){return a.due<b.due?-1:1});
  el.innerHTML=up.length?'<div class="muted" style="margin-bottom:.3rem">משימות עתידיות</div>'+up.map(function(t){return '<div class="qitem"><span>'+esc(t.t)+' <span class="muted">· '+sdate(t.due)+'</span></span><button class="btn ghost sm" data-td="'+t.id+'" aria-label="מחיקת משימה">✕</button></div>'}).join(""):'<div class="muted">אין משימות עתידיות.</div>';
- el.querySelectorAll("[data-td]").forEach(function(b){b.onclick=function(){db.tasks=db.tasks.filter(function(t){return t.id!==b.dataset.td});persist();drawTk()}});
+ el.querySelectorAll("[data-td]").forEach(function(b){b.onclick=function(){tomb("tk:"+b.dataset.td);db.tasks=db.tasks.filter(function(t){return t.id!==b.dataset.td});persist();drawTk()}});
 }
 function bindTasks(pg){
  if(pg==="#t")document.querySelectorAll("[data-tk]").forEach(function(b){b.onclick=function(){
@@ -877,7 +859,7 @@ function rWizard(p){
  var pg=pages[W.idx],isCat=pg.charAt(0)!=="#",last=W.idx===pages.length-1,pct=Math.round((W.idx+1)/pages.length*100);
  var isToday=W.date===today(),gid=gqId(),hid=hqId(),showStudy=isToday;
  var body;
- if(pg==="#t")body=tasksTodayHtml();else if(pg==="#p")body=tasksPlanHtml();
+ if(pg==="#t")body=tasksTodayHtml();else if(pg==="#m")body="<h2>כסף</h2>"+moneyBox();else if(pg==="#p")body=tasksPlanHtml();
  else if(pg===CALM&&!ANX_OK)body="<h2>"+esc(pg)+"</h2>"+lockBox();
  else body="<h2>"+esc(pg)+"</h2>"+catQs(pg,hid,gid,showStudy)+(pg==="למידה"&&showStudy&&!hid?'<div class="whybox" style="margin-top:1rem"><strong>התקדמות בהלכה ובעיון</strong><div id="study"></div></div>':"")+(pg==="למידה"&&showStudy&&!gid?'<div class="whybox" style="margin-top:1rem"><strong>דף יומי</strong><div id="gem"></div></div>':"")+(pg==="למידה"?hqBox():"")+(pg==="ספורט"?protBox():"")+(pg==="ביטחון"?moneyBox():"")+
   '<div style="margin-top:1rem"><label for="wnote" class="muted">הערות על הקטגוריה (לא חובה)</label><textarea id="wnote" placeholder="מה היה היום?">'+esc(W.notes[pg]||"")+"</textarea></div>";
@@ -893,14 +875,14 @@ function rWizard(p){
   pair.querySelector(".yes").classList.toggle("on",W.ans[id]===true);
   pair.querySelector(".no").classList.toggle("on",W.ans[id]===false);
   if(W.ans[id]!==false)delete W.why[id];
-  safe(function(){drawWhy(id)});safe(function(){drawXn(id)});safe(function(){drawPu(id)});if(id===hid)safe(drawStudy);if(id===gid)safe(drawGem);saveDraft();
+  safe(function(){drawWhy(id)});safe(function(){drawXn(id)});safe(function(){drawPu(id)});if(id===hid)safe(drawStudy);if(id===gid)safe(drawGem);if(id==="z_rmb")safe(drawRmb);saveDraft();
  }});
  if(isCat){
-  safe(drawStudy);safe(drawGem);
+  safe(drawStudy);safe(drawGem);safe(drawRmb);safe(bindEx);
   visQs(pg).forEach(function(q){safe(function(){drawWhy(q.id)});safe(function(){drawXn(q.id)});safe(function(){drawPu(q.id)})});
   safe(bindHq);safe(bindProt);safe(bindMoney);safe(bindMeasure);
   var wn=$("wnote");if(wn)wn.oninput=function(){var v=this.value.trim();if(v)W.notes[pg]=v;else delete W.notes[pg];saveDraft()};
- }else bindTasks(pg);
+ }else if(pg==="#m")safe(bindMoney);else bindTasks(pg);
  $("prev").onclick=function(){if(isCat)keepNote(pg);W.idx--;render();window.scrollTo(0,0)};
  $("next").onclick=function(){if(isCat)keepNote(pg);if(!last){W.idx++;render();window.scrollTo(0,0)}else saveLog()};
 }
@@ -1035,7 +1017,7 @@ function drawMoney(){
  h+='<div class="card"><h2>תנועות אחרונות</h2>'+(all.length?all.slice(0,30).map(function(m){return '<div class="qitem"><span>'+sdate(m.date)+" · "+POT[m.pot]+" · "+(m.kind==="in"?"נכנס ":"יצא ")+"<b>"+fmtM(m.amt)+"</b>"+(m.note?' <span class="muted">· '+esc(m.note)+"</span>":"")+'</span><button class="btn ghost sm" data-md="'+m.id+'" aria-label="מחיקה">✕</button></div>'}).join(""):'<p class="muted">עוד אין תנועות.</p>')+"</div>";
  B.innerHTML=h;
  B.querySelectorAll("[data-mf]").forEach(function(b){b.onclick=function(){MF.pot=b.dataset.mf;drawMoney()}});
- B.querySelectorAll("[data-md]").forEach(function(b){b.onclick=function(){if(!window.confirm("למחוק את התנועה הזו?"))return;db.money=db.money.filter(function(m){return m.id!==b.dataset.md});if(persist())drawMoney()}});
+ B.querySelectorAll("[data-md]").forEach(function(b){b.onclick=function(){if(!window.confirm("למחוק את התנועה הזו?"))return;tomb("mn:"+b.dataset.md);db.money=db.money.filter(function(m){return m.id!==b.dataset.md});if(persist())drawMoney()}});
 }
 function ringSvg(p,sz,label,color){
  var C=2*Math.PI*40,off=C*(1-Math.max(0,Math.min(100,p))/100);
@@ -1168,33 +1150,6 @@ function xnList(qid){
  draw();
 }
 function openHQ(){sheet("שאלות הלכתיות",'<div id="hqbody"></div>');drawHQ()}
-function drawHQ(){
- var B=$("hqbody");if(!B)return;
- var topics=db.topics.slice();db.hq.forEach(function(x){if(topics.indexOf(x.topic)<0)topics.push(x.topic)});
- var ans=function(x){return !!(x.a&&x.a.trim())};
- var list=db.hq.filter(function(x){return (!HQF.topic||x.topic===HQF.topic)&&(HQF.st==="all"||(HQF.st==="open"?!ans(x):ans(x)))}).sort(function(a,b){return b.ts-a.ts});
- var chip=function(attr,val,label,on){return '<span class="chip'+(on?' on':'')+'"><button '+attr+'="'+esc(val)+'">'+esc(label)+'</button></span>'};
- var h=ringHtml()+'<div class="chips" style="margin:.4rem 0">'+chip("data-ft","","כל הנושאים",!HQF.topic)+topics.map(function(t){return chip("data-ft",t,t,HQF.topic===t)}).join("")+'</div>'+
-  '<div class="chips" style="margin-bottom:.6rem">'+chip("data-fs","all","הכול",HQF.st==="all")+chip("data-fs","open","ממתינות",HQF.st==="open")+chip("data-fs","done","נענו",HQF.st==="done")+'</div>';
- h+=list.length?list.map(function(x){
-  return '<div class="hqi" data-id="'+x.id+'"><div class="row between"><span class="pill">'+esc(x.topic)+'</span><span class="muted">'+(x.date?sdate(x.date):'')+'</span></div><div class="qt">'+esc(x.t)+'</div>'+
-   '<textarea placeholder="התשובה שלי..." aria-label="תשובה">'+esc(x.a||"")+'</textarea>'+
-   '<div class="row"><button class="btn sm" data-sv="1">שמירה</button><select data-tp="1" aria-label="נושא" style="width:auto">'+topics.map(function(t){return '<option'+(t===x.topic?' selected':'')+'>'+esc(t)+'</option>'}).join("")+'</select><button class="delnote" data-dl="1">מחיקה</button><span class="muted" data-stt="1">'+(ans(x)?'נענתה':'ממתינה לתשובה')+'</span></div></div>';
- }).join(""):'<p class="muted">'+(db.hq.length?'אין שאלות שמתאימות לסינון.':'עדיין אין שאלות. אפשר להוסיף אותן בסוף עמוד הלמידה בשאלון היומי.')+'</p>';
- B.innerHTML=h;
- B.querySelectorAll("[data-ft]").forEach(function(b){b.onclick=function(){HQF.topic=b.dataset.ft;drawHQ()}});
- B.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){HQF.st=b.dataset.fs;drawHQ()}});
- B.querySelectorAll(".hqi").forEach(function(el){
-  var it=db.hq.filter(function(x){return x.id===el.dataset.id})[0];if(!it)return;
-  el.querySelector("[data-sv]").onclick=function(){
-   it.a=el.querySelector("textarea").value;it.at=Date.now();
-   if(persist()){updRing();el.querySelector("[data-stt]").textContent=ans(it)?"נענתה":"ממתינה לתשובה";toast("נשמר")}};
-  el.querySelector("[data-tp]").onchange=function(){it.topic=this.value;persist()};
-  el.querySelector("[data-dl]").onclick=function(){
-   if(!window.confirm("למחוק את השאלה הזו?"))return;
-   db.hq=db.hq.filter(function(x){return x!==it});if(persist())drawHQ()};
- });
-}
 function isNative(){return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}
 function remCfg(){try{return JSON.parse(localStorage.getItem(REM_KEY))||{}}catch(e){return {}}}
 function hmOf(t){var p=(t||"22:00").split(":");return (+p[0]||0)*60+(+p[1]||0)}
@@ -1282,6 +1237,8 @@ function saveLog(){
  if(pu)lg.pu=pu;if(W.prot!=null&&protOn())lg.prot=W.prot;
  var scv={};Object.keys(W.sc||{}).forEach(function(q){var v=W.sc[q];if(typeof v==="number"&&v>=0&&v<=10)scv[q]=v});
  if(Object.keys(scv).length)lg.sc=scv;
+ var exv={};Object.keys(W.ex||{}).forEach(function(k){if(typeof W.ex[k]==="boolean")exv[k]=W.ex[k]});if(Object.keys(exv).length)lg.ex=exv;
+ var dl0=cl(old.del||{});Object.keys(notes).forEach(function(c){delete dl0["n:"+c]});Object.keys(xn).forEach(function(q){delete dl0["x:"+q]});if(Object.keys(dl0).length)lg.del=dl0;
  db.logs[W.date]=lg;
  if(!persist())return;
  try{localStorage.removeItem(DRAFT_KEY)}catch(e){}
@@ -1300,10 +1257,10 @@ function rJournal(p){
  p.innerHTML='<div class="card"><div style="display:grid;gap:.6rem">'+
   '<input type="text" id="jq" placeholder="חיפוש בהערות..." value="'+esc(J.q)+'" aria-label="חיפוש">'+
   '<div class="row"><select id="jc" style="flex:1;min-width:120px" aria-label="קטגוריה"><option value="">כל הקטגוריות</option>'+
-  db.cats.map(function(c){return '<option'+(J.cat===c?' selected':'')+'>'+esc(c)+'</option>'}).join("")+'</select>'+
+  db.cats.filter(function(c){return c!==CALM}).map(function(c){return '<option'+(J.cat===c?' selected':'')+'>'+esc(c)+'</option>'}).join("")+'</select>'+
   '<input type="date" id="jfrom" value="'+J.from+'" style="flex:1;min-width:130px" aria-label="מתאריך">'+
   '<input type="date" id="jto" value="'+J.to+'" style="flex:1;min-width:130px" aria-label="עד תאריך"></div>'+
-  '<div class="row between"><button class="btn sm ghost" id="jf"></button><button class="btn sm ghost" id="jclr">ניקוי סינון</button></div></div></div><div id="jlist"></div><div class="card"><button class="btn block" id="hqBtn"></button></div>'+db.questions.filter(function(q,i,a){return q.xn&&a.findIndex(function(z){return z.xn===q.xn})===i}).map(function(q){var n=Object.keys(db.logs).filter(function(d){var x=db.logs[d].xn;return x&&x[q.id]&&x[q.id].trim()}).length;return '<div class="card"><button class="btn block" data-xn="'+q.id+'">'+esc(q.xn)+' ('+n+')</button></div>'}).join("");
+  '<div class="row between"><button class="btn sm ghost" id="jf"></button><button class="btn sm ghost" id="jclr">ניקוי סינון</button></div></div></div><div id="jlist"></div><div class="card"><button class="btn block" id="hqBtn"></button></div>'+"";
  $("jq").oninput=function(){J.q=this.value;drawJ()};
  $("jc").onchange=function(){J.cat=this.value;drawJ()};
  $("jfrom").onchange=function(){J.from=this.value;drawJ()};
@@ -1323,7 +1280,7 @@ function drawJ(){
   var l=db.logs[d],sig=l.noteSignificance||{};
   var cats=db.cats.concat(Object.keys(l.notes).filter(function(c){return db.cats.indexOf(c)<0}));
   var items=cats.filter(function(c){
-   return l.notes[c]&&(!J.cat||c===J.cat)&&(!J.onlyStar||(sig[c]||0)>0)&&(!q||l.notes[c].toLowerCase().indexOf(q)>=0);
+   return c!==CALM&&l.notes[c]&&(!J.cat||c===J.cat)&&(!J.onlyStar||(sig[c]||0)>0)&&(!q||l.notes[c].toLowerCase().indexOf(q)>=0);
   });
   if(!items.length)return;
   shown++;
@@ -1342,7 +1299,7 @@ function drawJ(){
   if(!window.confirm("למחוק את ההערה הזו? לא ניתן לשחזר אותה (התשובות כן/לא של אותו יום יישארו)."))return;
   var l=db.logs[b.dataset.dd];if(!l)return;
   delete l.notes[b.dataset.dc];
-  if(l.noteSignificance)delete l.noteSignificance[b.dataset.dc];l.savedAt=Date.now();
+  if(l.noteSignificance)delete l.noteSignificance[b.dataset.dc];l.savedAt=Date.now();l.del=l.del||{};l.del["n:"+b.dataset.dc]=l.savedAt;
   if(persist()){toast("ההערה נמחקה");drawJ()}
  }});
  L.querySelectorAll(".star").forEach(function(b){b.onclick=function(){
@@ -1366,14 +1323,14 @@ function sdate(d){return parse(d).toLocaleDateString("he-IL",{day:"numeric",mont
 function pc(o){return o&&o.t?Math.round(o.y/o.t*100):null}
 function dayStat(d,m){
  var l=db.logs[d];if(!l||!l.answers)return null;var y=0,t=0;
- for(var id in l.answers){if(!m[id]||!acnt(d,m[id]))continue;t++;if(l.answers[id]===true)y++}
+ for(var id in l.answers){if(!m[id]||!acnt(d,m[id])||(l.ex&&l.ex[id]===true))continue;t++;if(l.answers[id]===true)y++}
  return t?{y:y,t:t}:null;
 }
 function aggr(from,to,m){
  var y=0,t=0,days=0,pq={};
  for(var d=from;d<=to;d=addDays(d,1)){
   var l=db.logs[d];if(!l)continue;if(counted(d))days++;var a=l.answers||{};
-  for(var id in a){if(!m[id]||!acnt(d,m[id]))continue;t++;var o=pq[id]||(pq[id]={y:0,t:0});o.t++;if(a[id]===true){y++;o.y++}}
+  for(var id in a){if(!m[id]||!acnt(d,m[id])||(l.ex&&l.ex[id]===true))continue;t++;var o=pq[id]||(pq[id]={y:0,t:0});o.t++;if(a[id]===true){y++;o.y++}}
  }
  return {y:y,t:t,days:days,pq:pq,p:t?Math.round(y/t*100):null};
 }
@@ -1433,8 +1390,8 @@ function corr(m){
  ids.forEach(function(id){
   var yes=[],no=[];
   Object.keys(db.logs).forEach(function(d){
-   var a=db.logs[d].answers;if(!a||(a[id]!==true&&a[id]!==false)||!acnt(d,m[id]))return;
-   var y=0,t=0;for(var k in a){if(k===id||!m[k]||!acnt(d,m[k]))continue;t++;if(a[k]===true)y++}
+   var a=db.logs[d].answers;if(!a||(a[id]!==true&&a[id]!==false)||!acnt(d,m[id])||(db.logs[d].ex&&db.logs[d].ex[id]===true))return;
+   var y=0,t=0;for(var k in a){if(k===id||!m[k]||!acnt(d,m[k])||(db.logs[d].ex&&db.logs[d].ex[k]===true))continue;t++;if(a[k]===true)y++}
    if(t<2)return;(a[id]===true?yes:no).push(y/t*100);
   });
   if(yes.length<3||no.length<3)return;
@@ -1467,7 +1424,7 @@ function summary(m){
  var notes=[];
  for(var d=per.from;d<=per.to;d=addDays(d,1)){
   var l=db.logs[d];if(!l||!l.noteSignificance)continue;
-  for(var c in l.noteSignificance){if(l.noteSignificance[c]>0&&l.notes&&l.notes[c])notes.push({d:d,c:c,t:l.notes[c]})}
+  for(var c in l.noteSignificance){if(c!==CALM&&l.noteSignificance[c]>0&&l.notes&&l.notes[c])notes.push({d:d,c:c,t:l.notes[c]})}
  }
  if(notes.length)h+='<div style="margin-top:.7rem"><strong>הערות משמעותיות בתקופה</strong>'+notes.map(function(n){return '<div class="ins"><span class="muted">'+sdate(n.d)+' · '+esc(n.c)+'</span><br>'+esc(n.t.length>140?n.t.slice(0,140)+"...":n.t)+'</div>'}).join("")+'</div>';
  return h;
@@ -1485,7 +1442,7 @@ function printReport(m,A,all){
  var from=S.range==="all"?"0000-00-00":addDays(t,-(+S.range-1)),nt="";
  Object.keys(db.logs).sort().reverse().forEach(function(d){
   if(d<from||d>t)return;var l=db.logs[d],sg=l.noteSignificance||{};
-  Object.keys(sg).forEach(function(c){if(sg[c]>0&&l.notes&&l.notes[c])nt+='<div style="border-bottom:1px solid #ddd;padding:4px 0;font-size:13px"><b>'+sdate(d)+' · '+esc(c)+' (★ '+sg[c]+')</b><div style="white-space:pre-wrap">'+esc(l.notes[c])+'</div></div>'});
+  Object.keys(sg).forEach(function(c){if(c!==CALM&&sg[c]>0&&l.notes&&l.notes[c])nt+='<div style="border-bottom:1px solid #ddd;padding:4px 0;font-size:13px"><b>'+sdate(d)+' · '+esc(c)+' (★ '+sg[c]+')</b><div style="white-space:pre-wrap">'+esc(l.notes[c])+'</div></div>'});
  });
  if(nt)h+='<h2 style="font-size:15px;margin:16px 0 4px">הערות משמעותיות</h2>'+nt;
  return h;
@@ -1598,7 +1555,7 @@ $("file").onchange=function(){
    var d=JSON.parse(r.result);
    if(!valid(d))throw new Error("bad");
    if(!window.confirm("הייבוא יחליף את כל הנתונים הנוכחיים ("+Object.keys(db.logs).length+" ימים מתועדים). להמשיך?"))return;
-   db=d;if(!db.lastExport)db.lastExport=null;
+   db=d;spBase();if(!db.lastExport)db.lastExport=null;
    if(persist()){W.date=today();loadDraft();toast("הנתונים יובאו בהצלחה");render()}
   }catch(e){toast("הקובץ אינו קובץ גיבוי תקין")}
  };
@@ -1664,33 +1621,20 @@ function toolRow(x){
 function openCalm(){askAnx(function(){sheet("סטטיסטיקת רגיעה",'<div id="cmbody"></div>');drawCalm()})}
 /* --- divrei torah --- */
 function dtTotal(){return PARSH.reduce(function(s,g){return s+g[1].length},0)}
-function dtDone(){var n=0;PARSH.forEach(function(g){g[1].forEach(function(x){if(db.dt&&db.dt[x])n++})});return n}
 function openDT(){sheet("דברי תורה",'<div id="dtbody"></div>');drawDT()}
-function drawDT(){
- var B=$("dtbody");if(!B)return;
- var T=dtTotal(),D=dtDone();
- var h='<div class="card" style="text-align:center">'+ringSvg(T?D/T*100:0,130,"אחוז דברי תורה שנכתבו","var(--indigo-500)")+'<div style="margin-top:.4rem"><b>'+D+"</b> מתוך <b>"+T+'</b> פרשות וחגים</div><div class="muted">סימנתי את מה שכבר כתבתי עליו דבר תורה</div></div>';
- PARSH.forEach(function(g){
-  var c=g[1].filter(function(x){return db.dt[x]}).length;
-  h+='<div class="row between" style="margin:.9rem 0 .4rem"><strong>'+esc(g[0])+'</strong><span class="muted">'+c+"/"+g[1].length+'</span></div><div class="dtg">'+g[1].map(function(x){return '<button class="dtr'+(db.dt[x]?" on":"")+'" data-dt="'+esc(x)+'"><span class="dtc">'+(db.dt[x]?"✓":"")+"</span><span>"+esc(x)+"</span></button>"}).join("")+"</div>";
- });
- B.innerHTML=h;
- B.querySelectorAll("[data-dt]").forEach(function(b){b.onclick=function(){var k=b.dataset.dt;if(db.dt[k])delete db.dt[k];else db.dt[k]=true;if(persist())drawDT()}});
-}
-
 /* --- progress management --- */
 function openProgress(){
  var s=db.study;
  sheet("ניהול התקדמויות",studyCard()+'<div class="sglabel">עדכון מיקום</div>'+sgroup("",[
   srow("📖","var(--indigo-500)","מיקום בהלכה","סדר "+(s.h+1)+" מתוך "+SCHED.length,"pH"),
   srow("🔎","#7c3aed","מיקום בעיון","סוגיה "+(s.i+1)+" מתוך "+IYUN.length,"pI"),
-  srow("📚","var(--emerald-600)","מסכת בגמרא",db.gem.cur,"pG")])+
+  srow("📚","var(--emerald-600)","מסכת בגמרא",db.gem.cur,"pG"),srow("📘","#0ea5e9","רמב״ן יומי","לפי פרשת השבוע","pR")])+
   '<div class="sglabel">מסמכים</div>'+sgroup("",[
   srow("🗓️","#f59e0b","לוח הלימוד","101 סדרים, עם המיקום שלך","pS"),
   srow("📑","#06b6d4","מראה מקומות בעיון","הסוגיות לפי הסדר","pY")]));
  $("pH").onclick=function(){setPos("h",SCHED.length)};
  $("pI").onclick=function(){setPos("i",IYUN.length)};
- $("pG").onclick=function(){SB=openProgress;openShas()};
+ $("pG").onclick=function(){SB=openProgress;openShas()};$("pR").onclick=function(){SB=openProgress;openRmb()};
  $("pS").onclick=function(){SB=openProgress;openSched()};
  $("pY").onclick=function(){SB=openProgress;openIyun()};
 }
@@ -1706,7 +1650,7 @@ function rSettings(p){
  html+=sgroup("ניהול",[
   srow("📝","var(--indigo-500)","ניהול שאלות","הוספה, עריכה, ימים ויעדים","gQ"),
   srow("📈","var(--emerald-600)","ניהול התקדמויות","לימוד, מיקום, מסכת ומסמכים","gP"),
-  srow("📜","#7c3aed","דברי תורה","פרשות וחגים: "+dtDone()+" מתוך "+dtTotal(),"gD")]);
+  srow("📜","#7c3aed","דברי תורה","פרשות וחגים: "+dtDone()+" מתוך "+dtTotal(),"gD"),srow("💰","#16a34a","כסף","יתרות, הכנסות והוצאות","gMn")]);
  html+=sgroup("ספורט ותזונה",[
   srow("🏃","#f97316","אימון כושר ומתיחות",fitOn()?"פועל":"כבוי","gFit",swHtml(fitOn())),
   srow("🍗","#ef4444","מעקב חלבון",protOn()?"פועל":"כבוי","gProt",swHtml(protOn())),
@@ -1725,7 +1669,7 @@ function rSettings(p){
  p.innerHTML=html;
  $("gQ").onclick=openQM;
  $("gP").onclick=function(){SB=null;openProgress()};
- $("gD").onclick=openDT;
+ $("gD").onclick=openDT;$("gMn").onclick=openMoneyHub;
  $("gFit").onclick=function(){
   var f=db.sport.fit||(db.sport.fit={on:false,start:null,pauses:[]});if(!f.pauses)f.pauses=[];
   if(f.on){f.on=false;f.pauses.push([today(),null])}
@@ -1761,8 +1705,8 @@ function openTopics(){
  sheet("נושאי שאלות הלכתיות",'<div class="card"><div class="chips" style="margin-bottom:.6rem">'+db.topics.map(function(t,i){return '<span class="chip"><button disabled>'+esc(t)+'</button><button class="ed" data-tdel="'+i+'" aria-label="מחיקת נושא">✕</button></span>'}).join("")+'</div><div class="row"><input type="text" id="ntopic" placeholder="נושא חדש..." style="flex:1;min-width:140px"><button class="btn sm" id="ntadd">הוספה</button></div></div>');
  $("overlay").querySelectorAll("[data-tdel]").forEach(function(b){b.onclick=function(){
   var i=+b.dataset.tdel;if(!window.confirm("למחוק את הנושא "+db.topics[i]+"? שאלות קיימות ישמרו את הנושא שלהן."))return;
-  db.topics.splice(i,1);if(persist()){render(true);openTopics()}}});
- $("ntadd").onclick=function(){var v=$("ntopic").value.trim();if(!v)return;if(db.topics.indexOf(v)>=0){toast("הנושא כבר קיים");return}db.topics.push(v);if(persist()){render(true);openTopics()}};
+  tomb("tp:"+db.topics[i]);db.topics.splice(i,1);if(persist()){render(true);openTopics()}}});
+ $("ntadd").onclick=function(){var v=$("ntopic").value.trim();if(!v)return;if(db.topics.indexOf(v)>=0){toast("הנושא כבר קיים");return}delete db.del["tp:"+v];db.topics.push(v);if(persist()){render(true);openTopics()}};
 }
 function openBackup(){
  sheet("גיבוי ושחזור",'<div class="card"><p class="muted" style="margin-bottom:.8rem">'+(db.lastExport?"גיבוי אחרון: "+esc(new Date(db.lastExport).toLocaleDateString("he-IL")):"עוד לא בוצע גיבוי")+'</p><div class="row"><button class="btn" id="exp">'+ICON.down+' ייצוא נתונים</button><button class="btn ghost" id="imp">'+ICON.up+' ייבוא נתונים</button></div></div><div class="card"><div id="snaps"><p class="muted">אין גיבויים אוטומטיים עדיין.</p></div></div>');
@@ -1777,7 +1721,7 @@ function openBackup(){
   el.querySelectorAll("[data-sk]").forEach(function(b){b.onclick=function(){
    var o=list.filter(function(x){return x.key===b.dataset.sk})[0];
    if(!o||!window.confirm("לשחזר את הגיבוי הזה? הנתונים הנוכחיים יוחלפו."))return;
-   try{var d=JSON.parse(o.v.json);if(!valid(d))throw 0;db=d;if(persist()){W.date=today();loadDraft();$("overlay").innerHTML="";toast("הגיבוי שוחזר");render()}}
+   try{var d=JSON.parse(o.v.json);if(!valid(d))throw 0;db=d;spBase();if(persist()){W.date=today();loadDraft();$("overlay").innerHTML="";toast("הגיבוי שוחזר");render()}}
    catch(e){toast("הגיבוי פגום")}
   }});
  });
@@ -1847,59 +1791,6 @@ function toolsAnalysis(mid,from){
  return {all:res,okl:res.filter(function(x){return x.ok}).sort(function(a,b){return b.d-a.d}),wait:res.filter(function(x){return !x.ok})};
 }
 function segHtml(attr,cur,arr){return '<div class="seg" style="margin:.4rem 0">'+arr.map(function(r){return '<button '+attr+'="'+r[0]+'" class="'+(cur===r[0]?"on":"")+'">'+r[1]+"</button>"}).join("")+"</div>"}
-function drawCalm(){
- var B=$("cmbody");if(!B)return;
- var ms=calmMeasures();
- if(!ms.length){B.innerHTML='<p class="muted">אין מדד פעיל. אפשר להוסיף בניהול שאלות.</p>';return}
- if(!ms.some(function(q){return q.id===CS.m}))CS.m=ms[0].id;
- var mq=qById(CS.m),mid=mq.id,a0=qMin(mq),b0=qMax(mq),t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
- var ds=Object.keys(db.logs).sort().filter(function(d){return d>=from&&d<=t&&scAt(d,mid)!==null});
- var vals=ds.map(function(d){return scAt(d,mid)}),n=vals.length;
- function card(h,b){return '<div class="card"><h2>'+h+"</h2>"+b+"</div>"}
- var h='';
- if(ms.length>1)h+='<div class="seg" style="margin:.4rem 0">'+ms.map(function(q){return '<button data-cm="'+q.id+'" class="'+(q.id===mid?"on":"")+'">'+esc(qNm(q))+"</button>"}).join("")+"</div>";
- h+=segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]]);
- h+='<div class="row" style="margin:.4rem 0"><button class="btn ghost sm" id="cmEdit">עריכת תיאורי הרמות</button><button class="btn sm" id="cmTg">כלים ייעודיים</button></div>';
- if(!n){B.innerHTML=h+card("סיכום",'<p class="muted">עדיין אין דירוגים בתקופה הזו. הדירוג נשמר בשאלון הרגיעה היומי.</p>');bindCm(B);return}
- var rg=b0-a0,gT=a0+Math.round(rg*.2),hT=a0+Math.round(rg*.7);
- var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),good=vals.filter(function(v){return v<=gT}).length,hard=vals.filter(function(v){return v>=hT}).length;
- h+=card("סיכום: "+esc(qNm(mq)),'<div class="tiles"><div class="tile"><b>'+n+'</b>ימים מדורגים</div><div class="tile"><b>'+f1(mean(vals))+'</b>ממוצע</div><div class="tile"><b>'+mn+'</b>הכי נמוך</div><div class="tile"><b>'+mx+'</b>הכי גבוה</div><div class="tile"><b>'+Math.round(good/n*100)+'%</b>ימים טובים (עד '+gT+')</div><div class="tile"><b>'+Math.round(hard/n*100)+'%</b>ימים קשים ('+hT+'+)</div></div>');
- var span=all?Math.min(180,Math.max(14,dayDiff(ds[0],t)+1)):+CS.r,lv=[],ll=[];
- for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,mid));ll.push(sdate(d))}
- h+=card("מגמה יומית",lineSvg(lv,ll,{max:b0,color:"var(--amber-500)",label:"רמה יומית"})+'<div class="muted">'+a0+" = הכי טוב, "+b0+" = הכי קשה. נמוך יותר טוב יותר.</div>");
- var wk=[],wl=[];
- for(var w=11;w>=0;w--){var ws=addDays(sunday(t),-w*7),s=0,c=0;for(var k=0;k<7;k++){var v=scAt(addDays(ws,k),mid);if(v!==null){s+=v;c++}}wk.push(c?Math.round(s/c*10)/10:0);wl.push(sdate(ws))}
- h+=card("ממוצע שבועי (12 שבועות)",barsSvg([wk],wl,{max:b0,colors:["var(--amber-500)"],label:"ממוצע שבועי"}));
- var cn=[],cl2=[];for(var x=a0;x<=b0;x++){cn.push(0);cl2.push(String(x))}
- vals.forEach(function(v){if(v>=a0&&v<=b0)cn[v-a0]++});
- h+=card("התפלגות הרמות",barsSvg([cn],cl2,{colors:["var(--indigo-500)"],label:"התפלגות"})+'<div class="muted">כמה ימים היו בכל רמה</div>');
- if(mid==="z_anx"){
-  var an=toolsAnalysis(mid,from),tools=toolsFor(mid);
-  h+='<h3 class="sub">כלים לחרדה כללית</h3>'+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]])+'<div class="muted" style="margin-bottom:.6rem">'+(CS.mode==="next"?"משווה את רמת הלחץ של היום שאחרי השימוש בכלי.":"משווה את רמת הלחץ באותו יום שבו השתמשת בכלי.")+" זה קשר סטטיסטי ולא הוכחה. ביום קשה אולי מתרגלים פחות, ולכן כדאי להסתכל גם על ״למחרת״. כלים שמיועדים למדד מסוים נמצאים בכפתור כלים ייעודיים.</div>";
-  if(an.okl.length&&an.okl[0].d>=0.5)h+='<div class="card"><b>הכלי שנקשר להכי הרבה הקלה:</b> '+esc(an.okl[0].q.text)+" (ממוצע "+f1(an.okl[0].ay)+" כשבוצע, לעומת "+f1(an.okl[0].an)+" כשלא)</div>";
-  if(!tools.length)h+='<p class="muted">אין כלים לחרדה כללית. אפשר להוסיף בניהול שאלות.</p>';
-  else{
-   h+='<div class="card">'+an.okl.concat(an.wait).map(toolRow).join("")+"</div>";
-   var grp=[[],[],[],[]];
-   Object.keys(db.logs).forEach(function(dd){
-    if(dd<from||dd>t)return;var a=db.logs[dd].answers||{},c=0,any=false;
-    tools.forEach(function(q){if(a[q.id]===true){c++;any=true}else if(a[q.id]===false)any=true});
-    if(!any)return;
-    var v=scAt(CS.mode==="next"?addDays(dd,1):dd,mid);if(v===null)return;
-    grp[Math.min(c,3)].push(v);
-   });
-   h+=card("לפי מספר הכלים ביום",'<div class="tiles">'+["0","1","2","3+"].map(function(l,i){return '<div class="tile"><b>'+f1(mean(grp[i]))+"</b>"+l+" כלים<br>"+grp[i].length+" ימים</div>"}).join("")+'</div><div class="muted">ממוצע הרמה כשבוצעו כך וכך כלים באותו יום</div>');
-  }
- }else h+='<h3 class="sub">כלים</h3><div class="card"><p class="muted" style="margin-bottom:.6rem">הכלים של המדד הזה מוצגים בעמוד כלים ייעודיים.</p><button class="btn block" id="cmTg2">כלים ייעודיים</button></div>';
- B.innerHTML=h;bindCm(B);
-}
-function bindCm(B){
- B.querySelectorAll("[data-cm]").forEach(function(b){b.onclick=function(){CS.m=b.dataset.cm;drawCalm()}});
- B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawCalm()}});
- B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawCalm()}});
- var e=$("cmEdit");if(e)e.onclick=function(){SB=openCalm;openAnxEdit(CS.m)};
- ["cmTg","cmTg2"].forEach(function(id){var g=$(id);if(g)g.onclick=function(){SB=openCalm;openTargeted()}});
-}
 function openTargeted(){askAnx(function(){sheet("כלים ייעודיים",'<div id="tgbody"></div>');drawTg()})}
 function drawTg(){
  var B=$("tgbody");if(!B)return;
@@ -1920,92 +1811,6 @@ function drawTg(){
  B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawTg()}});
  B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawTg()}});
 }
-function openAnxEdit(qid){
- var q=qById(qid)||qById("z_anx"),a=qMin(q),b=qMax(q);
- var h='<div class="muted" style="margin:.5rem 0">אפשר לדייק את התיאור של כל רמה. התיאורים מופיעים במקרא הרמות בשאלון.</div>';
- for(var i=a;i<=b;i++)h+='<div class="lgrow" style="align-items:flex-start"><span class="lgn" style="background:'+lvCol(q,i)+'">'+i+'</span><textarea data-ad="'+i+'" style="min-height:70px" aria-label="רמה '+i+'">'+esc(qLab(q,i))+"</textarea></div>";
- h+='<div class="row" style="margin-top:.8rem"><button class="btn" id="adSave">שמירה</button><button class="btn ghost" id="adReset">איפוס לברירת מחדל</button></div>';
- sheet("עריכת תיאורי הרמות: "+qNm(q),h);
- function collect(reset){
-  var arr=[];
-  $("overlay").querySelectorAll("[data-ad]").forEach(function(t){var i=+t.dataset.ad;arr[i-a]=reset?defLab(q,i):t.value.trim()});
-  if(q.id==="z_anx"){db.anx=db.anx||{};db.anx.desc={};arr.forEach(function(v,k){var i=k+a;if(v&&v!==ANXD[i])db.anx.desc[i]=v})}
-  else q.lab=arr;
- }
- $("adSave").onclick=function(){collect(false);if(persist()){toast("התיאורים נשמרו");SB=null;openCalm()}};
- $("adReset").onclick=function(){if(!window.confirm("לאפס את כל התיאורים לברירת המחדל?"))return;collect(true);if(persist()){toast("התיאורים אופסו");SB=null;openCalm()}};
-}
-function openTgPick(id){
- var q=qById(id),ms=calmMeasures().filter(function(m){return m.id!=="z_anx"});
- dlg('<h2>למה הכלי מיועד?</h2><p class="muted" style="margin:.5rem 0">'+esc(q.text)+'</p><select id="tgs"><option value="gen">חרדה כללית</option>'+ms.map(function(m){return '<option value="'+m.id+'"'+(q.tg===m.id?" selected":"")+">"+esc(qNm(m))+"</option>"}).join("")+'</select><button class="btn block" id="tgOk">שמירה</button><button class="btn ghost block" id="tgNo">ביטול</button>');
- $("tgOk").onclick=function(){var v=$("tgs").value;if(v==="gen")delete q.tg;else q.tg=v;if(persist()){toast("נשמר");openQM()}};
- $("tgNo").onclick=openQM;
-}
-function drawQM(){
- var B=$("qmbody");if(!B)return;
- var lk=!ANX_OK,cats=db.cats.filter(function(c){return c!==CALM||!lk});
- var ms=calmMeasures().filter(function(m){return m.id!=="z_anx"});
- var h='<div class="card"><h2>הוספת שאלה</h2><div style="display:grid;gap:.6rem"><select id="ncat" aria-label="קטגוריה">'+cats.map(function(c){return "<option>"+esc(c)+"</option>"}).join("")+'</select>'+
-  '<select id="ntype" class="hidden" aria-label="סוג"><option value="tool">כלי (כן או לא)</option><option value="scale">מדד (שאלת מדידה)</option></select>'+
-  '<select id="ntg" class="hidden" aria-label="מיועד ל"><option value="gen">כלי לחרדה כללית</option>'+ms.map(function(m){return '<option value="'+m.id+'">כלי ל'+esc(qNm(m))+"</option>"}).join("")+'</select>'+
-  '<input type="text" id="nnm" class="hidden" placeholder="שם קצר למדד (למשל: לחץ בבטן)"><select id="nsc" class="hidden" aria-label="סולם"><option value="15">סולם 1-5</option><option value="010">סולם 0-10</option></select>'+
-  '<input type="text" id="ntxt" placeholder="נוסח השאלה, למשל: האם ...?"><div class="muted hidden" id="nhint"></div><button class="btn" id="nadd">הוספת שאלה</button></div>'+
-  (lk?'<div class="whybox lockbox" style="margin-top:.8rem"><div>🔒 שאלות הרגיעה (כלים ומדדים) מוגנות בסיסמה</div><button class="btn" id="qmUnlock">פתיחה</button></div>':"")+"</div>";
- h+='<div class="card"><h2>השאלות שלי</h2><p class="muted" style="margin-bottom:.4rem">שאלה בארכיון לא מופיעה בשאלון, אבל התשובות הקודמות שלה נשמרות בסטטיסטיקה.</p>'+
-  db.cats.map(function(c){
-   if(c===CALM&&lk)return '<div class="qmcat"><div class="row between" style="padding:.6rem 0"><strong>'+esc(c)+'</strong><span class="muted">🔒 מוגן בסיסמה</span></div></div>';
-   var qs=db.questions.filter(function(q){return q.cat===c});
-   return '<details class="qmcat" data-c="'+esc(c)+'"'+(QMO[c]?" open":"")+'><summary><strong>'+esc(c)+'</strong><span class="muted">'+qs.length+' ▾</span></summary>'+(qs.length?qs.map(function(q){
-    var meta=[],tool=c===CALM&&q.kind!=="scale"&&!q.nostat;
-    if(q.days)meta.push("ימים: "+q.days.map(function(i){return "אבגדהוש".charAt(i)+"׳"}).join(","));
-    if(q.goal)meta.push("יעד שבועי: "+q.goal);
-    if(q.kind==="scale")meta.push("מדד "+qMin(q)+"-"+qMax(q));
-    else if(tool){var tm=q.tg&&q.tg!=="gen"?qById(q.tg):null;meta.push("כלי ל"+(tm&&q.tg!=="z_anx"?qNm(tm):"חרדה כללית"))}
-    if(q.archived)meta.push("בארכיון");
-    return '<div class="qmi'+(q.archived?" arch":"")+'"><div class="t">'+esc(q.text)+"</div>"+(meta.length?'<div class="muted">'+meta.join(" · ")+"</div>":"")+
-     '<div class="acts"><button class="btn ghost sm" data-e="'+q.id+'">עריכה</button><button class="btn ghost sm" data-dy="'+q.id+'">ימים</button><button class="btn ghost sm" data-g="'+q.id+'">יעד</button>'+(tool?'<button class="btn ghost sm" data-tg="'+q.id+'">מיועד ל</button>':"")+'<button class="btn ghost sm" data-ar="'+q.id+'">'+(q.archived?"שחזור":"ארכוב")+"</button></div></div>";
-   }).join(""):'<div class="muted" style="padding:.5rem 0">אין שאלות</div>')+"</details>";
-  }).join("")+"</div>";
- B.innerHTML=h;
- function tgl(){
-  var c=$("ncat").value===CALM,ty=$("ntype").value;
-  $("ntype").classList.toggle("hidden",!c);$("ntg").classList.toggle("hidden",!(c&&ty==="tool"));
-  $("nnm").classList.toggle("hidden",!(c&&ty==="scale"));$("nsc").classList.toggle("hidden",!(c&&ty==="scale"));
-  $("nhint").classList.toggle("hidden",!c);
-  $("nhint").textContent=ty==="scale"?"מדד נכנס לחלק המדידה בשאלון ולסטטיסטיקת הרגיעה. את תיאורי הרמות אפשר להוסיף בסטטיסטיקת הרגיעה.":"בחר למה הכלי מיועד: לחרדה כללית או למדד ייעודי. הכלי יופיע בשאלון תחת הקבוצה שלו, ובסטטיסטיקה מול המדד שלו.";
- }
- $("ncat").onchange=tgl;$("ntype").onchange=tgl;tgl();
- var ul=$("qmUnlock");if(ul)ul.onclick=function(){askAnx(function(){openQM()})};
- B.querySelectorAll("details.qmcat").forEach(function(d){d.addEventListener("toggle",function(){QMO[d.dataset.c]=d.open})});
- $("nadd").onclick=function(){
-  var t=$("ntxt").value.trim();if(!t){toast("כתוב את נוסח השאלה");return}
-  var cat=$("ncat").value,q={id:uid(),cat:cat,text:t,archived:false};
-  if(cat===CALM){
-   if($("ntype").value==="scale"){q.kind="scale";q.nostat=true;q.nm=$("nnm").value.trim()||t;if($("nsc").value==="15"){q.min=1;q.max=5}else{q.min=0;q.max=10}}
-   else{var tg=$("ntg").value;if(tg&&tg!=="gen")q.tg=tg}
-  }
-  db.questions.push(q);QMO[cat]=true;
-  if(persist()){toast("השאלה נוספה");drawQM()}
- };
- B.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){
-  var q=qById(b.dataset.e),t=window.prompt("עריכת השאלה",q.text);
-  if(t&&t.trim()){q.text=t.trim();if(persist())drawQM()}}});
- B.querySelectorAll("[data-ar]").forEach(function(b){b.onclick=function(){var q=qById(b.dataset.ar);q.archived=!q.archived;if(persist())drawQM()}});
- B.querySelectorAll("[data-tg]").forEach(function(b){b.onclick=function(){openTgPick(b.dataset.tg)}});
- B.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){
-  var q=qById(b.dataset.g);
-  var v=window.prompt("יעד שבועי: כמה ימי לימוד בשבוע (1-5, ראשון עד חמישי)? השאר ריק כדי להסיר.",q.goal||"");
-  if(v===null)return;v=v.trim();
-  if(v===""){delete q.goal}else{var n=parseInt(v,10);if(!(n>=1&&n<=5)){toast("הזן מספר בין 1 ל-5");return}q.goal=n}
-  if(persist())drawQM()}});
- B.querySelectorAll("[data-dy]").forEach(function(b){b.onclick=function(){
-  var q=qById(b.dataset.dy);
-  var v=window.prompt("באילו ימים השאלה תופיע? כתוב אותיות מופרדות בפסיק (למשל: ב,ד,ש). השאר ריק להצגה בכל יום.",q.days?q.days.map(function(i){return "אבגדהוש".charAt(i)}).join(","):"");
-  if(v===null)return;v=v.trim();
-  if(!v)delete q.days;else{var ds=[];v.split(/[,\s]+/).forEach(function(c){var i="אבגדהוש".indexOf(c.charAt(0));if(i>=0&&ds.indexOf(i)<0)ds.push(i)});if(!ds.length){toast("לא זוהו ימים");return}q.days=ds.sort()}
-  if(persist())drawQM()}});
-}
-
 /* --- automatic sync (merge, newest wins) --- */
 function loadCloud(cfg){
  return findGist(cfg).then(function(g){
@@ -2053,6 +1858,368 @@ function gemPctHtml(){
  var p=Math.round(s.y/s.t*100);
  return '<div style="margin-top:.5rem"><div class="row between"><span>אחוז ימי הלימוד</span><span><b>'+p+"%</b> ("+s.y+" מתוך "+s.t+' ימים)</span></div><div class="bar sm '+cls(p)+'"><i style="width:'+p+'%"></i></div>'+(s.t30?'<div class="muted">30 ימים אחרונים: '+Math.round(s.y30/s.t30*100)+"%</div>":"")+"</div>";
 }
+
+/* ---------- v8 ---------- */
+var RMBT="2026-01-03:ויחי,2026-01-10:שמות,2026-01-17:וארא,2026-01-24:בא,2026-01-31:בשלח,2026-02-07:יתרו,2026-02-14:משפטים,2026-02-21:תרומה,2026-02-28:תצוה,2026-03-07:כי תשא,2026-03-14:ויקהל+פקודי,2026-03-21:ויקרא,2026-03-28:צו,2026-04-04:-,2026-04-11:שמיני,2026-04-18:תזריע+מצורע,2026-04-25:אחרי מות+קדושים,2026-05-02:אמור,2026-05-09:בהר+בחוקותי,2026-05-16:במדבר,2026-05-23:נשא,2026-05-30:בהעלותך,2026-06-06:שלח,2026-06-13:קרח,2026-06-20:חקת,2026-06-27:בלק,2026-07-04:פנחס,2026-07-11:מטות+מסעי,2026-07-18:דברים,2026-07-25:ואתחנן,2026-08-01:עקב,2026-08-08:ראה,2026-08-15:שופטים,2026-08-22:כי תצא,2026-08-29:כי תבוא,2026-09-05:נצבים+וילך,2026-09-12:-,2026-09-19:האזינו,2026-09-26:-,2026-10-03:-,2026-10-10:בראשית,2026-10-17:נח,2026-10-24:לך לך,2026-10-31:וירא,2026-11-07:חיי שרה,2026-11-14:תולדות,2026-11-21:ויצא,2026-11-28:וישלח,2026-12-05:וישב,2026-12-12:מקץ,2026-12-19:ויגש,2026-12-26:ויחי,2027-01-02:שמות,2027-01-09:וארא,2027-01-16:בא,2027-01-23:בשלח,2027-01-30:יתרו,2027-02-06:משפטים,2027-02-13:תרומה,2027-02-20:תצוה,2027-02-27:כי תשא,2027-03-06:ויקהל,2027-03-13:פקודי,2027-03-20:ויקרא,2027-03-27:צו,2027-04-03:שמיני,2027-04-10:תזריע,2027-04-17:מצורע,2027-04-24:-,2027-05-01:אחרי מות,2027-05-08:קדושים,2027-05-15:אמור,2027-05-22:בהר,2027-05-29:בחוקותי,2027-06-05:במדבר,2027-06-12:נשא,2027-06-19:בהעלותך,2027-06-26:שלח,2027-07-03:קרח,2027-07-10:חקת,2027-07-17:בלק,2027-07-24:פנחס,2027-07-31:מטות+מסעי,2027-08-07:דברים,2027-08-14:ואתחנן,2027-08-21:עקב,2027-08-28:ראה,2027-09-04:שופטים,2027-09-11:כי תצא,2027-09-18:כי תבוא,2027-09-25:נצבים+וילך,2027-10-02:-,2027-10-09:האזינו,2027-10-16:-,2027-10-23:-,2027-10-30:בראשית,2027-11-06:נח,2027-11-13:לך לך,2027-11-20:וירא,2027-11-27:חיי שרה,2027-12-04:תולדות,2027-12-11:ויצא,2027-12-18:וישלח,2027-12-25:וישב,2028-01-01:מקץ,2028-01-08:ויגש,2028-01-15:ויחי,2028-01-22:שמות,2028-01-29:וארא,2028-02-05:בא,2028-02-12:בשלח,2028-02-19:יתרו,2028-02-26:משפטים,2028-03-04:תרומה,2028-03-11:תצוה,2028-03-18:כי תשא,2028-03-25:ויקהל+פקודי,2028-04-01:ויקרא,2028-04-08:צו,2028-04-15:-,2028-04-22:שמיני,2028-04-29:תזריע+מצורע,2028-05-06:אחרי מות+קדושים,2028-05-13:אמור,2028-05-20:בהר+בחוקותי,2028-05-27:במדבר,2028-06-03:נשא,2028-06-10:בהעלותך,2028-06-17:שלח,2028-06-24:קרח,2028-07-01:חקת,2028-07-08:בלק,2028-07-15:פנחס,2028-07-22:מטות+מסעי,2028-07-29:דברים,2028-08-05:ואתחנן,2028-08-12:עקב,2028-08-19:ראה,2028-08-26:שופטים,2028-09-02:כי תצא,2028-09-09:כי תבוא,2028-09-16:נצבים+וילך,2028-09-23:האזינו,2028-09-30:-,2028-10-07:-,2028-10-14:בראשית,2028-10-21:נח,2028-10-28:לך לך,2028-11-04:וירא,2028-11-11:חיי שרה,2028-11-18:תולדות,2028-11-25:ויצא,2028-12-02:וישלח,2028-12-09:וישב,2028-12-16:מקץ,2028-12-23:ויגש,2028-12-30:ויחי,2029-01-06:שמות,2029-01-13:וארא,2029-01-20:בא,2029-01-27:בשלח,2029-02-03:יתרו,2029-02-10:משפטים,2029-02-17:תרומה,2029-02-24:תצוה,2029-03-03:כי תשא,2029-03-10:ויקהל+פקודי,2029-03-17:ויקרא,2029-03-24:צו,2029-03-31:-,2029-04-07:שמיני,2029-04-14:תזריע+מצורע,2029-04-21:אחרי מות+קדושים,2029-04-28:אמור,2029-05-05:בהר,2029-05-12:בחוקותי,2029-05-19:במדבר,2029-05-26:נשא,2029-06-02:בהעלותך,2029-06-09:שלח,2029-06-16:קרח,2029-06-23:חקת,2029-06-30:בלק,2029-07-07:פנחס,2029-07-14:מטות+מסעי,2029-07-21:דברים,2029-07-28:ואתחנן,2029-08-04:עקב,2029-08-11:ראה,2029-08-18:שופטים,2029-08-25:כי תצא,2029-09-01:כי תבוא,2029-09-08:נצבים,2029-09-15:וילך,2029-09-22:האזינו,2029-09-29:-,2029-10-06:בראשית,2029-10-13:נח,2029-10-20:לך לך,2029-10-27:וירא,2029-11-03:חיי שרה,2029-11-10:תולדות,2029-11-17:ויצא,2029-11-24:וישלח,2029-12-01:וישב,2029-12-08:מקץ,2029-12-15:ויגש,2029-12-22:ויחי,2029-12-29:שמות,2030-01-05:וארא,2030-01-12:בא,2030-01-19:בשלח,2030-01-26:יתרו,2030-02-02:משפטים,2030-02-09:תרומה,2030-02-16:תצוה,2030-02-23:כי תשא,2030-03-02:ויקהל,2030-03-09:פקודי,2030-03-16:ויקרא,2030-03-23:צו,2030-03-30:שמיני,2030-04-06:תזריע,2030-04-13:מצורע,2030-04-20:-,2030-04-27:אחרי מות,2030-05-04:קדושים,2030-05-11:אמור,2030-05-18:בהר,2030-05-25:בחוקותי,2030-06-01:במדבר,2030-06-08:נשא,2030-06-15:בהעלותך,2030-06-22:שלח,2030-06-29:קרח,2030-07-06:חקת,2030-07-13:בלק,2030-07-20:פנחס,2030-07-27:מטות+מסעי,2030-08-03:דברים,2030-08-10:ואתחנן,2030-08-17:עקב,2030-08-24:ראה,2030-08-31:שופטים,2030-09-07:כי תצא,2030-09-14:כי תבוא,2030-09-21:נצבים+וילך,2030-09-28:-,2030-10-05:האזינו,2030-10-12:-,2030-10-19:-,2030-10-26:בראשית,2030-11-02:נח,2030-11-09:לך לך,2030-11-16:וירא,2030-11-23:חיי שרה,2030-11-30:תולדות,2030-12-07:ויצא,2030-12-14:וישלח,2030-12-21:וישב,2030-12-28:מקץ,2031-01-04:ויגש,2031-01-11:ויחי,2031-01-18:שמות,2031-01-25:וארא,2031-02-01:בא,2031-02-08:בשלח,2031-02-15:יתרו,2031-02-22:משפטים,2031-03-01:תרומה,2031-03-08:תצוה,2031-03-15:כי תשא,2031-03-22:ויקהל+פקודי,2031-03-29:ויקרא,2031-04-05:צו,2031-04-12:-,2031-04-19:שמיני,2031-04-26:תזריע+מצורע,2031-05-03:אחרי מות+קדושים,2031-05-10:אמור,2031-05-17:בהר+בחוקותי,2031-05-24:במדבר,2031-05-31:נשא,2031-06-07:בהעלותך,2031-06-14:שלח,2031-06-21:קרח,2031-06-28:חקת,2031-07-05:בלק,2031-07-12:פנחס,2031-07-19:מטות+מסעי,2031-07-26:דברים,2031-08-02:ואתחנן,2031-08-09:עקב,2031-08-16:ראה,2031-08-23:שופטים,2031-08-30:כי תצא,2031-09-06:כי תבוא,2031-09-13:נצבים+וילך,2031-09-20:האזינו,2031-09-27:-,2031-10-04:-,2031-10-11:בראשית,2031-10-18:נח,2031-10-25:לך לך,2031-11-01:וירא,2031-11-08:חיי שרה,2031-11-15:תולדות,2031-11-22:ויצא,2031-11-29:וישלח,2031-12-06:וישב,2031-12-13:מקץ,2031-12-20:ויגש,2031-12-27:ויחי,2032-01-03:שמות,2032-01-10:וארא,2032-01-17:בא,2032-01-24:בשלח,2032-01-31:יתרו,2032-02-07:משפטים,2032-02-14:תרומה,2032-02-21:תצוה,2032-02-28:כי תשא,2032-03-06:ויקהל+פקודי,2032-03-13:ויקרא,2032-03-20:צו,2032-03-27:-,2032-04-03:שמיני,2032-04-10:תזריע+מצורע,2032-04-17:אחרי מות+קדושים,2032-04-24:אמור,2032-05-01:בהר,2032-05-08:בחוקותי,2032-05-15:במדבר,2032-05-22:נשא,2032-05-29:בהעלותך,2032-06-05:שלח,2032-06-12:קרח,2032-06-19:חקת,2032-06-26:בלק,2032-07-03:פנחס,2032-07-10:מטות+מסעי,2032-07-17:דברים,2032-07-24:ואתחנן,2032-07-31:עקב,2032-08-07:ראה,2032-08-14:שופטים,2032-08-21:כי תצא,2032-08-28:כי תבוא,2032-09-04:נצבים,2032-09-11:וילך,2032-09-18:האזינו,2032-09-25:-,2032-10-02:בראשית,2032-10-09:נח,2032-10-16:לך לך,2032-10-23:וירא,2032-10-30:חיי שרה,2032-11-06:תולדות,2032-11-13:ויצא,2032-11-20:וישלח,2032-11-27:וישב,2032-12-04:מקץ,2032-12-11:ויגש,2032-12-18:ויחי,2032-12-25:שמות,2033-01-01:וארא,2033-01-08:בא,2033-01-15:בשלח,2033-01-22:יתרו,2033-01-29:משפטים,2033-02-05:תרומה,2033-02-12:תצוה,2033-02-19:כי תשא,2033-02-26:ויקהל,2033-03-05:פקודי,2033-03-12:ויקרא,2033-03-19:צו,2033-03-26:שמיני,2033-04-02:תזריע,2033-04-09:מצורע,2033-04-16:-,2033-04-23:אחרי מות,2033-04-30:קדושים,2033-05-07:אמור,2033-05-14:בהר,2033-05-21:בחוקותי,2033-05-28:במדבר,2033-06-04:נשא,2033-06-11:בהעלותך,2033-06-18:שלח,2033-06-25:קרח,2033-07-02:חקת,2033-07-09:בלק,2033-07-16:פנחס,2033-07-23:מטות+מסעי,2033-07-30:דברים,2033-08-06:ואתחנן,2033-08-13:עקב,2033-08-20:ראה,2033-08-27:שופטים,2033-09-03:כי תצא,2033-09-10:כי תבוא,2033-09-17:נצבים+וילך,2033-09-24:-,2033-10-01:האזינו,2033-10-08:-,2033-10-15:-,2033-10-22:בראשית,2033-10-29:נח,2033-11-05:לך לך,2033-11-12:וירא,2033-11-19:חיי שרה,2033-11-26:תולדות,2033-12-03:ויצא,2033-12-10:וישלח,2033-12-17:וישב,2033-12-24:מקץ,2033-12-31:ויגש,2034-01-07:ויחי,2034-01-14:שמות,2034-01-21:וארא,2034-01-28:בא,2034-02-04:בשלח,2034-02-11:יתרו,2034-02-18:משפטים,2034-02-25:תרומה,2034-03-04:תצוה,2034-03-11:כי תשא,2034-03-18:ויקהל+פקודי,2034-03-25:ויקרא,2034-04-01:צו,2034-04-08:-,2034-04-15:שמיני,2034-04-22:תזריע+מצורע,2034-04-29:אחרי מות+קדושים,2034-05-06:אמור,2034-05-13:בהר+בחוקותי,2034-05-20:במדבר,2034-05-27:נשא,2034-06-03:בהעלותך,2034-06-10:שלח,2034-06-17:קרח,2034-06-24:חקת,2034-07-01:בלק,2034-07-08:פנחס,2034-07-15:מטות+מסעי,2034-07-22:דברים,2034-07-29:ואתחנן,2034-08-05:עקב,2034-08-12:ראה,2034-08-19:שופטים,2034-08-26:כי תצא,2034-09-02:כי תבוא,2034-09-09:נצבים+וילך,2034-09-16:האזינו,2034-09-23:-,2034-09-30:-,2034-10-07:בראשית,2034-10-14:נח,2034-10-21:לך לך,2034-10-28:וירא,2034-11-04:חיי שרה,2034-11-11:תולדות,2034-11-18:ויצא,2034-11-25:וישלח,2034-12-02:וישב,2034-12-09:מקץ,2034-12-16:ויגש,2034-12-23:ויחי,2034-12-30:שמות";
+var RMBA=RMBT.split(",").map(function(s){var i=s.indexOf(":");return [s.slice(0,i),s.slice(i+1)]});
+var RMD=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שביעי"];
+var _sp=null,HQE={},NE={},NK="g",IE={};
+function spSig(){try{return JSON.stringify(db.sport,function(k,v){return /^(mig|dd|mny|u$|protStart)/.test(k)?undefined:v})}catch(e){return ""}}
+function spBase(){_sp=spSig()}
+function stampSport(){var s=spSig();if(_sp===null){_sp=s;return}if(s!==_sp){db.sport.u=Date.now();_sp=s}}
+function restoreProg(){try{var s=JSON.parse(localStorage.getItem(KEY+"_prog"));if(s&&s.study&&(s.study.h>0||s.study.i>0)){db.study=s.study;if(s.gem)db.gem=s.gem}}catch(e){}}
+function tomb(k){db.del=db.del||{};db.del[k]=Date.now()}
+function dtOn(k){var v=db.dt[k];return v===true||v>0}
+function dtv(x){return x===true?1:(+x||0)}
+
+/* --- full merge --- */
+function mergeStudy(a,b,map){
+ a=a||{};b=b||{};map=map||{};
+ var r={h:Math.max(a.h||0,b.h||0),i:Math.max(a.i||0,b.i||0),log:{},hq:a.hq||(b.hq&&(map[b.hq]||b.hq)),gq:a.gq||(b.gq&&(map[b.gq]||b.gq))};
+ [a.log||{},b.log||{}].forEach(function(L){Object.keys(L).forEach(function(d){var o=r.log[d]||(r.log[d]={h:0,i:0});o.h=Math.max(o.h,L[d].h||0);o.i=Math.max(o.i,L[d].i||0);o.g=Math.max(o.g||0,L[d].g||0)})});
+ return r;
+}
+function remapLog(l,map){
+ var r=cl(l);["answers","why","xn","sc","ex"].forEach(function(k){if(!r[k])return;var o={};Object.keys(r[k]).forEach(function(q){o[map[q]||q]=r[k][q]});r[k]=o});
+ if(r.del){var d={};Object.keys(r.del).forEach(function(k){var id=k.slice(2);d[k.slice(0,2)+(map[id]||id)]=r.del[k]});r.del=d}
+ return r;
+}
+function mergeLog(y,x){
+ var nw=(x.savedAt||0)>(y.savedAt||0)?x:y,od=nw===x?y:x,r=cl(od);
+ ["answers","notes","why","xn","sc","ex"].forEach(function(k){if(nw[k]){r[k]=r[k]||{};Object.keys(nw[k]).forEach(function(q){r[k][q]=nw[k][q]})}});
+ var s1=od.noteSignificance||{},s2=nw.noteSignificance||{},sg={};
+ Object.keys(s1).concat(Object.keys(s2)).forEach(function(c){sg[c]=Math.max(s1[c]||0,s2[c]||0)});
+ r.noteSignificance=sg;
+ if(nw.pu)r.pu=cl(nw.pu);if(nw.prot!=null)r.prot=nw.prot;
+ r.savedAt=Math.max(x.savedAt||0,y.savedAt||0);
+ var dl={};[y.del||{},x.del||{}].forEach(function(D){Object.keys(D).forEach(function(k){dl[k]=Math.max(dl[k]||0,D[k])})});
+ Object.keys(dl).forEach(function(k){
+  if(dl[k]<r.savedAt)return;
+  var kind=k.charAt(0),id=k.slice(2);
+  if(kind==="n"){if(r.notes)delete r.notes[id];if(r.noteSignificance)delete r.noteSignificance[id]}
+  if(kind==="x"&&r.xn)delete r.xn[id];
+ });
+ if(Object.keys(dl).length)r.del=dl;
+ return r;
+}
+function mergeDb(a,b){
+ var w=(a.updatedAt||0)>=(b.updatedAt||0)?a:b,o=w===a?b:a,r=cl(w);
+ var byId={},byC={},map={};
+ r.questions.forEach(function(q){byId[q.id]=q;byC[canon(q)]=q});
+ o.questions.forEach(function(q){
+  var h=byId[q.id]||byC[canon(q)];
+  if(h){
+   map[q.id]=h.id;
+   if((q.u||0)>(h.u||0)){var id=h.id,c=cl(q);Object.keys(h).forEach(function(k){delete h[k]});Object.keys(c).forEach(function(k){h[k]=c[k]});h.id=id}
+  }else{var c2=cl(q);r.questions.push(c2);byId[c2.id]=c2;byC[canon(c2)]=c2;map[q.id]=c2.id}
+ });
+ o.cats.forEach(function(c){if(r.cats.indexOf(c)<0)r.cats.push(c)});
+ r.logs=r.logs||{};
+ Object.keys(o.logs).forEach(function(d){var x=remapLog(o.logs[d],map),y=r.logs[d];r.logs[d]=y?mergeLog(y,x):x});
+ var orr={};Object.keys(o.reasons||{}).forEach(function(q){orr[map[q]||q]=o.reasons[q]});
+ r.reasons=mergeReasons(w.reasons,orr);
+ r.gem=mergeGem(w.gem,o.gem);
+ var dm={};[a.del||{},b.del||{}].forEach(function(D){Object.keys(D).forEach(function(k){dm[k]=Math.max(dm[k]||0,D[k])})});r.del=dm;
+ r.hq=mergeHq(a.hq,b.hq).filter(function(x){return !dm["hq:"+x.id]});
+ r.topics=(w.topics||[]).concat((o.topics||[]).filter(function(t){return (w.topics||[]).indexOf(t)<0})).filter(function(t){return !dm["tp:"+t]});
+ r.study=mergeStudy(w.study,o.study,map);
+ var tk={};(a.tasks||[]).concat(b.tasks||[]).forEach(function(t){var e=tk[t.id];if(!e||(e.done===null&&t.done!==null))tk[t.id]=t});
+ r.tasks=Object.keys(tk).map(function(k){return tk[k]}).filter(function(t){return !dm["tk:"+t.id]});
+ var mk={};(a.money||[]).concat(b.money||[]).forEach(function(m){mk[m.id]=m});
+ r.money=Object.keys(mk).map(function(k){return mk[k]}).filter(function(m){return !dm["mn:"+m.id]});
+ var ws=w.sport||{},os=o.sport||{},pk=(os.u||0)>(ws.u||0)?os:ws,ot=pk===os?ws:os;
+ r.sport=cl(pk);
+ Object.keys(ot).forEach(function(k){if(r.sport[k]===undefined)r.sport[k]=cl(ot[k]);else if(/^(mig|dd|mny)/.test(k))r.sport[k]=Math.max(+r.sport[k]||0,+ot[k]||0)});
+ if(!r.sport.adj)r.sport.adj={};Object.keys(ot.adj||{}).forEach(function(k){if(r.sport.adj[k]===undefined)r.sport.adj[k]=ot.adj[k]});
+ var dtm={};[w.dt||{},o.dt||{}].forEach(function(x){Object.keys(x).forEach(function(k){var v=dtv(x[k]);if(!(k in dtm)||Math.abs(v)>Math.abs(dtm[k]))dtm[k]=v})});r.dt=dtm;
+ var wa=w.anx||{},oa=o.anx||{},pa=(oa.u||0)>(wa.u||0)?oa:wa,oa2=pa===oa?wa:oa;
+ r.anx=cl(pa);if(!r.anx.desc)r.anx.desc={};
+ if(!(wa.u||oa.u))Object.keys(oa2.desc||{}).forEach(function(k){if(r.anx.desc[k]===undefined)r.anx.desc[k]=oa2.desc[k]});
+ var rp={};[w.rmb,o.rmb].forEach(function(x){var P=(x&&x.p)||{};Object.keys(P).forEach(function(n){var t=rp[n]||(rp[n]={});Object.keys(P[n]).forEach(function(i){var v=P[n][i];if(!(i in t)||Math.abs(v)>Math.abs(t[i]))t[i]=v})})});
+ r.rmb={p:rp};
+ dedupeDb(r);
+ r.lastExport=a.lastExport||null;r.updatedAt=Date.now();
+ return r;
+}
+
+/* --- exclusion button, info --- */
+function exBtn(q){
+ return '<span class="qbtns">'+((q.cat===CALM&&q.info)?'<button class="exb" data-info="'+q.id+'" aria-label="הסבר על הכלי" title="הסבר על הכלי">ℹ</button>':"")+'<button class="exb'+(W.ex&&W.ex[q.id]?" on":"")+'" data-ex="'+q.id+'" aria-label="לא לספור היום בסטטיסטיקה הכללית" title="לא לספור היום בסטטיסטיקה הכללית">⊘</button></span>';
+}
+function bindEx(){
+ document.querySelectorAll("[data-ex]").forEach(function(b){b.onclick=function(){
+  var id=b.dataset.ex;W.ex[id]=!W.ex[id];b.classList.toggle("on",!!W.ex[id]);
+  toast(W.ex[id]?"השאלה לא תיספר היום בסטטיסטיקה הכללית":"השאלה תיספר שוב בסטטיסטיקה");saveDraft();
+ }});
+ document.querySelectorAll("[data-info]").forEach(function(b){b.onclick=function(){openInfo(b.dataset.info)}});
+}
+function openInfo(id){var q=qById(id);if(!q)return;IE[id]=false;sheet("הסבר: "+qNm(q),'<div id="infobody" data-q="'+id+'"></div>');drawInfo(id)}
+function drawInfo(id){
+ var B=$("infobody"),q=qById(id);if(!B||!q)return;
+ if(IE[id]){
+  B.innerHTML='<div class="card"><div class="muted" style="margin-bottom:.5rem">אפשר להדביק כאן הסבר מלא על הכלי ועל צורת העבודה איתו.</div><textarea id="infot" style="min-height:300px">'+esc(q.info||"")+'</textarea><div class="row" style="margin-top:.6rem"><button class="btn" id="infoSv">שמירה</button><button class="btn ghost" id="infoCn">ביטול</button></div></div>';
+  $("infoSv").onclick=function(){q.info=$("infot").value.trim();if(!q.info)delete q.info;q.u=Date.now();if(persist()){IE[id]=false;toast("ההסבר נשמר");drawInfo(id)}};
+  $("infoCn").onclick=function(){IE[id]=false;drawInfo(id)};
+ }else{
+  B.innerHTML='<div class="card"><div class="row between"><strong>'+esc(q.text)+'</strong><button class="pen" id="infoPen" aria-label="עריכה">✎</button></div>'+(q.info?'<div class="infobox">'+esc(q.info)+"</div>":'<p class="muted" style="margin-top:.6rem">עדיין אין הסבר. לחץ על העיפרון כדי להוסיף.</p>')+"</div>";
+  $("infoPen").onclick=function(){IE[id]=true;drawInfo(id)};
+ }
+}
+
+/* --- ramban --- */
+function rmbWeek(date){
+ var sat=addDays(sunday(date),6);
+ for(var i=0;i<RMBA.length;i++){if(RMBA[i][0]>=sat&&RMBA[i][1]!=="-")return {sat:RMBA[i][0],names:RMBA[i][1].split("+")}}
+ return null;
+}
+function rmbOn(n,i){var v=db.rmb.p[n]&&db.rmb.p[n][i];return v>0}
+function rmbSet(n,i,on){var P=db.rmb.p[n]||(db.rmb.p[n]={});P[i]=(on?1:-1)*Date.now()}
+function rmbCnt(n){var c=0;for(var i=1;i<=7;i++)if(rmbOn(n,i))c++;return c}
+function rmbBtns(n,td){var h="";for(var i=1;i<=7;i++)h+='<button class="rb'+(rmbOn(n,i)?" on":"")+(i===td?" td":"")+'" data-rn="'+esc(n)+'" data-ri="'+i+'">'+RMD[i-1]+"</button>";return h}
+function drawRmb(){
+ var el=$("rmb");if(!el)return;
+ if(W.ans.z_rmb!==true){el.innerHTML="";return}
+ var wk=rmbWeek(today());
+ if(!wk){el.innerHTML='<div class="srow"><div class="smain">אין נתוני פרשת שבוע לתאריך הזה. צריך עדכון של לוח הפרשות.</div></div>';return}
+ var td=parse(today()).getDay()+1;
+ el.innerHTML=wk.names.map(function(n){var c=rmbCnt(n);return '<div class="srow" style="display:block"><div class="row between"><strong>רמב״ן · פרשת '+esc(n)+'</strong><span class="muted">'+c+' מתוך 7</span></div><div class="bar sm" style="margin:.4rem 0"><i style="width:'+Math.round(c/7*100)+'%"></i></div><div class="rmbd">'+rmbBtns(n,td)+'</div><div class="row" style="margin-top:.5rem"><button class="btn sm ghost" data-rall="'+esc(n)+'">למדתי את כל העליות</button></div></div>'}).join("")+'<div class="muted" style="margin-top:.3rem">היום: העלייה ה'+RMD[td-1]+'. ביום ראשון המעבר לפרשה הבאה הוא אוטומטי.</div>';
+ el.querySelectorAll("[data-ri]").forEach(function(b){b.onclick=function(){var n=b.dataset.rn,i=+b.dataset.ri;rmbSet(n,i,!rmbOn(n,i));if(persist())drawRmb()}});
+ el.querySelectorAll("[data-rall]").forEach(function(b){b.onclick=function(){var n=b.dataset.rall,all=rmbCnt(n)===7;for(var i=1;i<=7;i++)rmbSet(n,i,!all);if(persist())drawRmb()}});
+}
+function openRmb(){
+ var wk=rmbWeek(today()),cur=wk?wk.names:[];
+ var h='<div class="card" style="text-align:center" id="rmbtop"></div>';
+ PARSH.slice(0,5).forEach(function(g){
+  h+='<div class="row between" style="margin:.9rem 0 .4rem"><strong>'+esc(g[0])+"</strong></div>"+g[1].map(function(n){
+   var now=cur.indexOf(n)>=0;
+   return '<details class="qmcat"'+(now?" open":"")+'><summary><strong>'+esc(n)+(now?' <span class="pill">השבוע</span>':"")+'</strong><span class="muted" data-cn="1">'+rmbCnt(n)+"/7 ▾</span></summary><div class=\"rmbd\">"+rmbBtns(n,0)+"</div></details>";
+  }).join("");
+ });
+ sheet("רמב״ן יומי",h);
+ function top(){var t=0,tot=0;PARSH.slice(0,5).forEach(function(g){g[1].forEach(function(n){t+=rmbCnt(n);tot+=7})});$("rmbtop").innerHTML=ringSvg(tot?t/tot*100:0,120,"אחוז העליות שנלמדו","var(--indigo-500)")+'<div style="margin-top:.4rem"><b>'+t+"</b> מתוך <b>"+tot+'</b> עליות</div><div class="muted">לימוד רמב״ן לפי פרשות</div>'}
+ top();
+ $("overlay").querySelectorAll(".rb").forEach(function(b){b.onclick=function(){
+  var n=b.dataset.rn,i=+b.dataset.ri;rmbSet(n,i,!rmbOn(n,i));
+  if(persist()){b.classList.toggle("on",rmbOn(n,i));var s=b.closest("details").querySelector("[data-cn]");if(s)s.textContent=rmbCnt(n)+"/7 ▾";top()}
+ }});
+}
+
+/* --- torah list (timestamps for sync) --- */
+function dtDone(){var n=0;PARSH.forEach(function(g){g[1].forEach(function(x){if(db.dt&&dtOn(x))n++})});return n}
+function drawDT(){
+ var B=$("dtbody");if(!B)return;
+ var T=dtTotal(),D=dtDone();
+ var h='<div class="card" style="text-align:center">'+ringSvg(T?D/T*100:0,130,"אחוז דברי תורה שנכתבו","var(--indigo-500)")+'<div style="margin-top:.4rem"><b>'+D+"</b> מתוך <b>"+T+'</b> פרשות וחגים</div><div class="muted">סימנתי את מה שכבר כתבתי עליו דבר תורה</div></div>';
+ PARSH.forEach(function(g){
+  var c=g[1].filter(function(x){return dtOn(x)}).length;
+  h+='<div class="row between" style="margin:.9rem 0 .4rem"><strong>'+esc(g[0])+'</strong><span class="muted">'+c+"/"+g[1].length+'</span></div><div class="dtg">'+g[1].map(function(x){return '<button class="dtr'+(dtOn(x)?" on":"")+'" data-dt="'+esc(x)+'"><span class="dtc">'+(dtOn(x)?"✓":"")+"</span><span>"+esc(x)+"</span></button>"}).join("")+"</div>";
+ });
+ B.innerHTML=h;
+ B.querySelectorAll("[data-dt]").forEach(function(b){b.onclick=function(){var k=b.dataset.dt;db.dt[k]=dtOn(k)?-Date.now():Date.now();if(persist())drawDT()}});
+}
+
+/* --- gilad / calm notes (locked) --- */
+function openNotes(kind){NK=kind;sheet(kind==="g"?"הערות מביקורים אצל גלעד":"הערות רגיעה",'<div id="ntbody"></div>');drawNotes()}
+function ntGet(l){return NK==="g"?(l.xn&&l.xn.z_gilad):(l.notes&&l.notes[CALM])}
+function drawNotes(){
+ var B=$("ntbody");if(!B)return;
+ var ds=Object.keys(db.logs).filter(function(d){var t=ntGet(db.logs[d]);return t&&t.trim()}).sort().reverse();
+ B.innerHTML=ds.length?ds.map(function(d){
+  var t=ntGet(db.logs[d]),ed=NE[NK+d];
+  return '<div class="ntc" data-d="'+d+'"><div class="row between"><span class="pill">'+esc(heDate(d))+"</span>"+(ed?"":'<button class="pen" data-pen="'+d+'" aria-label="עריכה">✎</button>')+"</div>"+
+   (ed?'<textarea style="min-height:150px;margin-top:.6rem" aria-label="הערה">'+esc(t)+'</textarea><div class="row" style="margin-top:.5rem"><button class="btn sm" data-sv="1">שמירה</button><button class="btn ghost sm" data-cn="1">ביטול</button><button class="delnote" data-dl="1">מחיקה</button></div>':'<div class="ntt">'+esc(t)+"</div>")+"</div>";
+ }).join(""):'<div class="card"><p class="muted">עדיין אין הערות.</p></div>';
+ B.querySelectorAll(".ntc").forEach(function(el){
+  var d=el.dataset.d,l=db.logs[d],pen=el.querySelector("[data-pen]");
+  if(pen)pen.onclick=function(){NE[NK+d]=true;drawNotes()};
+  var sv=el.querySelector("[data-sv]");
+  if(sv){
+   el.querySelector("[data-cn]").onclick=function(){NE[NK+d]=false;drawNotes()};
+   sv.onclick=function(){
+    var v=el.querySelector("textarea").value.trim();if(!v){toast("כדי למחוק השתמש בכפתור מחיקה");return}
+    if(NK==="g"){l.xn=l.xn||{};l.xn.z_gilad=v}else{l.notes=l.notes||{};l.notes[CALM]=v}
+    l.savedAt=Date.now();if(persist()){NE[NK+d]=false;toast("נשמר");drawNotes()}
+   };
+   el.querySelector("[data-dl]").onclick=function(){
+    if(!window.confirm("למחוק את ההערה הזו?"))return;
+    var key;if(NK==="g"){delete l.xn.z_gilad;key="x:z_gilad"}else{delete l.notes[CALM];if(l.noteSignificance)delete l.noteSignificance[CALM];key="n:"+CALM}
+    l.savedAt=Date.now();l.del=l.del||{};l.del[key]=l.savedAt;NE[NK+d]=false;if(persist())drawNotes();
+   };
+  }
+ });
+}
+
+/* --- calm stats: general anxiety only --- */
+function drawCalm(){
+ var B=$("cmbody");if(!B)return;
+ var mq=qById("z_anx");
+ if(!mq||mq.archived){B.innerHTML='<p class="muted">מדד החרדה הכללית אינו פעיל.</p>';return}
+ var mid="z_anx",a0=qMin(mq),b0=qMax(mq),t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
+ var ds=Object.keys(db.logs).sort().filter(function(d){return d>=from&&d<=t&&scAt(d,mid)!==null});
+ var vals=ds.map(function(d){return scAt(d,mid)}),n=vals.length;
+ function card(h,b){return '<div class="card"><h2>'+h+"</h2>"+b+"</div>"}
+ var h=segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]]);
+ h+='<div class="row" style="margin:.4rem 0"><button class="btn ghost sm" id="cmGil">הערות מגלעד</button><button class="btn ghost sm" id="cmNt">הערות רגיעה</button><button class="btn ghost sm" id="cmEdit">עריכת תיאורי הרמות</button></div>';
+ var bottom='<button class="btn block" id="cmTg" style="margin-top:1rem">מדדים וכלים ייעודיים</button>';
+ if(!n){B.innerHTML=h+card("סיכום",'<p class="muted">עדיין אין דירוגים בתקופה הזו. הדירוג נשמר בשאלון הרגיעה היומי.</p>')+bottom;bindCm(B);return}
+ var rg=b0-a0,gT=a0+Math.round(rg*.2),hT=a0+Math.round(rg*.7);
+ var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),good=vals.filter(function(v){return v<=gT}).length,hard=vals.filter(function(v){return v>=hT}).length;
+ h+=card("חרדה כללית",'<div class="tiles"><div class="tile"><b>'+n+'</b>ימים מדורגים</div><div class="tile"><b>'+f1(mean(vals))+'</b>ממוצע</div><div class="tile"><b>'+mn+'</b>הכי נמוך</div><div class="tile"><b>'+mx+'</b>הכי גבוה</div><div class="tile"><b>'+Math.round(good/n*100)+'%</b>ימים טובים (עד '+gT+')</div><div class="tile"><b>'+Math.round(hard/n*100)+'%</b>ימים קשים ('+hT+'+)</div></div>');
+ var span=all?Math.min(180,Math.max(14,dayDiff(ds[0],t)+1)):+CS.r,lv=[],ll=[];
+ for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,mid));ll.push(sdate(d))}
+ h+=card("מגמה יומית",lineSvg(lv,ll,{max:b0,color:"var(--amber-500)",label:"רמה יומית"})+'<div class="muted">0 = יום רגוע, 10 = הכי קשה. נמוך יותר טוב יותר.</div>');
+ var wk=[],wl=[];
+ for(var w=11;w>=0;w--){var ws=addDays(sunday(t),-w*7),s=0,c=0;for(var k=0;k<7;k++){var v=scAt(addDays(ws,k),mid);if(v!==null){s+=v;c++}}wk.push(c?Math.round(s/c*10)/10:0);wl.push(sdate(ws))}
+ h+=card("ממוצע שבועי (12 שבועות)",barsSvg([wk],wl,{max:b0,colors:["var(--amber-500)"],label:"ממוצע שבועי"}));
+ var cn=[],cl2=[];for(var x=a0;x<=b0;x++){cn.push(0);cl2.push(String(x))}
+ vals.forEach(function(v){if(v>=a0&&v<=b0)cn[v-a0]++});
+ h+=card("התפלגות הרמות",barsSvg([cn],cl2,{colors:["var(--indigo-500)"],label:"התפלגות"})+'<div class="muted">כמה ימים היו בכל רמה</div>');
+ var an=toolsAnalysis(mid,from),tools=toolsFor(mid);
+ h+='<h3 class="sub">כלים לחרדה כללית</h3>'+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]])+'<div class="muted" style="margin-bottom:.6rem">'+(CS.mode==="next"?"משווה את רמת הלחץ של היום שאחרי השימוש בכלי.":"משווה את רמת הלחץ באותו יום שבו השתמשת בכלי.")+" זה קשר סטטיסטי ולא הוכחה. ביום קשה אולי מתרגלים פחות, ולכן כדאי להסתכל גם על ״למחרת״.</div>";
+ if(an.okl.length&&an.okl[0].d>=0.5)h+='<div class="card"><b>הכלי שנקשר להכי הרבה הקלה:</b> '+esc(an.okl[0].q.text)+" (ממוצע "+f1(an.okl[0].ay)+" כשבוצע, לעומת "+f1(an.okl[0].an)+" כשלא)</div>";
+ if(!tools.length)h+='<p class="muted">אין כלים לחרדה כללית. אפשר להוסיף בניהול שאלות.</p>';
+ else{
+  h+='<div class="card">'+an.okl.concat(an.wait).map(toolRow).join("")+"</div>";
+  var grp=[[],[],[],[]];
+  Object.keys(db.logs).forEach(function(dd){
+   if(dd<from||dd>t)return;var a=db.logs[dd].answers||{},c=0,any=false;
+   tools.forEach(function(q){if(a[q.id]===true){c++;any=true}else if(a[q.id]===false)any=true});
+   if(!any)return;
+   var v=scAt(CS.mode==="next"?addDays(dd,1):dd,mid);if(v===null)return;
+   grp[Math.min(c,3)].push(v);
+  });
+  h+=card("לפי מספר הכלים ביום",'<div class="tiles">'+["0","1","2","3+"].map(function(l,i){return '<div class="tile"><b>'+f1(mean(grp[i]))+"</b>"+l+" כלים<br>"+grp[i].length+" ימים</div>"}).join("")+'</div><div class="muted">ממוצע הרמה כשבוצעו כך וכך כלים באותו יום</div>');
+ }
+ B.innerHTML=h+bottom;bindCm(B);
+}
+function bindCm(B){
+ B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawCalm()}});
+ B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawCalm()}});
+ var e=$("cmEdit");if(e)e.onclick=function(){SB=openCalm;openAnxEdit("z_anx")};
+ var g=$("cmTg");if(g)g.onclick=function(){SB=openCalm;openTargeted()};
+ var gl=$("cmGil");if(gl)gl.onclick=function(){SB=openCalm;openNotes("g")};
+ var nt=$("cmNt");if(nt)nt.onclick=function(){SB=openCalm;openNotes("c")};
+}
+function openAnxEdit(qid){
+ var q=qById(qid)||qById("z_anx"),a=qMin(q),b=qMax(q);
+ var h='<div class="muted" style="margin:.5rem 0">אפשר לדייק את התיאור של כל רמה. התיאורים מופיעים במקרא הרמות בשאלון.</div>';
+ for(var i=a;i<=b;i++)h+='<div class="lgrow" style="align-items:flex-start"><span class="lgn" style="background:'+lvCol(q,i)+'">'+i+'</span><textarea data-ad="'+i+'" style="min-height:70px" aria-label="רמה '+i+'">'+esc(qLab(q,i))+"</textarea></div>";
+ h+='<div class="row" style="margin-top:.8rem"><button class="btn" id="adSave">שמירה</button><button class="btn ghost" id="adReset">איפוס לברירת מחדל</button></div>';
+ sheet("עריכת תיאורי הרמות: "+qNm(q),h);
+ function collect(reset){
+  var arr=[];
+  $("overlay").querySelectorAll("[data-ad]").forEach(function(t){var i=+t.dataset.ad;arr[i-a]=reset?defLab(q,i):t.value.trim()});
+  if(q.id==="z_anx"){db.anx=db.anx||{};db.anx.desc={};db.anx.u=Date.now();arr.forEach(function(v,k){var i=k+a;if(v&&v!==ANXD[i])db.anx.desc[i]=v})}
+  else{q.lab=arr;q.u=Date.now()}
+ }
+ $("adSave").onclick=function(){collect(false);if(persist()){toast("התיאורים נשמרו");SB=null;openCalm()}};
+ $("adReset").onclick=function(){if(!window.confirm("לאפס את כל התיאורים לברירת המחדל?"))return;collect(true);if(persist()){toast("התיאורים אופסו");SB=null;openCalm()}};
+}
+function openTgPick(id){
+ var q=qById(id),ms=calmMeasures().filter(function(m){return m.id!=="z_anx"});
+ dlg('<h2>למה הכלי מיועד?</h2><p class="muted" style="margin:.5rem 0">'+esc(q.text)+'</p><select id="tgs"><option value="gen">חרדה כללית</option>'+ms.map(function(m){return '<option value="'+m.id+'"'+(q.tg===m.id?" selected":"")+">"+esc(qNm(m))+"</option>"}).join("")+'</select><button class="btn block" id="tgOk">שמירה</button><button class="btn ghost block" id="tgNo">ביטול</button>');
+ $("tgOk").onclick=function(){var v=$("tgs").value;if(v==="gen")delete q.tg;else q.tg=v;q.u=Date.now();if(persist()){toast("נשמר");openQM()}};
+ $("tgNo").onclick=openQM;
+}
+
+/* --- halachic Q&A, elegant --- */
+function drawHQ(){
+ var B=$("hqbody");if(!B)return;
+ var topics=db.topics.slice();db.hq.forEach(function(x){if(topics.indexOf(x.topic)<0)topics.push(x.topic)});
+ var ans=function(x){return !!(x.a&&x.a.trim())};
+ var list=db.hq.filter(function(x){return (!HQF.topic||x.topic===HQF.topic)&&(HQF.st==="all"||(HQF.st==="open"?!ans(x):ans(x)))}).sort(function(a,b){return b.ts-a.ts});
+ var chip=function(attr,val,label,on){return '<span class="chip'+(on?' on':'')+'"><button '+attr+'="'+esc(val)+'">'+esc(label)+'</button></span>'};
+ var h=ringHtml()+'<div class="chips" style="margin:.4rem 0">'+chip("data-ft","","כל הנושאים",!HQF.topic)+topics.map(function(t){return chip("data-ft",t,t,HQF.topic===t)}).join("")+'</div>'+
+  '<div class="chips" style="margin-bottom:.8rem">'+chip("data-fs","all","הכול",HQF.st==="all")+chip("data-fs","open","ממתינות",HQF.st==="open")+chip("data-fs","done","נענו",HQF.st==="done")+'</div>';
+ h+=list.length?list.map(function(x){
+  var ed=!!HQE[x.id];
+  return '<div class="hqc'+(ans(x)?" done":"")+'" data-id="'+x.id+'"><div class="row between"><span class="pill">'+esc(x.topic)+'</span><span class="row" style="gap:.4rem"><span class="muted">'+(x.date?sdate(x.date):"")+"</span>"+(ed?"":'<button class="pen" data-pen="1" aria-label="עריכה">✎</button>')+"</span></div>"+
+   '<div class="qt">'+esc(x.t)+"</div>"+
+   (ed?'<textarea placeholder="התשובה שלי..." aria-label="תשובה" style="margin-top:.6rem;min-height:120px">'+esc(x.a||"")+'</textarea><div class="row" style="margin-top:.5rem"><button class="btn sm" data-sv="1">שמירה</button><button class="btn ghost sm" data-cn="1">ביטול</button><select data-tp="1" aria-label="נושא" style="width:auto">'+topics.map(function(t){return '<option'+(t===x.topic?" selected":"")+">"+esc(t)+"</option>"}).join("")+'</select><button class="delnote" data-dl="1">מחיקה</button></div>':
+    (ans(x)?'<div class="hqa">'+esc(x.a)+"</div>":'<div class="muted" style="margin-top:.5rem">ממתינה לתשובה. לחץ על העיפרון כדי להוסיף.</div>'))+"</div>";
+ }).join(""):'<p class="muted">'+(db.hq.length?"אין שאלות שמתאימות לסינון.":"עדיין אין שאלות. אפשר להוסיף אותן בסוף עמוד הלמידה בשאלון היומי.")+"</p>";
+ B.innerHTML=h;
+ B.querySelectorAll("[data-ft]").forEach(function(b){b.onclick=function(){HQF.topic=b.dataset.ft;drawHQ()}});
+ B.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){HQF.st=b.dataset.fs;drawHQ()}});
+ B.querySelectorAll(".hqc").forEach(function(el){
+  var it=db.hq.filter(function(x){return x.id===el.dataset.id})[0];if(!it)return;
+  var pen=el.querySelector("[data-pen]");if(pen)pen.onclick=function(){HQE[it.id]=true;drawHQ()};
+  var sv=el.querySelector("[data-sv]");if(!sv)return;
+  el.querySelector("[data-cn]").onclick=function(){HQE[it.id]=false;drawHQ()};
+  sv.onclick=function(){it.a=el.querySelector("textarea").value;it.at=Date.now();it.topic=el.querySelector("[data-tp]").value;if(persist()){HQE[it.id]=false;toast("נשמר");drawHQ()}};
+  el.querySelector("[data-dl]").onclick=function(){if(!window.confirm("למחוק את השאלה הזו?"))return;tomb("hq:"+it.id);db.hq=db.hq.filter(function(x){return x!==it});if(persist())drawHQ()};
+ });
+}
+
+/* --- question management (calm locked, info) --- */
+function drawQM(){
+ var B=$("qmbody");if(!B)return;
+ var lk=!ANX_OK,cats=db.cats.filter(function(c){return c!==CALM||!lk});
+ var ms=calmMeasures().filter(function(m){return m.id!=="z_anx"});
+ var h='<div class="card"><h2>הוספת שאלה</h2><div style="display:grid;gap:.6rem"><select id="ncat" aria-label="קטגוריה">'+cats.map(function(c){return "<option>"+esc(c)+"</option>"}).join("")+'</select>'+
+  '<select id="ntype" class="hidden" aria-label="סוג"><option value="tool">כלי (כן או לא)</option><option value="scale">מדד (שאלת מדידה)</option></select>'+
+  '<select id="ntg" class="hidden" aria-label="מיועד ל"><option value="gen">כלי לחרדה כללית</option>'+ms.map(function(m){return '<option value="'+m.id+'">כלי ל'+esc(qNm(m))+"</option>"}).join("")+'</select>'+
+  '<input type="text" id="nnm" class="hidden" placeholder="שם קצר למדד (למשל: לחץ בבטן)"><select id="nsc" class="hidden" aria-label="סולם"><option value="15">סולם 1-5</option><option value="010">סולם 0-10</option></select>'+
+  '<input type="text" id="ntxt" placeholder="נוסח השאלה, למשל: האם ...?"><div class="muted hidden" id="nhint"></div><button class="btn" id="nadd">הוספת שאלה</button></div>'+
+  (lk?'<div class="whybox lockbox" style="margin-top:.8rem"><div>🔒 שאלות הרגיעה (כלים ומדדים) מוגנות בסיסמה</div><button class="btn" id="qmUnlock">פתיחה</button></div>':"")+"</div>";
+ h+='<div class="card"><h2>השאלות שלי</h2><p class="muted" style="margin-bottom:.4rem">שאלה בארכיון לא מופיעה בשאלון, אבל התשובות הקודמות שלה נשמרות בסטטיסטיקה.</p>'+
+  db.cats.map(function(c){
+   if(c===CALM&&lk)return '<div class="qmcat"><div class="row between" style="padding:.6rem 0"><strong>'+esc(c)+'</strong><span class="muted">🔒 מוגן בסיסמה</span></div></div>';
+   var qs=db.questions.filter(function(q){return q.cat===c&&q.id!=="z_dream"});
+   return '<details class="qmcat" data-c="'+esc(c)+'"'+(QMO[c]?" open":"")+'><summary><strong>'+esc(c)+'</strong><span class="muted">'+qs.length+' ▾</span></summary>'+(qs.length?qs.map(function(q){
+    var meta=[],tool=c===CALM&&q.kind!=="scale"&&!q.nostat;
+    if(q.days)meta.push("ימים: "+q.days.map(function(i){return "אבגדהוש".charAt(i)+"׳"}).join(","));
+    if(q.goal)meta.push("יעד שבועי: "+q.goal);
+    if(q.kind==="scale")meta.push("מדד "+qMin(q)+"-"+qMax(q));
+    else if(tool){var tm=q.tg&&q.tg!=="gen"?qById(q.tg):null;meta.push("כלי ל"+(tm&&q.tg!=="z_anx"?qNm(tm):"חרדה כללית"))}
+    if(c===CALM&&q.info)meta.push("יש הסבר");
+    if(q.archived)meta.push("בארכיון");
+    return '<div class="qmi'+(q.archived?" arch":"")+'"><div class="t">'+esc(q.text)+"</div>"+(meta.length?'<div class="muted">'+meta.join(" · ")+"</div>":"")+
+     '<div class="acts"><button class="btn ghost sm" data-e="'+q.id+'">עריכה</button><button class="btn ghost sm" data-dy="'+q.id+'">ימים</button><button class="btn ghost sm" data-g="'+q.id+'">יעד</button>'+(tool?'<button class="btn ghost sm" data-tg="'+q.id+'">מיועד ל</button>':"")+(c===CALM?'<button class="btn ghost sm" data-in="'+q.id+'">הסבר</button>':"")+'<button class="btn ghost sm" data-ar="'+q.id+'">'+(q.archived?"שחזור":"ארכוב")+"</button></div></div>";
+   }).join(""):'<div class="muted" style="padding:.5rem 0">אין שאלות</div>')+"</details>";
+  }).join("")+"</div>";
+ B.innerHTML=h;
+ function tgl(){
+  var c=$("ncat").value===CALM,ty=$("ntype").value;
+  $("ntype").classList.toggle("hidden",!c);$("ntg").classList.toggle("hidden",!(c&&ty==="tool"));
+  $("nnm").classList.toggle("hidden",!(c&&ty==="scale"));$("nsc").classList.toggle("hidden",!(c&&ty==="scale"));
+  $("nhint").classList.toggle("hidden",!c);
+  $("nhint").textContent=ty==="scale"?"מדד נכנס לחלק המדידה בשאלון ולסטטיסטיקת הרגיעה. את תיאורי הרמות אפשר להוסיף בסטטיסטיקת הרגיעה.":"בחר למה הכלי מיועד: לחרדה כללית או למדד ייעודי. אחרי ההוספה אפשר לכתוב עליו הסבר בכפתור ״הסבר״.";
+ }
+ $("ncat").onchange=tgl;$("ntype").onchange=tgl;tgl();
+ var ul=$("qmUnlock");if(ul)ul.onclick=function(){askAnx(function(){openQM()})};
+ B.querySelectorAll("details.qmcat").forEach(function(d){d.addEventListener("toggle",function(){QMO[d.dataset.c]=d.open})});
+ $("nadd").onclick=function(){
+  var t=$("ntxt").value.trim();if(!t){toast("כתוב את נוסח השאלה");return}
+  var cat=$("ncat").value,q={id:uid(),cat:cat,text:t,archived:false,u:Date.now()};
+  if(cat===CALM){
+   if($("ntype").value==="scale"){q.kind="scale";q.nostat=true;q.nm=$("nnm").value.trim()||t;if($("nsc").value==="15"){q.min=1;q.max=5}else{q.min=0;q.max=10}}
+   else{var tg=$("ntg").value;if(tg&&tg!=="gen")q.tg=tg}
+  }
+  db.questions.push(q);QMO[cat]=true;
+  if(persist()){toast("השאלה נוספה");drawQM()}
+ };
+ function upd(q){q.u=Date.now();if(persist())drawQM()}
+ B.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){
+  var q=qById(b.dataset.e),t=window.prompt("עריכת השאלה",q.text);
+  if(t&&t.trim()){q.text=t.trim();upd(q)}}});
+ B.querySelectorAll("[data-ar]").forEach(function(b){b.onclick=function(){var q=qById(b.dataset.ar);q.archived=!q.archived;upd(q)}});
+ B.querySelectorAll("[data-tg]").forEach(function(b){b.onclick=function(){openTgPick(b.dataset.tg)}});
+ B.querySelectorAll("[data-in]").forEach(function(b){b.onclick=function(){SB=openQM;openInfo(b.dataset.in)}});
+ B.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){
+  var q=qById(b.dataset.g);
+  var v=window.prompt("יעד שבועי: כמה ימי לימוד בשבוע (1-5, ראשון עד חמישי)? השאר ריק כדי להסיר.",q.goal||"");
+  if(v===null)return;v=v.trim();
+  if(v===""){delete q.goal}else{var n=parseInt(v,10);if(!(n>=1&&n<=5)){toast("הזן מספר בין 1 ל-5");return}q.goal=n}
+  upd(q)}});
+ B.querySelectorAll("[data-dy]").forEach(function(b){b.onclick=function(){
+  var q=qById(b.dataset.dy);
+  var v=window.prompt("באילו ימים השאלה תופיע? כתוב אותיות מופרדות בפסיק (למשל: ב,ד,ש). השאר ריק להצגה בכל יום.",q.days?q.days.map(function(i){return "אבגדהוש".charAt(i)}).join(","):"");
+  if(v===null)return;v=v.trim();
+  if(!v)delete q.days;else{var ds=[];v.split(/[,\s]+/).forEach(function(c){var i="אבגדהוש".indexOf(c.charAt(0));if(i>=0&&ds.indexOf(i)<0)ds.push(i)});if(!ds.length){toast("לא זוהו ימים");return}q.days=ds.sort()}
+  upd(q)}});
+}
+function openMoneyHub(){sheet("כסף",'<div class="card">'+moneyBox().replace('class="whybox" style="margin-top:1rem"','style="margin:0"')+'</div><button class="btn block" id="mhSt">סטטיסטיקת כסף</button>');bindMoney();$("mhSt").onclick=function(){SB=null;openMoney()}}
 
 boot();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
