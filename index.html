@@ -236,6 +236,28 @@ h3.sub{font-size:1rem;color:var(--indigo-600);margin:1.1rem 0 .2rem;padding-top:
 .rb{padding:.4rem .7rem;border-radius:.7rem;background:var(--card);border:1.5px solid var(--line);font-size:.85rem;font-weight:600}
 .rb.on{background:var(--emerald-600);border-color:var(--emerald-600);color:#fff}
 .rb.td{outline:2px solid var(--amber-400);outline-offset:1px}
+
+.cht text{font-size:11px;font-weight:400;fill:var(--muted)}
+.tiles.soft .tile b{font-size:1.1rem;font-weight:600}
+.hrow{display:flex;align-items:center;gap:.55rem;font-size:.85rem;margin:.3rem 0}
+.hrow .lb{flex:none;width:3.1rem;color:var(--muted)}
+.hrow .hb{flex:1;height:.65rem;background:var(--slate-100);border-radius:99px;overflow:hidden}
+.hrow .hb i{display:block;height:100%;border-radius:99px}
+.hrow .hv{flex:none;min-width:2.4rem;text-align:left;font-weight:500;overflow-wrap:anywhere}
+.tcard{border-top:1px solid var(--line);padding:.8rem 0}
+.tcard:first-of-type{border-top:0}
+.dts{flex:1;display:flex;gap:4px}
+.dd{width:.7rem;height:.7rem;border-radius:50%;background:var(--slate-200);display:block}
+.dd.y{background:var(--emerald-500)}
+.dd.n{background:var(--rose-500);opacity:.5}
+.chip2{flex:none;min-width:2.2rem;text-align:center;border-radius:99px;padding:.05rem .5rem;color:#fff;font-weight:500;font-size:.8rem}
+.welcome{background:linear-gradient(135deg,var(--indigo-600),#7c3aed);color:#fff;border-radius:1rem;padding:1.1rem 1.2rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.welcome .wlt{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.welcome .wlb{line-height:1.7;opacity:.95}
+.welcome .wlx{margin-top:.8rem;background:#fff;color:var(--indigo-700)}
+.exrow{padding:.5rem 0;border-top:1px solid var(--line)}
+.sep{border:0;border-top:2px solid var(--indigo-100);margin:1.2rem 0}
+.tmr{background:var(--amber-50);border:1.5px solid var(--amber-400);display:grid;gap:.3rem}
 </style>
 </head>
 <body>
@@ -299,7 +321,7 @@ var SCHED=[["2026-11-12", "ח\"א קיט.", "סי׳ פט", "הלכות תפלה 
  IYUN=[["רו, א", "סוגיה כח: טעויות בברכה"], ["רו, ה", "סוגיה לז: הפסק בברכות הנהנין"], ["רו, ו", "סוגיה מא: הוצאת אחרים ידי חובתם"], ["רז", "סוגיה נ: ברכת \"בורא נפשות\""], ["רח", "פקיעת שם לחם / שיעור ברכה אחרונה"], ["רט, ג", "מהות חיוב הברכות / יין ושמן"], ["רי, א-ב", "בציעת הפת / מעין שלוש"], ["ריא, א-ו", "דיני קדימה בברכות"], ["ריב, א", "סוגיה מה: עיקר וטפל נפרדים"], ["ריג, א", "סוגיה מא: הוצאת אחרים"], ["רטו, א", "סוגיה נז: עניית אמן"], ["ריז, ג", "סוגיה מג: ברכות הריח"], ["ריח, א-ז", "ברכות הראייה והנסים"], ["ריט", "סוגיה פט: ברכת הגומל"], ["רכ-רכב", "תענית חלום והודאה (גשמים)"], ["רכג", "ברכת שהחיינו וכלים חדשים"], ["רכד", "ברכות מעשה אנוש ובתי ישראל"], ["רכה", "ברכות הראייה (יסוד, שהחיינו)"], ["רכו-רל", "ברכות פרטיות ותופעות טבע"], ["פט, א", "סוגיה עב: זמן תפילת שחרית"], ["פט, ב", "סוגיה פב: אכילה ועשיית צרכי האדם לפני התפילה (7)"], ["פט, ג", "סוגיה פא: אכילה ועשיית צרכי האדם לפני התפילה (6)"], ["פט, ד-ה", "סוגיה פ: אכילה ועשיית צרכי האדם לפני התפילה (5)"], ["פט, ו", "סוגיה פא: אכילה ועשיית צרכי האדם לפני התפילה (6)"], ["פט, ח", "סוגיה צה: שהייה בין תפילה לתפילה"], ["צ, א-ב", "סוגיה קכא: תיקון מקום התפילה (4)"], ["צ, ד", "סוגיה קיט: תיקון מקום התפילה (2)"], ["צ, ה", "סוגיה קכ: תיקון מקום התפילה (3)"], ["צ, ו", "סוגיה קכג: תיקון מקום התפילה (6)"], ["צ, ז", "סוגיה קכה: תיקון מקום התפילה (8)"], ["צ, ט · צ, טז · צ, יח", "סוגיה קכט: חיוב אמירת קדיש"], ["צ, יט", "סוגיה קכב: תיקון מקום התפילה (5)"], ["צ, כ", "סוגיה קכו: תיקון הגוף"], ["צ, כא-כג", "סוגיה קכב: תיקון מקום התפילה (5)"], ["צ, כד", "סוגיה קד: ישיבה בתוך ארבע אמות"], ["צ, כז", "סוגיה סג: דיני ערוה לקריאת שמע (4)"], ["צב, א-ב", "סוגיה נב: דיני ערוה לקריאת שמע (1)"], ["צב, ד", "סוגיה לג: נטילת ידיים לקריאת שמע"], ["צג, א · צג, ב · צג, ג", "סוגיה צט: הכנה לתפילה"], ["צג, ד", "סוגיה מא: חתן הרוצה להחמיר"], ["צד, א-ב", "סוגיה צב: נוכח המקדש"], ["צד, ד", "סוגיה צא: תפילה מעומד (1)"], ["צד, ט", "סוגיה צד: תפילת מוסף - בציבור או ביחיד?"], ["צה", "סוגיה קכז: הסדרת התפילה"], ["צז, א-ד", "סוגיה קב: השווית הקול"], ["צח, א", "סוגיה ק: כוונה בתפילה"], ["צח, ג", "סוגיה פט: תפילה קצרה"], ["צח, ד", "סוגיה קכז: הסדרת התפילה"], ["צט, א · צט, ג", "סוגיה קג: תפילת שיכור"], ["ק", "סוגיה קכח: תפילה בציבור"], ["קא, א", "סוגיה ק: כוונה בתפילה"], ["קא, ב", "סוגיה קב: השווית הקול"], ["קא, ד", "סוגיה כו: קריאת שמע ותפילה בלעז"], ["קב, א-ד", "סוגיה קד: ישיבה בתוך ארבע אמות"], ["קג", "סוגיה קב: השווית הקול"], ["קד, א", "סוגיה קו: הפסקה בתפילה"], ["קד, ב", "סוגיה קז: הבדלה בתפילה"], ["קד, ג", "סוגיה קו: הפסקה בתפילה"], ["קד, ד · קד, ה · קד, ו", "סוגיה קז: הבדלה בתפילה"], ["קה", "סוגיה צה: שהייה בין תפילה לתפילה"], ["קו, א", "סוגיה מו: הרהור כדיבור"], ["קח, ו · קח, יא", "סוגיה עב: זמן תפילת שחרית"], ["קח, יב", "סוגיה קז: הבדלה בתפילה"], ["קט, א", "סוגיה קל: קדיש"], ["קי, א", "סוגיה פד: נוסח תפילת עמידה"], ["קי, ג", "סוגיה פט: תפילה קצרה"], ["קי, ו-ז", "סוגיה צ: תפילת הדרך"], ["קי, ח", "סוגיה פג: תפילה בכניסה לבית המדרש"], ["קיא, א", "סוגיה ח: סוף זמן קריאת שמע של ערבית (1)"], ["קיב, א", "סוגיה קיב: \"לעולם יסדר אדם שבחו...\" (2)"], ["קיב, ב", "סוגיה טו: שינוי נוסח הברכה (2)"], ["קיג, א · קיג, ד-ה", "סוגיה קיז: נפילת אפיים"], ["קיג, ט", "סוגיה קט: ש\"ץ שטעה בתפילתו"], ["קיד, ג-ו", "סוגיה פו: \"עקר רגליו חוזר לראש\""], ["קיד, ו", "סוגיה צט: הכנה לתפילה"], ["קיד, ז", "סוגיה קז: הבדלה בתפילה"], ["קיז, ג-ד · קיז, ה", "סוגיה פו: \"עקר רגליו חוזר לראש\""], ["קיח", "סוגיה קטו: טעות בנוסח התפילה"], ["קיט, א", "סוגיה קיד: תוספות בתפילה"], ["קיט, ג", "סוגיה קיא: \"לעולם יסדר אדם שבחו...\" (1)"], ["קכב", "סוגיה פח: \"העושה תפילתו קבע...\""], ["קכב, א", "סוגיה צג: בתי ישראל בישובם"], ["קכג, א-ג", "סוגיה קיז: נפילת אפיים"], ["קכד, א · קכד, י", "סוגיה צח: השלמת תוספת בין ברכה לברכה"], ["קכו, א · קכו, ב", "סוגיה קט: ש\"ץ שטעה בתפילתו"], ["קכו, ג", "סוגיה קיא: \"לעולם יסדר אדם שבחו...\" (1)"], ["קל", "סוגיה פד: נוסח תפילת עמידה"], ["קלא, א-ב · קלא, ד · קלא, ו-ח", "סוגיה קיח: תיקון מקום התפילה (1)"], ["קלב, א", "סוגיה קח: הוספת שמות תואר"], ["קלב, ב", "סוגיה קיא: \"לעולם יסדר אדם שבחו...\" (1)"], ["קנ, א", "סוגיה מח: היקף חיוב קריאת שמע מהתורה"], ["קנב, א", "סוגיה לא: הפסקה בקריאת שמע להנחת תפילין"], ["קנג, א", "סוגיה כב: נוסח הברכה שלאחר קריאת שמע"], ["קנג, ב", "סוגיה יג: עמידה והטיה בקריאת שמע"], ["רב, א", "סוגיה ד: ברכה על דבר מזיק"], ["רב, א (המשך)", "המשך הלכות ברכת המזון"], ["רב, ב", "סוגיה יב: ברכה על פלפל"], ["רב, ג", "סוגיה יא: ברכה על פרי בוסר"], ["רב, ד", "סוגיה ה+ו: עיקר וטפל בתערובת"], ["רב, ה", "סוגיה ט: הגדרת פרי עץ"], ["רב, ו", "סוגיה י: גרעינים וקליפות"], ["רב, ז", "סוגיה כ: שתיתא"], ["רב, י", "סוגיה כד: שיעור ברכה אחרונה"], ["רב, יח", "סוגיה יג: ברכה על חמשת מיני דגן"], ["רג, ב-ג", "סוגיה כז: הגדרת עץ לעניין ברכה"], ["רד, ח-יא", "סוגיה כא/כט/נא: ברכה על איסור/שהכל"], ["רה, א", "סוגיה כד: שיעור ברכה אחרונה"]];
 var SHAS=[["ברכות", 64, "זרעים"], ["שבת", 157, "מועד"], ["עירובין", 105, "מועד"], ["פסחים", 121, "מועד"], ["יומא", 88, "מועד"], ["סוכה", 56, "מועד"], ["ביצה", 40, "מועד"], ["ראש השנה", 35, "מועד"], ["תענית", 31, "מועד"], ["מגילה", 32, "מועד"], ["מועד קטן", 29, "מועד"], ["חגיגה", 27, "מועד"], ["יבמות", 122, "נשים"], ["כתובות", 112, "נשים"], ["נדרים", 91, "נשים"], ["נזיר", 66, "נשים"], ["סוטה", 49, "נשים"], ["גיטין", 90, "נשים"], ["קידושין", 82, "נשים"], ["בבא קמא", 119, "נזיקין"], ["בבא מציעא", 119, "נזיקין"], ["בבא בתרא", 176, "נזיקין"], ["סנהדרין", 113, "נזיקין"], ["מכות", 24, "נזיקין"], ["שבועות", 49, "נזיקין"], ["עבודה זרה", 76, "נזיקין"], ["הוריות", 14, "נזיקין"], ["זבחים", 120, "קדשים"], ["מנחות", 110, "קדשים"], ["חולין", 142, "קדשים"], ["בכורות", 61, "קדשים"], ["ערכין", 34, "קדשים"], ["תמורה", 34, "קדשים"], ["כריתות", 28, "קדשים"], ["מעילה", 22, "קדשים"], ["תמיד", 9, "קדשים"], ["נדה", 73, "טהרות"]];
 var db=null, tab="wizard", fresh=false;
-var W={date:null,auto:true,idx:0,ans:{},notes:{},why:{},xn:{},pu:{},sc:{},ex:{},prot:null};
+var W={date:null,auto:true,idx:0,ans:{},notes:{},why:{},xn:{},pu:{},sc:{},ex:{},sd:{},prot:null};
 var S={range:"all"}, St={sum:"week"}, J={onlyStar:false,q:"",cat:"",from:"",to:""};
 
 /* ---------- helpers ---------- */
@@ -357,6 +379,35 @@ function migrate(){
  var za=db.questions.filter(function(q){return q.id==="z_anx"})[0];if(za&&!za.nm){za.nm="חרדה כללית";ch=true}
  var gk=db.questions.filter(function(q){return q.id===db.study.gq})[0]||db.questions.filter(function(q){return /דף יומי|כשני דפים|בדף היום/.test(q.text)})[0];
  if(gk&&!gk.nostat){gk.nostat=true;ch=true}
+ if(!sp.mig6){
+  var C6="תרגול רגיעה",n6=Date.now();
+  var za2=db.questions.filter(function(q){return q.id==="z_anx"})[0];
+  if(za2){za2.min=1;za2.max=10;za2.text="עד כמה החרדה פגעה בתפקוד שלך במהלך היום (1-10)?";za2.nm="חרדה כללית";za2.u=n6}
+  Object.keys(db.logs).forEach(function(d){var s6=db.logs[d].sc;if(s6&&typeof s6.z_anx==="number"&&s6.z_anx<1)s6.z_anx=1});
+  db.anx.desc={};db.anx.u=n6;
+  addQ("z_panic",C6,"מה הייתה עוצמת החרדה מהחרדה היום?",{kind:"scale",nostat:true,min:1,max:5,nm:"חרדה מהחרדה",lab:LAB5.slice()});
+  addQ("z_dizzy",C6,"האם היו היום סחרחורות?",{kind:"scale",nostat:true,min:1,max:5,nm:"סחרחורות",lab:LAB5.slice()});
+  addQ("z_thoughts",C6,"מה הייתה עוצמת המחשבות המטרידות היום?",{kind:"scale",nostat:true,min:1,max:5,nm:"מחשבות מטרידות",lab:LAB5.slice()});
+  addQ("z_t_sleep",C6,"האם עצמת עיניים אתמול ב-23:00?",{});
+  addQ("z_t_sport",C6,"האם ביצעת היום את הפעילות הספורטיבית?",{});
+  addQ("z_t_cold",C6,"האם שילבת מקלחת קרה?",{});
+  addQ("z_t_enter",C6,"האם תרגלת כניסה לחרדה היום?",{tg:"z_panic"});
+  addQ("z_t_relax",C6,"האם תרגלת היום הרפיה אחרי לחץ?",{tg:"z_belly"});
+  var br6=db.questions.filter(function(q){return q.cat===C6&&q.text==="האם תרגלת היום נשימות?"})[0];if(br6){br6.text="האם תרגלת נשימות ומיינדפולס היום?";br6.u=n6}
+  var df6=db.questions.filter(function(q){return q.id==="z_defer"})[0];if(df6){df6.tg="z_thoughts";df6.text="האם תרגלת דחיית מחשבות ללילה?";df6.u=n6}
+  var bt6=db.questions.filter(function(q){return q.text==="האם שתית היום שלושה בקבוקים?"})[0];if(bt6){bt6.cat=C6;bt6.tg="z_dizzy";bt6.u=n6}
+  db.questions.filter(function(q){return q.cat==="שחרור"||q.cat==="ביטחון"||q.text==="האם חילקת את הסדר היום לחצי שעה?"}).forEach(function(q){tomb("q:"+q.id)});
+  tomb("c:שחרור");tomb("c:ביטחון");applyQTomb(db);
+  sp.mig6=1;ch=true;
+ }
+ var NC7="בריאות וספורט",OC7=["בריאות וגוף","ספורט"];
+ if(db.questions.some(function(q){return OC7.indexOf(q.cat)>=0})||db.cats.some(function(c){return OC7.indexOf(c)>=0})){
+  db.questions.forEach(function(q){if(OC7.indexOf(q.cat)>=0){q.cat=NC7;q.u=Date.now()}});
+  var i7=db.cats.indexOf("בריאות וגוף");db.cats=db.cats.filter(function(c){return OC7.indexOf(c)<0});
+  if(db.cats.indexOf(NC7)<0)db.cats.splice(i7<0?Math.min(1,db.cats.length):i7,0,NC7);
+  tomb("c:בריאות וגוף");tomb("c:ספורט");ch=true;
+ }
+ if(db.del&&(db.cats.some(function(c){return db.del["c:"+c]})||db.questions.some(function(q){return db.del["q:"+q.id]}))){applyQTomb(db);ch=true}
  if(!sp.mig5){addQ("z_rmb","למידה","האם למדת רמב״ן היום?",{});sp.mig5=1;ch=true}
  var zd=db.questions.filter(function(q){return q.id==="z_dream"})[0];if(zd&&!zd.archived){zd.archived=true;zd.u=Date.now();ch=true}
  if(!sp.mny1){
@@ -617,13 +668,13 @@ function boot(){
  }
  $("pwBtn").onclick=tryPw;
  $("pw").onkeydown=function(e){if(e.key==="Enter")tryPw()};
- if(lastTs()&&Date.now()-lastTs()<LOCK_MS)enterApp();
+ if(lastTs()&&Date.now()-lastTs()<lockMs())enterApp();
  else{$("lock").classList.remove("hidden");try{$("pw").focus()}catch(e){}}
  setInterval(function(){if(unlocked&&!document.hidden)touchLast()},15000);
  document.addEventListener("visibilitychange",function(){
   if(document.hidden){hiddenAt=Date.now();if(unlocked)touchLast()}
   else{
-   if(unlocked&&hiddenAt&&Date.now()-hiddenAt>LOCK_MS)relock();
+   if(unlocked&&hiddenAt&&Date.now()-hiddenAt>lockMs())relock();
    else if(unlocked&&tab==="wizard"&&W.auto&&W.date!==today()){W.date=today();loadDraft();render()}
    hiddenAt=0;
   }
@@ -646,8 +697,8 @@ function rewrapCloud(oldPw,newPw){
  }).catch(function(){return "fail"});
 }
 function openPwChange(){
- sheet("שינוי סיסמה",'<div class="card"><div class="muted">הסיסמה החדשה לא נשמרת באפליקציה עצמה אלא רק כקוד בדיקה מוצפן במכשיר הזה. אם תשכח אותה, אי אפשר לשחזר אותה. מומלץ משפט ארוך של 4 מילים ומעלה (לפחות 12 תווים).</div><div style="display:grid;gap:.6rem;margin-top:.6rem"><input type="password" id="pc0" placeholder="הסיסמה הנוכחית" autocomplete="off"><input type="password" id="pc1" placeholder="סיסמה חדשה" autocomplete="off"><div class="muted" id="pcs"></div><input type="password" id="pc2" placeholder="אימות הסיסמה החדשה" autocomplete="off"><button class="btn" id="pcGo">שינוי סיסמה</button></div></div>');
- $("pc1").oninput=function(){$("pcs").textContent=strengthTxt(this.value)};
+ sheet("סיסמה ונעילה",lockCard()+'<div class="card"><h2>שינוי סיסמה</h2><div class="muted">הסיסמה החדשה לא נשמרת באפליקציה עצמה אלא רק כקוד בדיקה מוצפן במכשיר הזה. אם תשכח אותה, אי אפשר לשחזר אותה. מומלץ משפט ארוך של 4 מילים ומעלה (לפחות 12 תווים).</div><div style="display:grid;gap:.6rem;margin-top:.6rem"><input type="password" id="pc0" placeholder="הסיסמה הנוכחית" autocomplete="off"><input type="password" id="pc1" placeholder="סיסמה חדשה" autocomplete="off"><div class="muted" id="pcs"></div><input type="password" id="pc2" placeholder="אימות הסיסמה החדשה" autocomplete="off"><button class="btn" id="pcGo">שינוי סיסמה</button></div></div>');
+ $("pc1").oninput=function(){$("pcs").textContent=strengthTxt(this.value)};bindLock();
  $("pcGo").onclick=function(){
   var cur=$("pc0").value,n1=$("pc1").value,n2=$("pc2").value;
   if(n1.length<12){toast("הסיסמה החדשה קצרה מדי (לפחות 12 תווים)");return}
@@ -798,20 +849,20 @@ function updProt(){var b=$("protBar");if(b)b.style.width=Math.min(100,Math.round
 function bindProt(){var e=$("prot");if(!e)return;e.oninput=function(){W.prot=this.value===""?null:Math.max(0,+this.value);updProt();saveDraft()};$("protTbl").onclick=openProtein}
 function wday(){return parse(W.date).getDay()}
 function qVisible(q){return !q.archived&&(!q.days||q.days.indexOf(wday())>=0)&&!((q.id==="sp_fit"||q.id==="sp_str")&&!fitOn())}
-function visQs(c){return db.questions.filter(function(q){return q.cat===c&&qVisible(q)})}
+function visQs(c){var a=db.questions.filter(function(q){return q.cat===c&&qVisible(q)});if(c==="בריאות וספורט"){var R={sp_pu:1,sp_run:2,sp_fit:2,sp_str:3};a=a.map(function(q,i){return [q,R[q.id]||0,i]}).sort(function(x,y){return x[1]-y[1]||x[2]-y[2]}).map(function(x){return x[0]})}return a}
 function dueTasks(){return db.tasks.filter(function(t){return t.due<=W.date&&(t.done===null||t.doneOn===W.date)})}
-function pagesList(){var p=db.cats.filter(function(c){return visQs(c).length>0});if(!visQs("ביטחון").length)p.push("#m");if(dueTasks().length)p.push("#t");p.push("#p");return p}
-function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({date:W.date,ts:Date.now(),ans:W.ans,notes:W.notes,why:W.why,xn:W.xn,pu:W.pu,sc:W.sc,ex:W.ex,prot:W.prot}))}catch(e){}}
+function pagesList(){var p=db.cats.filter(function(c){return visQs(c).length>0});p.push("#x");return p}
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({date:W.date,ts:Date.now(),ans:W.ans,notes:W.notes,why:W.why,xn:W.xn,pu:W.pu,sc:W.sc,ex:W.ex,sd:W.sd,prot:W.prot}))}catch(e){}}
 function loadDraft(){
  var l=db.logs[W.date];
  W.ans=l&&l.answers?cl(l.answers):{};W.notes=l&&l.notes?cl(l.notes):{};W.why=l&&l.why?cl(l.why):{};
- W.xn=l&&l.xn?cl(l.xn):{};W.pu=l&&l.pu?cl(l.pu):{};W.prot=l&&l.prot!=null?l.prot:null;W.sc=l&&l.sc?cl(l.sc):{};W.ex=l&&l.ex?cl(l.ex):{};W.idx=0;
- try{var d=JSON.parse(localStorage.getItem(DRAFT_KEY));if(d&&d.date===W.date&&d.ts>((l&&l.savedAt)||0)){W.ans=d.ans||{};W.notes=d.notes||{};W.why=d.why||{};W.xn=d.xn||{};W.pu=d.pu||{};W.sc=d.sc||{};W.ex=d.ex||{};W.prot=d.prot==null?null:d.prot}}catch(e){}
+ W.xn=l&&l.xn?cl(l.xn):{};W.pu=l&&l.pu?cl(l.pu):{};W.prot=l&&l.prot!=null?l.prot:null;W.sc=l&&l.sc?cl(l.sc):{};W.ex=l&&l.ex?cl(l.ex):{};W.sd=l&&l.sd?cl(l.sd):{};W.idx=0;
+ try{var d=JSON.parse(localStorage.getItem(DRAFT_KEY));if(d&&d.date===W.date&&d.ts>((l&&l.savedAt)||0)){W.ans=d.ans||{};W.notes=d.notes||{};W.why=d.why||{};W.xn=d.xn||{};W.pu=d.pu||{};W.sc=d.sc||{};W.ex=d.ex||{};W.sd=d.sd||{};W.prot=d.prot==null?null:d.prot}}catch(e){}
 }
 function qHtml(q,hid,gid,showStudy){
  var a=W.ans[q.id];
- return '<div class="q"><div class="qhead"><p>'+esc(q.text)+"</p>"+exBtn(q)+"</div>"+sportHint(q)+'<div class="ans"><button class="yes'+(a===true?" on":"")+'" data-a="1" data-q="'+q.id+'">כן</button><button class="no'+(a===false?" on":"")+'" data-a="0" data-q="'+q.id+'">לא</button></div>'+
-  '<div id="why-'+q.id+'"></div>'+(q.kind==="pu"?'<div id="pu-'+q.id+'"></div>':"")+(q.xn?'<div id="xn-'+q.id+'"></div>':"")+((q.id===hid&&showStudy)?'<div id="study"></div>':"")+((q.id===gid&&showStudy)?'<div id="gem"></div>':"")+((q.id==="z_rmb"&&showStudy)?'<div id="rmb"></div>':"")+"</div>";
+ return '<div class="q"><div class="qhead"><p>'+esc(dispText(q))+"</p>"+exBtn(q)+"</div>"+sportHint(q)+'<div class="ans"><button class="yes'+(a===true?" on":"")+'" data-a="1" data-q="'+q.id+'">כן</button><button class="no'+(a===false?" on":"")+'" data-a="0" data-q="'+q.id+'">לא</button></div>'+
+  '<div id="why-'+q.id+'"></div>'+(q.kind==="pu"?'<div id="pu-'+q.id+'"></div>':"")+(q.xn?'<div id="xn-'+q.id+'"></div>':"")+((q.id===hid&&showStudy)?'<div id="study"></div>':"")+((q.id===gid&&showStudy)?'<div id="gem"></div>':"")+((q.id==="z_rmb"&&showStudy)?'<div id="rmb"></div>':"")+((q.id==="sp_run"||q.id==="sp_fit")?'<div id="sd-'+q.id+'"></div>':"")+"</div>";
 }
 function drawXn(qid){
  var el=$("xn-"+qid);if(!el)return;
@@ -859,14 +910,15 @@ function rWizard(p){
  var pg=pages[W.idx],isCat=pg.charAt(0)!=="#",last=W.idx===pages.length-1,pct=Math.round((W.idx+1)/pages.length*100);
  var isToday=W.date===today(),gid=gqId(),hid=hqId(),showStudy=isToday;
  var body;
- if(pg==="#t")body=tasksTodayHtml();else if(pg==="#m")body="<h2>כסף</h2>"+moneyBox();else if(pg==="#p")body=tasksPlanHtml();
+ if(pg==="#x")body=pageXHtml();
  else if(pg===CALM&&!ANX_OK)body="<h2>"+esc(pg)+"</h2>"+lockBox();
- else body="<h2>"+esc(pg)+"</h2>"+catQs(pg,hid,gid,showStudy)+(pg==="למידה"&&showStudy&&!hid?'<div class="whybox" style="margin-top:1rem"><strong>התקדמות בהלכה ובעיון</strong><div id="study"></div></div>':"")+(pg==="למידה"&&showStudy&&!gid?'<div class="whybox" style="margin-top:1rem"><strong>דף יומי</strong><div id="gem"></div></div>':"")+(pg==="למידה"?hqBox():"")+(pg==="ספורט"?protBox():"")+(pg==="ביטחון"?moneyBox():"")+
-  '<div style="margin-top:1rem"><label for="wnote" class="muted">הערות על הקטגוריה (לא חובה)</label><textarea id="wnote" placeholder="מה היה היום?">'+esc(W.notes[pg]||"")+"</textarea></div>";
- p.innerHTML=remBanner()+'<div class="card"><div class="row between"><label for="wdate" class="muted">תאריך מילוי</label><input type="date" id="wdate" value="'+W.date+'" max="'+today()+'" style="width:auto"></div>'+
+ else body="<h2>"+esc(pg)+"</h2>"+catQs(pg,hid,gid,showStudy)+(pg==="למידה"&&showStudy&&!hid?'<div class="whybox" style="margin-top:1rem"><strong>התקדמות בהלכה ובעיון</strong><div id="study"></div></div>':"")+(pg==="למידה"&&showStudy&&!gid?'<div class="whybox" style="margin-top:1rem"><strong>דף יומי</strong><div id="gem"></div></div>':"")+(pg==="למידה"?hqBox():"")+(pg==="בריאות וספורט"?protBox():"")+
+  '<div style="margin-top:1rem"><label for="wnote" class="muted">הערות על הקטגוריה (לא חובה)</label><textarea id="wnote" placeholder="מה היה היום?">'+esc(W.notes[pg]||"")+"</textarea></div>"+(pg==="בריאות וספורט"?sportTomorrowBox():"");
+ p.innerHTML=welcomeBanner()+remBanner()+'<div class="card"><div class="row between"><label for="wdate" class="muted">תאריך מילוי</label><input type="date" id="wdate" value="'+W.date+'" max="'+today()+'" style="width:auto"></div>'+
   '<div class="muted" style="margin-top:.4rem">'+esc(heDate(W.date))+(isToday?"":" (מילוי רטרואקטיבי)")+(counted(W.date)?"":" · יום שישי/שבת: לא נכלל בסטטיסטיקה (חוץ משאלות שמתוזמנות לימים האלה)")+(db.logs[W.date]?" · כבר נשמר, שמירה מחדש תעדכן אותו":"")+"</div></div>"+
   '<div class="card"><div class="row between" style="margin-bottom:.5rem"><span class="muted">עמוד '+(W.idx+1)+" מתוך "+pages.length+'</span><span class="muted">'+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
   '<div class="card" key="'+W.idx+'">'+body+'<div class="nav-row"><button class="btn ghost" id="prev"'+(W.idx===0?" disabled":"")+'>הקודם</button><button class="btn'+(last?" green":"")+'" id="next">'+(last?"שמירה":"הבא")+"</button></div></div>";
+ var wlb=$("wlX");if(wlb)wlb.onclick=function(){dismissWelcome(wlb.dataset.k);var wl=wlb.closest(".welcome");if(wl)wl.remove()};
  $("wdate").onchange=function(){if(this.value&&this.value<=today()){W.date=this.value;W.auto=(this.value===today());loadDraft();render()}};
  p.querySelectorAll(".ans button[data-q]").forEach(function(b){b.onclick=function(){
   var id=b.dataset.q,val=b.dataset.a==="1";
@@ -875,14 +927,14 @@ function rWizard(p){
   pair.querySelector(".yes").classList.toggle("on",W.ans[id]===true);
   pair.querySelector(".no").classList.toggle("on",W.ans[id]===false);
   if(W.ans[id]!==false)delete W.why[id];
-  safe(function(){drawWhy(id)});safe(function(){drawXn(id)});safe(function(){drawPu(id)});if(id===hid)safe(drawStudy);if(id===gid)safe(drawGem);if(id==="z_rmb")safe(drawRmb);saveDraft();
+  safe(function(){drawWhy(id)});safe(function(){drawXn(id)});safe(function(){drawPu(id)});if(id===hid)safe(drawStudy);if(id===gid)safe(drawGem);if(id==="z_rmb")safe(drawRmb);if(id==="sp_run"||id==="sp_fit")safe(function(){drawSd(id)});saveDraft();
  }});
  if(isCat){
-  safe(drawStudy);safe(drawGem);safe(drawRmb);safe(bindEx);
+  safe(drawStudy);safe(drawGem);safe(drawRmb);safe(function(){drawSd("sp_run")});safe(function(){drawSd("sp_fit")});safe(bindEx);
   visQs(pg).forEach(function(q){safe(function(){drawWhy(q.id)});safe(function(){drawXn(q.id)});safe(function(){drawPu(q.id)})});
   safe(bindHq);safe(bindProt);safe(bindMoney);safe(bindMeasure);
   var wn=$("wnote");if(wn)wn.oninput=function(){var v=this.value.trim();if(v)W.notes[pg]=v;else delete W.notes[pg];saveDraft()};
- }else if(pg==="#m")safe(bindMoney);else bindTasks(pg);
+ }else if(pg==="#x")safe(bindX);
  $("prev").onclick=function(){if(isCat)keepNote(pg);W.idx--;render();window.scrollTo(0,0)};
  $("next").onclick=function(){if(isCat)keepNote(pg);if(!last){W.idx++;render();window.scrollTo(0,0)}else saveLog()};
 }
@@ -1047,7 +1099,7 @@ var SP={r:12},SB=null;
 function sportData(){
  var rows=[];
  Object.keys(db.logs).sort().forEach(function(d){var l=db.logs[d],a=l.answers||{};
-  var r={d:d,run:a.sp_run,fit:a.sp_fit,str:a.sp_str,pu:a.sp_pu,puD:l.pu||null,prot:l.prot};
+  var r={d:d,run:a.sp_run,fit:a.sp_fit,str:a.sp_str,pu:a.sp_pu,puD:l.pu||null,sd:l.sd||null,prot:l.prot};
   if(r.run!==undefined||r.fit!==undefined||r.str!==undefined||r.pu!==undefined||r.prot!=null)rows.push(r)});
  return rows;
 }
@@ -1088,6 +1140,7 @@ function drawSport(){
  h+=card("מתח: עליות בכל אימון",lineSvg(puR,pul,{color:"var(--rose-500)",label:"עליות"})+'<div class="muted">שיא: '+bestR+" עליות</div>");
  h+=card("מתח: שניות תלייה",lineSvg(puS,pul,{color:"var(--indigo-500)",label:"שניות"})+'<div class="muted">שיא: '+bestS+" שניות</div>");
  h+=card("מתח: סך עליות לשבוע",barsSvg([wReps],wl,{colors:["var(--rose-500)"],label:"עליות לשבוע"}));
+ h+=sportDetailCards(rows);
  h+=card("חלבון (14 ימים אחרונים)",pr.length?barsSvg([pr.map(function(r){return r.prot})],pr.map(function(r){return sdate(r.d)}),{goal:goal,max:goal,colors:["var(--emerald-500)"],label:"חלבון"})+'<div class="muted">ממוצע '+pAvg+" גרם · עמדת ביעד ("+goal+") ב-"+pHit+" מתוך "+pr.length+" ימים</div>":'<p class="muted">'+(protOn()?"עוד לא תועד חלבון.":"מעקב החלבון כבוי. אפשר להפעיל אותו בלשונית ניהול שאלות.")+"</p>");
  h+=card("השוואה ל-4 השבועות הקודמים",'<div class="row between"><span>4 שבועות אחרונים: <b>'+c1+'</b> אימונים</span><span>לפניהם: <b>'+c0+'</b></span><span class="pill">'+(dl>0?"+":"")+dl+"</span></div>");
  h+=card("התקדמות בתוכנית",'<div class="row" style="gap:1rem">'+ringSvg(planP,96,"התקדמות בתוכנית","var(--indigo-500)")+'<div>'+(curW<1?"התוכנית עוד לא התחילה":curW>16?"התוכנית הסתיימה":"שבוע "+curW+" מתוך 16")+'<div class="muted">התחלה: '+sdate(db.sport.start)+"</div>"+delaysHtml()+"</div></div>");
@@ -1108,7 +1161,7 @@ function openPlan(){
  Object.keys(PLAN).forEach(function(k){var g=gInfo(k);if(!g.on||!g.start)return;var sh=shiftOf(k,t);PLAN[k].s.forEach(function(x){if(x[0]<=1)return;var d=addDays(rawDate(k,x[0]),sh),key=d+"|"+x[0];(ws[key]=ws[key]||{w:x[0],d:d,l:[]}).l.push(PLAN[k].n+": "+tgt(k,x))})});
  var tl=Object.keys(ws).map(function(k){return ws[k]}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.w-b.w}).map(function(o){
   return '<div class="hqi" style="opacity:'+(o.d<=t?".55":"1")+'"><div class="row between"><b>שבוע '+o.w+'</b><span class="muted">'+heDate(o.d)+"</span></div><div>"+o.l.map(esc).join(" · ")+'</div><div class="muted">'+esc(WNOTE[o.w]||"")+"</div></div>"}).join("");
- sheet("יעדי התקדמות",'<div class="card"><div class="muted">איפה אני היום בתוכנית? שינוי כאן מזיז את כל התאריכים (בדף וגם בשאלון). בנוסף, כל אימון מתוכנן שלא סימנת ״כן״ דוחה אוטומטית את היעדים של אותו סוג אימון (שלושה ימי ריצה שלא סומנו בשבוע = דחייה של שבוע).</div><div class="row" style="margin-top:.5rem"><select id="plW" style="width:auto">'+ops+'</select><button class="btn sm" id="plSet">עדכון</button><span class="muted">התחלה: '+sdate(db.sport.start)+"</span></div>"+delaysHtml()+"</div>"+
+ sheet("יעדי התקדמות",'<div class="card"><div class="muted">איפה אני היום בתוכנית? שינוי כאן מזיז את כל התאריכים (בדף וגם בשאלון). בנוסף, כל אימון מתוכנן שלא סימנת ״כן״ דוחה אוטומטית את היעדים של אותו סוג אימון (שלושה ימי ריצה שלא סומנו בשבוע = דחייה של שבוע).</div><div class="row" style="margin-top:.5rem"><select id="plW" style="width:auto">'+ops+'</select><button class="btn sm" id="plSet">עדכון</button><button class="btn ghost sm" id="plIv">אינטרוולים</button><span class="muted">התחלה: '+sdate(db.sport.start)+"</span></div>"+delaysHtml()+"</div>"+
   '<div class="card"><h2>היעדים עכשיו</h2><div class="muted">״אני כרגע ב...״ קובע כמות חדשה, וכל העליות העתידיות יתווספו אליה באותם הפרשים.</div>'+items+'</div><div class="card"><h2>לוח שינויים</h2>'+tl+"</div>");
  $("plSet").onclick=function(){
   var w=+$("plW").value,old=db.sport.start,ns=addDays(sunday(today()),-(w-1)*7),dl=dayDiff(old,ns);
@@ -1116,6 +1169,7 @@ function openPlan(){
   if(db.sport.fit&&db.sport.fit.start)db.sport.fit.start=addDays(db.sport.fit.start,dl);
   if(persist()){toast("התוכנית עודכנה: אתה בשבוע "+w);openPlan()}
  };
+ $("plIv").onclick=function(){var c=ivSpec(),v=window.prompt("ריצת אינטרוולים: מספר סבבים, שניות ריצה בכל סבב, שניות הפסקה (מופרדים בפסיקים)",c.n+","+c.w+","+c.r);if(v===null)return;var p=v.split(/[,\s]+/).map(Number);if(p.length<3||!(p[0]>0&&p[1]>0&&p[2]>=0)){toast("הזן שלושה מספרים, למשל 6,60,60");return}db.sport.iv={n:p[0],w:p[1],r:p[2]};if(persist()){toast("הוגדר: "+p[0]+" סבבים");openPlan()}};
  $("overlay").querySelectorAll("[data-adj]").forEach(function(b){b.onclick=function(){
   var k=b.dataset.adj,cs=curStepOf(k,today()),base=cs?numAt(k,cs[0],true):numAt(k,16,true);
   var v=window.prompt("כמה אתה עושה היום ב"+PLAN[k].n+"? (מספר)",cs?numAt(k,cs[0]):"");
@@ -1239,6 +1293,7 @@ function saveLog(){
  if(Object.keys(scv).length)lg.sc=scv;
  var exv={};Object.keys(W.ex||{}).forEach(function(k){if(typeof W.ex[k]==="boolean")exv[k]=W.ex[k]});if(Object.keys(exv).length)lg.ex=exv;
  var dl0=cl(old.del||{});Object.keys(notes).forEach(function(c){delete dl0["n:"+c]});Object.keys(xn).forEach(function(q){delete dl0["x:"+q]});if(Object.keys(dl0).length)lg.del=dl0;
+ var sdv={};Object.keys(W.sd||{}).forEach(function(q){if(W.ans[q]===true&&W.sd[q]&&Object.keys(W.sd[q]).length)sdv[q]=cl(W.sd[q])});if(Object.keys(sdv).length)lg.sd=sdv;
  db.logs[W.date]=lg;
  if(!persist())return;
  try{localStorage.removeItem(DRAFT_KEY)}catch(e){}
@@ -1566,7 +1621,7 @@ $("file").onchange=function(){
 /* ---------- v6: settings page, calm platform, divrei torah ---------- */
 var CALM="תרגול רגיעה",ANX_OK=false,SPW_KEY=KEY+"_spw";
 var ANXH="e4e03dea1e5aa178e03a20ec36a3cba0380e8c3ff26a2a08a3fb3eef8e349c3e";
-var ANXD=["יום מצוין ללא חרדות ולחץ בכלל","יום עם ממש מעט לחץ, לא מורגש כל כך","יום עם קצת דפיקות עם הרגל מידי פעם","יום עם הרבה דפיקות ברגל, אבל שום דבר מעבר","יום עם קצת סחרחורות וקושי עמידה מסוים","יום יחסית אינטנסיבי, עם סחרחורת מורגשת מאוד במהלך היום, אך ללא קושי או עצירה בתפקוד","סחרחורת ולחץ שכבר מעורבים במהלך היום ויכולים להשבית חלקים מסוימים מהיום","יום שברובו היה קשה מאוד, עם לחץ, בחילות ותחושת פאניקה","יום עם התקף חרדה קל ואיבוד שליטה מסוים","יום קשה במיוחד: חרדה אינטנסיבית ביותר, לקיחת תרופה, חוסר תפקוד רציני ביותר","ה׳ ישמרנו"];
+var ANXD=["","לא הייתה שום פגיעה בתפקוד, יום רגוע לגמרי","מעט מאוד לחץ, כמעט לא הורגש ולא הפריע","לחץ קל (למשל דפיקות ברגל), לא הפריע לתפקוד","לחץ מורגש שהפריע קצת, אבל תפקדתי כרגיל","סחרחורת או לחץ מורגשים, תפקדתי בקושי מסוים","פגיעה בחלקים מסוימים מהיום, נאלצתי להאט או לוותר על דברים","פגיעה משמעותית בתפקוד, יום קשה ברובו","תפקוד מצומצם מאוד, היו רגעים של איבוד שליטה","כמעט חוסר תפקוד: התקף חרדה או נטילת תרופה","חוסר תפקוד מוחלט במהלך היום"];
 var PARSH=[
 ["חומש בראשית",["בראשית","נח","לך לך","וירא","חיי שרה","תולדות","ויצא","וישלח","וישב","מקץ","ויגש","ויחי"]],
 ["חומש שמות",["שמות","וארא","בא","בשלח","יתרו","משפטים","תרומה","תצוה","כי תשא","ויקהל","פקודי"]],
@@ -1593,7 +1648,6 @@ function anxDesc(i){return (db.anx&&db.anx.desc&&db.anx.desc[i])||ANXD[i]}
 /* --- calm statistics --- */
 var CS={m:"",mode:"same",r:"30"};
 function calmMeasures(){return db.questions.filter(function(q){return q.cat===CALM&&q.kind==="scale"&&!q.archived})}
-function calmTools(){return db.questions.filter(function(q){return q.cat===CALM&&q.kind!=="scale"&&!q.nostat&&!q.archived})}
 function scAt(d,mid){var l=db.logs[d],v=l&&l.sc?l.sc[mid]:undefined;return typeof v==="number"?v:null}
 function mean(a){return a.length?a.reduce(function(s,v){return s+v},0)/a.length:null}
 function f1(x){return x==null?"-":String(Math.round(x*10)/10)}
@@ -1646,7 +1700,7 @@ function swHtml(on){return '<span class="sw'+(on?" on":"")+'"></span>'}
 function rSettings(p){
  var logsN=Object.keys(db.logs).length,stale=logsN>0&&(!db.lastExport||Date.now()-db.lastExport>14*864e5);
  var sc=syncCfg(),rc=remCfg(),html='';
- if(stale)html+='<div class="alert">'+(db.lastExport?"עברו יותר משבועיים מהגיבוי האחרון.":"עוד לא ייצאת גיבוי.")+" הנתונים נשמרים רק בדפדפן הזה. מומלץ לסנכרן או לייצא קובץ גיבוי.</div>";
+ 
  html+=sgroup("ניהול",[
   srow("📝","var(--indigo-500)","ניהול שאלות","הוספה, עריכה, ימים ויעדים","gQ"),
   srow("📈","var(--emerald-600)","ניהול התקדמויות","לימוד, מיקום, מסכת ומסמכים","gP"),
@@ -1664,7 +1718,7 @@ function rSettings(p){
   srow("🔗","#64748b",sc.token?"שינוי חיבור לענן":"הגדרת חיבור לענן",sc.token?"מחובר":"נדרש מפתח גישה של GitHub","gCfg"),
   srow("💾","#10b981","גיבוי ושחזור",db.lastExport?"גיבוי אחרון: "+esc(new Date(db.lastExport).toLocaleDateString("he-IL")):"עוד לא בוצע גיבוי","gBk")]);
  html+=sgroup("אבטחה ותחזוקה",[
-  srow("🔒","#475569","שינוי סיסמה","הנעילה חוזרת אחרי דקה מחוץ לאפליקציה","gPw"),
+  srow("🔒","#475569","סיסמה ונעילה","נעילה אוטומטית אחרי "+lockLabel(),"gPw"),
   srow("🧹","#a855f7","איחוד שאלות כפולות","","gDd")]);
  p.innerHTML=html;
  $("gQ").onclick=openQM;
@@ -1767,50 +1821,12 @@ function toolsFor(mid){
   return q.tg===mid;
  });
 }
-function catQs(pg,hid,gid,ss){
- var qs=visQs(pg);
- function yn(a){return a.map(function(q){return qHtml(q,hid,gid,ss)}).join("")}
- if(pg!==CALM)return yn(qs);
- var ms=qs.filter(function(q){return q.kind==="scale"}),
-  tools=qs.filter(function(q){return q.kind!=="scale"&&!q.nostat}),
-  ot=qs.filter(function(q){return q.kind!=="scale"&&q.nostat}),h="",ids={};
- ms.forEach(function(m){ids[m.id]=1});
- var gen=tools.filter(function(q){return !(q.tg&&q.tg!=="gen"&&q.tg!=="z_anx"&&ids[q.tg])});
- if(ms.length)h+='<h3 class="sub">מדידה</h3>'+measureBox(ms);
- if(gen.length)h+='<h3 class="sub">כלים לחרדה כללית</h3>'+yn(gen);
- ms.forEach(function(m){
-  if(m.id==="z_anx")return;
-  var t=tools.filter(function(q){return q.tg===m.id});
-  if(t.length)h+='<h3 class="sub">כלים ל'+esc(qNm(m))+'</h3>'+yn(t);
- });
- if(ot.length)h+='<h3 class="sub">תיעוד נוסף</h3>'+yn(ot);
- return h;
-}
 function toolsAnalysis(mid,from){
  var res=toolsFor(mid).map(function(q){var s=toolStats(q.id,mid,CS.mode,from);s.q=q;s.ok=s.ny>=3&&s.nn>=3;s.d=s.ok?s.an-s.ay:null;return s});
  return {all:res,okl:res.filter(function(x){return x.ok}).sort(function(a,b){return b.d-a.d}),wait:res.filter(function(x){return !x.ok})};
 }
 function segHtml(attr,cur,arr){return '<div class="seg" style="margin:.4rem 0">'+arr.map(function(r){return '<button '+attr+'="'+r[0]+'" class="'+(cur===r[0]?"on":"")+'">'+r[1]+"</button>"}).join("")+"</div>"}
 function openTargeted(){askAnx(function(){sheet("כלים ייעודיים",'<div id="tgbody"></div>');drawTg()})}
-function drawTg(){
- var B=$("tgbody");if(!B)return;
- var ms=calmMeasures().filter(function(m){return m.id!=="z_anx"}),t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
- var h='<div class="muted" style="margin:.4rem 0">כל מדד ייעודי עם הכלים שהוגדרו עבורו, ובדיקה אם הכלים נקשרים לרמה נמוכה יותר של אותו מדד.</div>'+segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]])+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]]);
- if(!ms.length)h+='<div class="card"><p class="muted">עדיין אין מדדים ייעודיים. אפשר להוסיף בניהול שאלות (קטגוריית תרגול רגיעה, סוג: מדד), ואחר כך להגדיר כלים שמיועדים אליו.</p></div>';
- ms.forEach(function(m){
-  var vals=Object.keys(db.logs).filter(function(d){return d>=from&&d<=t&&scAt(d,m.id)!==null}).sort().map(function(d){return scAt(d,m.id)});
-  var an=toolsAnalysis(m.id,from),tl=an.all.length;
-  var lv=[],ll=[],span=all?60:Math.min(+CS.r,60);
-  for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,m.id));ll.push(sdate(d))}
-  h+='<div class="card"><h2>'+esc(qNm(m))+'</h2><div class="muted">'+(vals.length?vals.length+" ימים מדורגים · ממוצע "+f1(mean(vals))+" מתוך "+qMax(m):"עדיין אין דירוגים בתקופה הזו")+"</div>"+
-   (vals.length>1?lineSvg(lv,ll,{max:qMax(m),color:"var(--amber-500)",label:qNm(m)}):"")+
-   (an.okl.length&&an.okl[0].d>=0.5?'<div class="ins"><b>הכלי שנקשר להכי הרבה הקלה:</b> '+esc(an.okl[0].q.text)+"</div>":"")+
-   (tl?an.okl.concat(an.wait).map(toolRow).join(""):'<p class="muted" style="margin-top:.5rem">אין עדיין כלים ייעודיים למדד הזה. אפשר להוסיף בניהול שאלות (סוג: כלי, מיועד ל: '+esc(qNm(m))+").</p>")+"</div>";
- });
- B.innerHTML=h;
- B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawTg()}});
- B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawTg()}});
-}
 /* --- automatic sync (merge, newest wins) --- */
 function loadCloud(cfg){
  return findGist(cfg).then(function(g){
@@ -1890,7 +1906,7 @@ function mergeLog(y,x){
  var s1=od.noteSignificance||{},s2=nw.noteSignificance||{},sg={};
  Object.keys(s1).concat(Object.keys(s2)).forEach(function(c){sg[c]=Math.max(s1[c]||0,s2[c]||0)});
  r.noteSignificance=sg;
- if(nw.pu)r.pu=cl(nw.pu);if(nw.prot!=null)r.prot=nw.prot;
+ if(nw.pu)r.pu=cl(nw.pu);if(nw.sd)r.sd=cl(nw.sd);if(nw.prot!=null)r.prot=nw.prot;
  r.savedAt=Math.max(x.savedAt||0,y.savedAt||0);
  var dl={};[y.del||{},x.del||{}].forEach(function(D){Object.keys(D).forEach(function(k){dl[k]=Math.max(dl[k]||0,D[k])})});
  Object.keys(dl).forEach(function(k){
@@ -1937,15 +1953,12 @@ function mergeDb(a,b){
  if(!(wa.u||oa.u))Object.keys(oa2.desc||{}).forEach(function(k){if(r.anx.desc[k]===undefined)r.anx.desc[k]=oa2.desc[k]});
  var rp={};[w.rmb,o.rmb].forEach(function(x){var P=(x&&x.p)||{};Object.keys(P).forEach(function(n){var t=rp[n]||(rp[n]={});Object.keys(P[n]).forEach(function(i){var v=P[n][i];if(!(i in t)||Math.abs(v)>Math.abs(t[i]))t[i]=v})})});
  r.rmb={p:rp};
- dedupeDb(r);
+ applyQTomb(r);dedupeDb(r);
  r.lastExport=a.lastExport||null;r.updatedAt=Date.now();
  return r;
 }
 
 /* --- exclusion button, info --- */
-function exBtn(q){
- return '<span class="qbtns">'+((q.cat===CALM&&q.info)?'<button class="exb" data-info="'+q.id+'" aria-label="הסבר על הכלי" title="הסבר על הכלי">ℹ</button>':"")+'<button class="exb'+(W.ex&&W.ex[q.id]?" on":"")+'" data-ex="'+q.id+'" aria-label="לא לספור היום בסטטיסטיקה הכללית" title="לא לספור היום בסטטיסטיקה הכללית">⊘</button></span>';
-}
 function bindEx(){
  document.querySelectorAll("[data-ex]").forEach(function(b){b.onclick=function(){
   var id=b.dataset.ex;W.ex[id]=!W.ex[id];b.classList.toggle("on",!!W.ex[id]);
@@ -2050,56 +2063,6 @@ function drawNotes(){
 }
 
 /* --- calm stats: general anxiety only --- */
-function drawCalm(){
- var B=$("cmbody");if(!B)return;
- var mq=qById("z_anx");
- if(!mq||mq.archived){B.innerHTML='<p class="muted">מדד החרדה הכללית אינו פעיל.</p>';return}
- var mid="z_anx",a0=qMin(mq),b0=qMax(mq),t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
- var ds=Object.keys(db.logs).sort().filter(function(d){return d>=from&&d<=t&&scAt(d,mid)!==null});
- var vals=ds.map(function(d){return scAt(d,mid)}),n=vals.length;
- function card(h,b){return '<div class="card"><h2>'+h+"</h2>"+b+"</div>"}
- var h=segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]]);
- h+='<div class="row" style="margin:.4rem 0"><button class="btn ghost sm" id="cmGil">הערות מגלעד</button><button class="btn ghost sm" id="cmNt">הערות רגיעה</button><button class="btn ghost sm" id="cmEdit">עריכת תיאורי הרמות</button></div>';
- var bottom='<button class="btn block" id="cmTg" style="margin-top:1rem">מדדים וכלים ייעודיים</button>';
- if(!n){B.innerHTML=h+card("סיכום",'<p class="muted">עדיין אין דירוגים בתקופה הזו. הדירוג נשמר בשאלון הרגיעה היומי.</p>')+bottom;bindCm(B);return}
- var rg=b0-a0,gT=a0+Math.round(rg*.2),hT=a0+Math.round(rg*.7);
- var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),good=vals.filter(function(v){return v<=gT}).length,hard=vals.filter(function(v){return v>=hT}).length;
- h+=card("חרדה כללית",'<div class="tiles"><div class="tile"><b>'+n+'</b>ימים מדורגים</div><div class="tile"><b>'+f1(mean(vals))+'</b>ממוצע</div><div class="tile"><b>'+mn+'</b>הכי נמוך</div><div class="tile"><b>'+mx+'</b>הכי גבוה</div><div class="tile"><b>'+Math.round(good/n*100)+'%</b>ימים טובים (עד '+gT+')</div><div class="tile"><b>'+Math.round(hard/n*100)+'%</b>ימים קשים ('+hT+'+)</div></div>');
- var span=all?Math.min(180,Math.max(14,dayDiff(ds[0],t)+1)):+CS.r,lv=[],ll=[];
- for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,mid));ll.push(sdate(d))}
- h+=card("מגמה יומית",lineSvg(lv,ll,{max:b0,color:"var(--amber-500)",label:"רמה יומית"})+'<div class="muted">0 = יום רגוע, 10 = הכי קשה. נמוך יותר טוב יותר.</div>');
- var wk=[],wl=[];
- for(var w=11;w>=0;w--){var ws=addDays(sunday(t),-w*7),s=0,c=0;for(var k=0;k<7;k++){var v=scAt(addDays(ws,k),mid);if(v!==null){s+=v;c++}}wk.push(c?Math.round(s/c*10)/10:0);wl.push(sdate(ws))}
- h+=card("ממוצע שבועי (12 שבועות)",barsSvg([wk],wl,{max:b0,colors:["var(--amber-500)"],label:"ממוצע שבועי"}));
- var cn=[],cl2=[];for(var x=a0;x<=b0;x++){cn.push(0);cl2.push(String(x))}
- vals.forEach(function(v){if(v>=a0&&v<=b0)cn[v-a0]++});
- h+=card("התפלגות הרמות",barsSvg([cn],cl2,{colors:["var(--indigo-500)"],label:"התפלגות"})+'<div class="muted">כמה ימים היו בכל רמה</div>');
- var an=toolsAnalysis(mid,from),tools=toolsFor(mid);
- h+='<h3 class="sub">כלים לחרדה כללית</h3>'+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]])+'<div class="muted" style="margin-bottom:.6rem">'+(CS.mode==="next"?"משווה את רמת הלחץ של היום שאחרי השימוש בכלי.":"משווה את רמת הלחץ באותו יום שבו השתמשת בכלי.")+" זה קשר סטטיסטי ולא הוכחה. ביום קשה אולי מתרגלים פחות, ולכן כדאי להסתכל גם על ״למחרת״.</div>";
- if(an.okl.length&&an.okl[0].d>=0.5)h+='<div class="card"><b>הכלי שנקשר להכי הרבה הקלה:</b> '+esc(an.okl[0].q.text)+" (ממוצע "+f1(an.okl[0].ay)+" כשבוצע, לעומת "+f1(an.okl[0].an)+" כשלא)</div>";
- if(!tools.length)h+='<p class="muted">אין כלים לחרדה כללית. אפשר להוסיף בניהול שאלות.</p>';
- else{
-  h+='<div class="card">'+an.okl.concat(an.wait).map(toolRow).join("")+"</div>";
-  var grp=[[],[],[],[]];
-  Object.keys(db.logs).forEach(function(dd){
-   if(dd<from||dd>t)return;var a=db.logs[dd].answers||{},c=0,any=false;
-   tools.forEach(function(q){if(a[q.id]===true){c++;any=true}else if(a[q.id]===false)any=true});
-   if(!any)return;
-   var v=scAt(CS.mode==="next"?addDays(dd,1):dd,mid);if(v===null)return;
-   grp[Math.min(c,3)].push(v);
-  });
-  h+=card("לפי מספר הכלים ביום",'<div class="tiles">'+["0","1","2","3+"].map(function(l,i){return '<div class="tile"><b>'+f1(mean(grp[i]))+"</b>"+l+" כלים<br>"+grp[i].length+" ימים</div>"}).join("")+'</div><div class="muted">ממוצע הרמה כשבוצעו כך וכך כלים באותו יום</div>');
- }
- B.innerHTML=h+bottom;bindCm(B);
-}
-function bindCm(B){
- B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawCalm()}});
- B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawCalm()}});
- var e=$("cmEdit");if(e)e.onclick=function(){SB=openCalm;openAnxEdit("z_anx")};
- var g=$("cmTg");if(g)g.onclick=function(){SB=openCalm;openTargeted()};
- var gl=$("cmGil");if(gl)gl.onclick=function(){SB=openCalm;openNotes("g")};
- var nt=$("cmNt");if(nt)nt.onclick=function(){SB=openCalm;openNotes("c")};
-}
 function openAnxEdit(qid){
  var q=qById(qid)||qById("z_anx"),a=qMin(q),b=qMax(q);
  var h='<div class="muted" style="margin:.5rem 0">אפשר לדייק את התיאור של כל רמה. התיאורים מופיעים במקרא הרמות בשאלון.</div>';
@@ -2167,7 +2130,7 @@ function drawQM(){
    if(c===CALM&&lk)return '<div class="qmcat"><div class="row between" style="padding:.6rem 0"><strong>'+esc(c)+'</strong><span class="muted">🔒 מוגן בסיסמה</span></div></div>';
    var qs=db.questions.filter(function(q){return q.cat===c&&q.id!=="z_dream"});
    return '<details class="qmcat" data-c="'+esc(c)+'"'+(QMO[c]?" open":"")+'><summary><strong>'+esc(c)+'</strong><span class="muted">'+qs.length+' ▾</span></summary>'+(qs.length?qs.map(function(q){
-    var meta=[],tool=c===CALM&&q.kind!=="scale"&&!q.nostat;
+    var meta=[],tool=c===CALM&&isCalmTool(q);
     if(q.days)meta.push("ימים: "+q.days.map(function(i){return "אבגדהוש".charAt(i)+"׳"}).join(","));
     if(q.goal)meta.push("יעד שבועי: "+q.goal);
     if(q.kind==="scale")meta.push("מדד "+qMin(q)+"-"+qMax(q));
@@ -2220,6 +2183,249 @@ function drawQM(){
   upd(q)}});
 }
 function openMoneyHub(){sheet("כסף",'<div class="card">'+moneyBox().replace('class="whybox" style="margin-top:1rem"','style="margin:0"')+'</div><button class="btn block" id="mhSt">סטטיסטיקת כסף</button>');bindMoney();$("mhSt").onclick=function(){SB=null;openMoney()}}
+
+/* ---------- v9 ---------- */
+var LAB5=["כמעט ללא","מעט","בינוני","חזק","חזק מאוד"];
+var MORD=["z_anx","z_panic","z_dizzy","z_belly","z_thoughts"];
+var WL_KEY=KEY+"_wl",LK_KEY=KEY+"_lockms";
+
+/* --- lock duration --- */
+function lockMs(){try{var v=+localStorage.getItem(LK_KEY);return v>0?v:180000}catch(e){return 180000}}
+var LKO=[[60000,"דקה"],[180000,"3 דקות"],[300000,"5 דקות"],[600000,"10 דקות"],[1200000,"20 דקות"],[3600000,"שעה"]];
+function lockLabel(){var m=lockMs(),l="3 דקות";LKO.forEach(function(o){if(o[0]===m)l=o[1]});return l}
+function lockCard(){
+ return '<div class="card"><h2>נעילה אוטומטית</h2><div class="muted" style="margin-bottom:.6rem">כמה זמן האפליקציה תמשיך לעבוד בלי סיסמה אחרי שיצאת ממנה.</div><div class="row"><select id="lkm" style="flex:1;min-width:140px" aria-label="זמן נעילה">'+LKO.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===lockMs()?" selected":"")+">"+o[1]+"</option>"}).join("")+'</select><button class="btn" id="lkSave">שמירה</button></div></div>';
+}
+function bindLock(){var b=$("lkSave");if(b)b.onclick=function(){try{localStorage.setItem(LK_KEY,$("lkm").value);toast("הנעילה האוטומטית: "+lockLabel());render(true)}catch(e){toast("לא ניתן לשמור")}}}
+
+/* --- welcome messages --- */
+var WLM=[
+ ["2026-12-14","2026-12-16","בעזרת ה׳, מתחיל היום החלק השני של זמן חורף תשפ״ז","החלק השני של הזמן, עד ניסן, מתחיל היום. קח נשימה עמוקה והתחל בביטחון: אתה לא מתחיל מאפס, אתה ממשיך מהמקום שבנית. צעד אחר צעד, יום אחר יום, סדר יציב, לימוד קבוע וכוחות לגוף ולנפש. כל יום שאתה ממלא כאן הוא לבנה בבניין. בעזרת ה׳ תראה ברכה בכל מה שתעשה. שיהיה בהצלחה רבה!"],
+ ["2026-12-21","2026-12-23","עבר שבוע מתחילת החלק השני של הזמן","שבוע שלם כבר מאחוריך, וזה הישג בפני עצמו. גם ימים פחות קלים הם חלק מהדרך, ומה שחשוב הוא ההתמדה ולא השלמות. תסתכל אחורה על מה שכבר הצלחת, ותמשיך קדימה בשקט ובנחישות. יש לפניך עוד הרבה זמן טוב, ובעזרת ה׳ הוא יהיה מלא התקדמות. חזק ואמץ!"]
+];
+function wlSeen(){try{return JSON.parse(localStorage.getItem(WL_KEY))||{}}catch(e){return {}}}
+function welcomeBanner(){
+ var t=today(),s=wlSeen();
+ for(var i=0;i<WLM.length;i++){var m=WLM[i];if(t>=m[0]&&t<=m[1]&&!s[m[0]])return '<div class="welcome"><div class="wlt">'+esc(m[2])+'</div><div class="wlb">'+esc(m[3])+'</div><button class="btn sm wlx" id="wlX" data-k="'+m[0]+'">אמן, מתחילים</button></div>'}
+ return "";
+}
+function dismissWelcome(k){var s=wlSeen();s[k]=1;try{localStorage.setItem(WL_KEY,JSON.stringify(s))}catch(e){}}
+
+/* --- one-time tasks + money page --- */
+function pageXHtml(){return (dueTasks().length?tasksTodayHtml()+'<hr class="sep">':"")+tasksPlanHtml()+'<hr class="sep">'+moneyBox()}
+function bindX(){if(dueTasks().length)bindTasks("#t");bindTasks("#p");bindMoney()}
+
+/* --- deletions (tombstones) --- */
+function applyQTomb(d){
+ var T=d.del||{},ids={};
+ d.questions=d.questions.filter(function(q){if(T["q:"+q.id]){ids[q.id]=1;return false}return true});
+ d.cats=d.cats.filter(function(c){return !T["c:"+c]});
+ var ks=Object.keys(ids);
+ if(ks.length){
+  Object.keys(d.logs).forEach(function(dt){var l=d.logs[dt];["answers","why","xn","sc","ex"].forEach(function(k){if(l[k])ks.forEach(function(i){delete l[k][i]})})});
+  ks.forEach(function(i){if(d.reasons)delete d.reasons[i]});
+ }
+ d.questions.forEach(function(q){if(d.cats.indexOf(q.cat)<0)d.cats.push(q.cat)});
+}
+
+/* --- calm: tools & ordering --- */
+function isCalmTool(q){return q.kind!=="scale"&&!q.nostat&&q.id!=="z_gilad"}
+function calmTools(){return db.questions.filter(function(q){return q.cat===CALM&&isCalmTool(q)&&!q.archived})}
+function toolRank(q){var p=["עצמת עיניים","הפעילות הספורטיבית","נשימות","מקלחת קרה","הפסקה"];for(var i=0;i<p.length;i++)if(q.text.indexOf(p[i])>=0)return i;return 9}
+function exBtn(q){
+ return '<span class="qbtns">'+((q.cat===CALM&&isCalmTool(q))?'<button class="exb" data-info="'+q.id+'" aria-label="הסבר על הכלי" title="הסבר על הכלי">ℹ</button>':"")+'<button class="exb'+(W.ex&&W.ex[q.id]?" on":"")+'" data-ex="'+q.id+'" aria-label="לא לספור היום בסטטיסטיקה הכללית" title="לא לספור היום בסטטיסטיקה הכללית">⊘</button></span>';
+}
+function catQs(pg,hid,gid,ss){
+ var qs=visQs(pg);
+ function yn(a){return a.map(function(q){return qHtml(q,hid,gid,ss)}).join("")}
+ if(pg!==CALM)return yn(qs);
+ var ms=qs.filter(function(q){return q.kind==="scale"}).map(function(q,i){var k=MORD.indexOf(q.id);return [q,k<0?99:k,i]}).sort(function(a,b){return a[1]-b[1]||a[2]-b[2]}).map(function(x){return x[0]}),
+  tools=qs.filter(isCalmTool),ot=qs.filter(function(q){return q.kind!=="scale"&&!isCalmTool(q)}),ids={},h="";
+ ms.forEach(function(m){ids[m.id]=1});
+ ms.forEach(function(m){
+  var mine=tools.filter(function(q){return m.id==="z_anx"?(!q.tg||q.tg==="gen"||q.tg==="z_anx"||!ids[q.tg]):q.tg===m.id}).map(function(q,i){return [q,toolRank(q),i]}).sort(function(a,b){return a[1]-b[1]||a[2]-b[2]}).map(function(x){return x[0]});
+  h+='<h3 class="sub">'+esc(qNm(m))+'</h3>'+measureBox([m]);
+  if(mine.length)h+='<div class="muted" style="margin:.7rem 0 0">כלים</div>'+yn(mine);
+ });
+ if(ot.length)h+='<h3 class="sub">תיעוד נוסף</h3>'+yn(ot);
+ return h;
+}
+
+/* --- readable charts --- */
+function trendSvg(vals,labels,min,max){
+ var n=vals.length,nums=vals.filter(function(v){return v!=null});
+ if(nums.length<2)return '<p class="muted">צריך לפחות שני דירוגים כדי להציג גרף.</p>';
+ var VW=320,H=170,pl=24,pr=10,pt=10,pb=24,rg=max-min||1;
+ function X(i){return pl+(n>1?i*(VW-pl-pr)/(n-1):0)}
+ function Y(v){return pt+(1-(v-(min-.5))/(rg+1))*(H-pt-pb)}
+ var lo=min+Math.round(rg*.2),hi=min+Math.round(rg*.7),s="";
+ s+='<rect x="'+pl+'" y="'+Y(lo+.5).toFixed(1)+'" width="'+(VW-pl-pr)+'" height="'+(Y(min-.5)-Y(lo+.5)).toFixed(1)+'" fill="var(--emerald-500)" opacity=".10"/>';
+ s+='<rect x="'+pl+'" y="'+Y(max+.5).toFixed(1)+'" width="'+(VW-pl-pr)+'" height="'+(Y(hi-.5)-Y(max+.5)).toFixed(1)+'" fill="var(--rose-500)" opacity=".10"/>';
+ var step=rg<=5?1:3,ticks=[];for(var t=min;t<=max;t+=step)ticks.push(t);if(ticks.indexOf(max)<0)ticks.push(max);
+ ticks.forEach(function(t){s+='<line class="gl" x1="'+pl+'" x2="'+(VW-pr)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'"/><text x="'+(pl-5)+'" y="'+(Y(t)+4).toFixed(1)+'" text-anchor="end">'+t+"</text>"});
+ var d="",pen=false,dots="",show=nums.length<=45;
+ vals.forEach(function(v,i){if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" ";pen=true;if(show)dots+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3" fill="var(--indigo-600)"><title>'+esc(labels[i]||"")+": "+v+"</title></circle>"});
+ s+='<path d="'+d+'" fill="none" stroke="var(--indigo-500)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+dots;
+ [0,Math.floor((n-1)/2),n-1].forEach(function(i,k){s+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+(k===0?"start":k===2?"end":"middle")+'">'+esc(labels[i]||"")+"</text>"});
+ return '<svg class="cht" viewBox="0 0 '+VW+" "+H+'" style="width:100%;height:auto;direction:ltr" role="img" aria-label="גרף מגמה">'+s+"</svg><div class=\"muted\" style=\"font-size:.8rem\">שמאל = ישן, ימין = חדש. אזור ירוק = ימים טובים, אזור אדום = ימים קשים.</div>";
+}
+function hrows(items,max,colorFn){
+ return items.map(function(x){var p=x.v==null?0:Math.max(3,x.v/max*100);return '<div class="hrow"><span class="lb">'+esc(x.l)+'</span><span class="hb"><i style="width:'+p+'%;background:'+colorFn(x.v)+'"></i></span><span class="hv">'+(x.v==null?"–":esc(x.t))+"</span></div>"}).join("");
+}
+function pearson(xs,ys){
+ var n=xs.length;if(n<4)return null;
+ var mx=mean(xs),my=mean(ys),sx=0,sy=0,sxy=0;
+ for(var i=0;i<n;i++){sx+=(xs[i]-mx)*(xs[i]-mx);sy+=(ys[i]-my)*(ys[i]-my);sxy+=(xs[i]-mx)*(ys[i]-my)}
+ return sx&&sy?sxy/Math.sqrt(sx*sy):null;
+}
+function toolWeeks(qid,mid,n){
+ var t=today(),out=[];
+ for(var w=n-1;w>=0;w--){
+  var ws=addDays(sunday(t),-w*7),dots=[],y=0,c=0,s=0,m=0;
+  for(var k=0;k<7;k++){
+   var d=addDays(ws,k);
+   if(d>t){dots.push(null);continue}
+   var l=db.logs[d],a=l&&l.answers?l.answers[qid]:undefined;
+   dots.push(a===true?1:a===false?0:null);if(a===true){y++;c++}else if(a===false)c++;
+   var v=scAt(d,mid);if(v!==null){s+=v;m++}
+  }
+  out.push({ws:ws,dots:dots,y:y,t:c,avg:m?s/m:null});
+ }
+ return out;
+}
+function toolCard(q,mid,from){
+ var mq=qById(mid),s=toolStats(q.id,mid,CS.mode,from),ok=s.ny>=3&&s.nn>=3;
+ var h='<div class="tcard"><div class="row between"><b>'+esc(q.text)+'</b><button class="exb" data-info="'+q.id+'" aria-label="הסבר על הכלי">ℹ</button></div>';
+ var mx=qMax(mq);
+ if(!ok)h+='<div class="muted" style="margin:.3rem 0">עדיין אין מספיק נתונים להשוואה: בוצע '+s.ny+' ימים, לא בוצע '+s.nn+' (דרושים לפחות 3 מכל סוג)</div>';
+ else{
+  var d=s.an-s.ay,pill=d>=0.5?'<span class="pill">↓ '+f1(d)+' נק׳ פחות כשבוצע</span>':d<=-0.5?'<span class="pill" style="background:var(--rose-50);color:var(--rose-600)">↑ '+f1(-d)+' נק׳ יותר כשבוצע</span>':'<span class="pill" style="background:var(--slate-100);color:var(--muted)">אין הבדל ברור</span>';
+  h+='<div style="margin:.4rem 0">'+pill+"</div>"+hrows([{l:"בוצע",v:s.ay,t:f1(s.ay)+" ("+s.ny+")"},{l:"לא בוצע",v:s.an,t:f1(s.an)+" ("+s.nn+")"}],mx,function(v){return lvCol(mq,Math.round(v))});
+ }
+ var wk=toolWeeks(q.id,mid,8),hi=[],lo=[],xs=[],ys=[];
+ wk.forEach(function(w){if(w.t>=3&&w.avg!==null){(w.y/w.t>=.6?hi:lo).push(w.avg);xs.push(w.y/w.t);ys.push(w.avg)}});
+ h+='<div class="muted" style="margin:.7rem 0 .2rem">8 שבועות אחרונים: נקודות = ימים שבהם בוצע, והמספר = ממוצע '+esc(qNm(mq))+" באותו שבוע</div>";
+ h+=wk.map(function(w){return '<div class="hrow"><span class="lb">'+sdate(w.ws)+'</span><span class="dts">'+w.dots.map(function(x){return '<i class="dd'+(x===1?" y":x===0?" n":"")+'"></i>'}).join("")+'</span><span class="chip2" style="background:'+(w.avg===null?"var(--slate-200)":lvCol(mq,Math.round(w.avg)))+(w.avg===null?";color:var(--muted)":"")+'">'+(w.avg===null?"–":f1(w.avg))+"</span></div>"}).join("");
+ if(hi.length>=2&&lo.length>=2){
+  var dd=mean(lo)-mean(hi),r=pearson(xs,ys);
+  h+='<div class="ins">בשבועות שבהם התמדת (60% מהימים ומעלה) הממוצע היה <b>'+f1(mean(hi))+"</b>, ובשבועות עם התמדה נמוכה <b>"+f1(mean(lo))+"</b>"+(Math.abs(dd)>=0.5?(dd>0?" (נמוך ב-"+f1(dd)+" כשהתמדת).":" (גבוה ב-"+f1(-dd)+" כשהתמדת)."):" (אין הבדל ברור).")+(r!==null?' <span class="muted">מתאם '+f1(r)+"</span>":"")+"</div>";
+ }else h+='<div class="muted" style="margin-top:.4rem">עדיין אין מספיק שבועות להשוואה לטווח ארוך (צריך לפחות 2 שבועות עם התמדה ו-2 בלי).</div>';
+ return h+"</div>";
+}
+function bindInfo(B,back){B.querySelectorAll("[data-info]").forEach(function(b){b.onclick=function(){SB=back;openInfo(b.dataset.info)}})}
+function drawCalm(){
+ var B=$("cmbody");if(!B)return;
+ var mq=qById("z_anx");
+ if(!mq||mq.archived){B.innerHTML='<p class="muted">מדד החרדה הכללית אינו פעיל.</p>';return}
+ var mid="z_anx",a0=qMin(mq),b0=qMax(mq),t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
+ var ds=Object.keys(db.logs).sort().filter(function(d){return d>=from&&d<=t&&scAt(d,mid)!==null});
+ var vals=ds.map(function(d){return scAt(d,mid)}),n=vals.length;
+ function card(h,b){return '<div class="card"><h2>'+h+"</h2>"+b+"</div>"}
+ var h=segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]]);
+ h+='<div class="row" style="margin:.4rem 0"><button class="btn ghost sm" id="cmGil">הערות מגלעד</button><button class="btn ghost sm" id="cmNt">הערות רגיעה</button><button class="btn ghost sm" id="cmEdit">עריכת תיאורי הרמות</button></div>';
+ var bottom='<button class="btn block" id="cmTg" style="margin-top:1rem">סטטיסטיקת כלים ומדדים ייעודיים</button>';
+ if(!n){B.innerHTML=h+card("חרדה כללית",'<p class="muted">עדיין אין דירוגים בתקופה הזו. הדירוג נשמר בשאלון הרגיעה היומי.</p>')+bottom;bindCm(B);return}
+ var rg=b0-a0,gT=a0+Math.round(rg*.2),hT=a0+Math.round(rg*.7);
+ var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),good=vals.filter(function(v){return v<=gT}).length,hard=vals.filter(function(v){return v>=hT}).length;
+ h+=card("חרדה כללית (פגיעה בתפקוד)",'<div class="tiles soft"><div class="tile"><b>'+n+'</b>ימים מדורגים</div><div class="tile"><b>'+f1(mean(vals))+'</b>ממוצע</div><div class="tile"><b>'+mn+"–"+mx+'</b>טווח</div><div class="tile"><b>'+Math.round(good/n*100)+'%</b>ימים טובים (עד '+gT+')</div><div class="tile"><b>'+Math.round(hard/n*100)+'%</b>ימים קשים ('+hT+'+)</div></div>');
+ var span=all?Math.min(180,Math.max(14,dayDiff(ds[0],t)+1)):+CS.r,lv=[],ll=[];
+ for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,mid));ll.push(sdate(d))}
+ h+=card("מגמה יומית",trendSvg(lv,ll,a0,b0));
+ var wk=[];
+ for(var w=11;w>=0;w--){var ws=addDays(sunday(t),-w*7),s=0,c=0;for(var k=0;k<7;k++){var v=scAt(addDays(ws,k),mid);if(v!==null){s+=v;c++}}wk.push({l:sdate(ws),v:c?s/c:null,t:c?f1(s/c):""})}
+ h+=card("ממוצע לפי שבוע",hrows(wk,b0,function(v){return lvCol(mq,Math.round(v||a0))})+'<div class="muted" style="margin-top:.4rem">התאריך הוא יום ראשון של השבוע. נמוך יותר טוב יותר.</div>');
+ var cn=[];for(var x=a0;x<=b0;x++)cn.push({l:String(x),v:0,t:"0"});
+ vals.forEach(function(v){if(v>=a0&&v<=b0)cn[v-a0].v++});var cm=Math.max.apply(null,cn.map(function(o){return o.v}))||1;
+ cn.forEach(function(o){o.t=String(o.v)});
+ h+=card("כמה ימים בכל רמה",hrows(cn.map(function(o){return {l:o.l,v:o.v||null,t:o.t}}),cm,function(){return "var(--indigo-500)"}));
+ var tools=toolsFor(mid),from2=from;
+ h+='<h3 class="sub">כלים לחרדה כללית</h3><div class="muted" style="margin-bottom:.5rem">כל כלי מושווה לגרף החרדה הכללית: ימים שבוצע מול ימים שלא, והשפעת ההתמדה לאורך שבועות.</div>'+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]])+'<div class="muted" style="margin-bottom:.6rem">'+(CS.mode==="next"?"בהשוואה: רמת החרדה של היום שאחרי.":"בהשוואה: רמת החרדה באותו יום.")+" זה קשר סטטיסטי ולא הוכחה.</div>";
+ if(!tools.length)h+='<p class="muted">אין כלים לחרדה כללית. אפשר להוסיף בניהול שאלות.</p>';
+ else h+=tools.slice().sort(function(a,b){return toolRank(a)-toolRank(b)}).map(function(q){return '<div class="card">'+toolCard(q,mid,from2)+"</div>"}).join("");
+ B.innerHTML=h+bottom;bindCm(B);
+}
+function bindCm(B){
+ B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawCalm()}});
+ B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawCalm()}});
+ var e=$("cmEdit");if(e)e.onclick=function(){SB=openCalm;openAnxEdit("z_anx")};
+ var g=$("cmTg");if(g)g.onclick=function(){SB=openCalm;openTargeted()};
+ var gl=$("cmGil");if(gl)gl.onclick=function(){SB=openCalm;openNotes("g")};
+ var nt=$("cmNt");if(nt)nt.onclick=function(){SB=openCalm;openNotes("c")};
+ bindInfo(B,openCalm);
+}
+function drawTg(){
+ var B=$("tgbody");if(!B)return;
+ var ms=calmMeasures().filter(function(m){return m.id!=="z_anx"}).map(function(q,i){var k=MORD.indexOf(q.id);return [q,k<0?99:k,i]}).sort(function(a,b){return a[1]-b[1]||a[2]-b[2]}).map(function(x){return x[0]});
+ var t=today(),all=CS.r==="all",from=all?"0000-00-00":addDays(t,-(+CS.r-1));
+ var h='<div class="muted" style="margin:.4rem 0">כל מדד ייעודי עם הכלים שהוגדרו עבורו: ימים שבוצע מול ימים שלא, והשפעת ההתמדה לאורך שבועות.</div>'+segHtml("data-cr",CS.r,[["30","30 ימים"],["90","90 ימים"],["all","כל הזמן"]])+segHtml("data-cmode",CS.mode,[["same","באותו יום"],["next","למחרת"]]);
+ if(!ms.length)h+='<div class="card"><p class="muted">עדיין אין מדדים ייעודיים. אפשר להוסיף בניהול שאלות.</p></div>';
+ ms.forEach(function(m){
+  var vals=Object.keys(db.logs).filter(function(d){return d>=from&&d<=t&&scAt(d,m.id)!==null}).sort().map(function(d){return scAt(d,m.id)});
+  var tools=toolsFor(m.id).slice().sort(function(a,b){return toolRank(a)-toolRank(b)});
+  var lv=[],ll=[],span=all?60:Math.min(+CS.r,60);
+  for(var i=span-1;i>=0;i--){var d=addDays(t,-i);lv.push(scAt(d,m.id));ll.push(sdate(d))}
+  h+='<div class="card"><h2>'+esc(qNm(m))+'</h2><div class="muted">'+(vals.length?vals.length+" ימים מדורגים · ממוצע "+f1(mean(vals))+" מתוך "+qMax(m):"עדיין אין דירוגים בתקופה הזו")+"</div>"+(vals.length>1?trendSvg(lv,ll,qMin(m),qMax(m)):"")+
+   (tools.length?tools.map(function(q){return toolCard(q,m.id,from)}).join(""):'<p class="muted" style="margin-top:.5rem">אין עדיין כלים למדד הזה. אפשר להוסיף בניהול שאלות (סוג: כלי, מיועד ל: '+esc(qNm(m))+").</p>")+"</div>";
+ });
+ B.innerHTML=h;
+ B.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){CS.r=b.dataset.cr;drawTg()}});
+ B.querySelectorAll("[data-cmode]").forEach(function(b){b.onclick=function(){CS.mode=b.dataset.cmode;drawTg()}});
+ bindInfo(B,openTargeted);
+}
+
+/* --- sport: details, tomorrow --- */
+function dispText(q){
+ if(q.id==="sp_run")return "האם עמדת בספורט היומי? (ריצה)";
+ if(q.id==="sp_fit")return "האם עמדת בספורט היומי? (אימון כוח)";
+ if(q.id==="sp_pu")return "האם עמדת היום במתח?";
+ return q.text;
+}
+function runKind(date){
+ if(parse(date).getDay()===6)return "sat";
+ var st=curStepOf("run",date),t=st?String(st[2]):"";
+ return t.indexOf("פיצול")>=0?"int":t.indexOf("מבחן")>=0?"test":"dist";
+}
+function ivSpec(){var v=(db.sport&&db.sport.iv)||{};return {n:v.n||6,w:v.w||60,r:v.r||60}}
+function fmtDur(s){s=+s;if(s===60)return "דקה";if(s===120)return "שתי דקות";if(s===180)return "שלוש דקות";if(s<60)return s+" שניות";if(s%60===0)return (s/60)+" דקות";return Math.floor(s/60)+":"+pad(s%60)+" דקות"}
+function drawSd(qid){
+ var el=$("sd-"+qid);if(!el)return;
+ if(W.ans[qid]!==true){el.innerHTML="";return}
+ var sd=W.sd[qid]||(W.sd[qid]={}),h="",hint="";
+ function inp(k,lab,ph){return "<label>"+lab+'<input type="number" inputmode="decimal" min="0" data-sd="'+k+'" value="'+(sd[k]==null?"":sd[k])+'" placeholder="'+(ph||"")+'"></label>'}
+ if(qid==="sp_run"){
+  var rk=runKind(W.date);sd.t=rk;
+  if(rk==="int"){var iv=ivSpec();hint="יעד: "+iv.n+" סבבים של "+fmtDur(iv.w)+" עם הפסקה של "+fmtDur(iv.r);h='<div class="puline">'+inp("n","כמה סבבים",iv.n)+inp("w","שניות בכל סבב",iv.w)+inp("r","שניות הפסקה",iv.r)+"</div>"}
+  else{var st=curStepOf(rk==="sat"?"runSat":"run",W.date);hint=st?"יעד: "+tgt(rk==="sat"?"runSat":"run",st):"";h='<div class="puline">'+inp("km","כמה ק״מ","")+inp("m","דקות","")+inp("s","שניות","")+"</div>"}
+ }else{
+  var ex=sd.ex||(sd.ex={}),ks=["push","sit","plank","squat","lunge","row"].filter(function(k){return curStepOf(k,W.date)});
+  h=ks.length?ks.map(function(k){var e=ex[k]||{},cs=curStepOf(k,W.date);return '<div class="exrow"><div><b>'+esc(PLAN[k].n)+'</b> <span class="muted">יעד: '+esc(tgt(k,cs))+'</span></div><div class="puline"><label>סטים<input type="number" inputmode="numeric" min="0" data-ek="'+k+'" data-ef="s" value="'+(e.s==null?"":e.s)+'"></label><label>'+(k==="plank"?"שניות":"חזרות")+'<input type="number" inputmode="numeric" min="0" data-ek="'+k+'" data-ef="r" value="'+(e.r==null?"":e.r)+'"></label></div></div>'}).join(""):'<div class="muted">אין עדיין תרגילים בתוכנית להיום.</div>';
+ }
+ el.innerHTML='<div class="srow" style="display:block"><strong>פרטי האימון</strong>'+(hint?'<div class="muted">'+esc(hint)+"</div>":"")+h+"</div>";
+ el.querySelectorAll("[data-sd]").forEach(function(i){i.oninput=function(){if(this.value==="")delete sd[i.dataset.sd];else sd[i.dataset.sd]=Math.max(0,+this.value);saveDraft()}});
+ el.querySelectorAll("[data-ek]").forEach(function(i){i.oninput=function(){var e=(sd.ex[i.dataset.ek]=sd.ex[i.dataset.ek]||{});if(this.value==="")delete e[i.dataset.ef];else e[i.dataset.ef]=Math.max(0,+this.value);saveDraft()}});
+}
+function sportTomorrowBox(){
+ if(W.date!==today())return "";
+ var tm=addDays(today(),1),wd=parse(tm).getDay(),L=[];
+ if(wd===1||wd===3){var st=curStepOf("run",tm);if(st){var rk=runKind(tm);if(rk==="int"){var iv=ivSpec();L.push("מחר יש לך ריצת אינטרוולים: "+iv.n+" סבבים של "+fmtDur(iv.w)+" עם הפסקה של "+fmtDur(iv.r)+" ביניהם.")}else L.push("מחר יש לך "+(rk==="test"?"מבחן ריצה":"ריצה")+": "+tgt("run",st)+".")}}
+ if(wd===6){var s6=curStepOf("runSat",tm);if(s6)L.push("מחר (מוצאי שבת) יש לך ריצה ארוכה: "+tgt("runSat",s6)+".")}
+ if(fitOn()&&[0,2,4].indexOf(wd)>=0){var ps=[];["push","sit","plank","squat","lunge","row"].forEach(function(k){var cs=curStepOf(k,tm);if(cs)ps.push(PLAN[k].n+": "+tgt(k,cs))});if(ps.length)L.push("מחר יש לך אימון כוח: "+ps.join(", ")+".")}
+ var pl=curStepOf("pull",tm);if(pl)L.push("מתח: "+tgt("pull",pl)+".");
+ return '<div class="whybox tmr" style="margin-top:1rem"><strong>האימון של מחר, יום '+DN[wd]+"</strong>"+(L.length?L.map(function(x){return "<div>"+esc(x)+"</div>"}).join(""):'<div class="muted">מחר אין אימון מתוכנן.</div>')+"</div>";
+}
+function sportDetailCards(rows){
+ var iv=[],ivl=[],ds=[],dsl=[],ex={},h="";
+ rows.forEach(function(r){
+  var s=r.sd&&r.sd.sp_run,f=r.sd&&r.sd.sp_fit;
+  if(s&&s.t==="int"&&s.n!=null){iv.push(+s.n);ivl.push(sdate(r.d))}
+  else if(s&&s.km!=null){ds.push(+s.km);dsl.push(sdate(r.d))}
+  if(f&&f.ex)Object.keys(f.ex).forEach(function(k){var e=f.ex[k];if(e&&e.r!=null){var o=ex[k]||(ex[k]={v:[],l:[]});o.v.push(+e.r);o.l.push(sdate(r.d))}});
+ });
+ if(iv.length)h+='<div class="card"><h2>אינטרוולים: סבבים בכל אימון</h2>'+barsSvg([iv],ivl,{colors:["var(--indigo-500)"],label:"סבבים"})+"</div>";
+ if(ds.length)h+='<div class="card"><h2>ריצה: מרחק (ק״מ)</h2>'+lineSvg(ds,dsl,{color:"var(--emerald-600)",label:"מרחק"})+"</div>";
+ Object.keys(ex).forEach(function(k){if(PLAN[k])h+='<div class="card"><h2>'+esc(PLAN[k].n)+": "+(k==="plank"?"שניות":"חזרות")+"</h2>"+lineSvg(ex[k].v,ex[k].l,{color:"var(--rose-500)",label:PLAN[k].n})+"</div>"});
+ return h;
+}
 
 boot();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
